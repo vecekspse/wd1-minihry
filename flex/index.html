@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlexFix ŠUM – hra o flexboxu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --papir:#F3EEE4; --papir-2:#F1EDE6; --cerna:#161616; --sedy:#474747; --sedy-2:#5A5A5A; --linka:#D6CFC3;
+  --ruzova:#FF4FA3; --modra:#1F5FD1; --zelena:#00A95C; --ok:#0F7A43; --ok-svetla:#E3F6EC; --chyba:#B42318; --chyba-svetla:#FDE8E6;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --disp:'Bricolage Grotesque','IBM Plex Sans',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:var(--sticky,0px)}
+body{font-family:var(--sans);font-size:15px;line-height:1.45;color:var(--cerna);background-color:var(--papir);background-image:radial-gradient(rgba(22,22,22,.09) 1px,transparent 1.3px);background-size:7px 7px;min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+code,pre,.mono{font-family:var(--mono)}
+code{font-size:.92em}
+.disp{font-family:var(--disp)}
+:focus-visible{outline:3px solid var(--modra);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+/* úvodní obrazovka */
+.start{max-width:1180px;margin:0 auto;padding:24px 28px 40px;display:flex;flex-direction:column;gap:24px}
+.start-hlavni{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.plakat-velky{flex:1 1 380px;max-width:500px;position:relative;background-color:var(--ruzova);background-image:radial-gradient(rgba(22,22,22,.16) 1.2px,transparent 1.5px);background-size:8px 8px;border:2px solid var(--cerna);padding:32px 32px 36px;transform:rotate(-1deg);display:flex;flex-direction:column;gap:10px}
+.plakat-velky p{margin:0}
+.paska-lepici{position:absolute;width:96px;height:28px;background:rgba(255,226,140,.85)}
+.cesta{display:flex;flex-direction:column;gap:12px}
+.cesta-pasky{display:flex;flex-wrap:wrap;gap:14px}
+.cesta-paska{flex:1 1 200px;min-height:64px;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:10px;border:2px dashed #8A8378;color:#4A463F;background:var(--papir)}
+.cesta-paska b{display:block}
+.cesta-paska span{font-size:13px}
+.cesta-paska i{flex:none;width:22px;height:22px;border-radius:4px;margin-left:auto}
+
+/* horní lišta */
+.lista{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:18px 28px 6px}
+.znacka{margin:0;font-family:var(--disp);font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.znacka span{background:var(--ruzova);padding:0 10px;border-radius:4px}
+.podtitul{margin:0;font-weight:600;font-size:14px;color:var(--sedy)}
+.lista-prava{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.odpocet{display:inline-block;transform:rotate(-3deg);background:var(--cerna);color:var(--papir);padding:6px 14px;font-weight:800;font-size:18px;font-family:var(--disp)}
+.pasky{display:flex;gap:4px}
+.paska{display:block;width:30px;height:14px;border-radius:4px;border:2px dashed #8A8378}
+.paska.mam{border:2px solid var(--cerna)}
+.paska-crew{width:44px;font-size:9px;font-weight:700;line-height:10px;text-align:center;color:var(--ruzova)}
+.tezsi{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+.tezsi input{width:18px;height:18px;accent-color:var(--modra)}
+.tl-tahak{min-height:40px;padding:6px 14px;border-radius:10px;border:2px solid var(--cerna);background:#FFFFFF;font-weight:700;display:flex;align-items:center;gap:8px}
+.tl-tahak span{background:var(--cerna);color:#FFFFFF;border-radius:999px;padding:0 8px;font-size:13px}
+.tl-znovu{min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid #A39B8E;background:transparent;font-weight:700;font-size:14px}
+.tl-znovu:hover{border-color:var(--cerna)}
+.mapa{padding:6px 28px 0;max-width:1840px;margin:0 auto}
+.mapa ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.mapa button{width:40px;height:40px;border-radius:8px;border:1.5px solid #A39B8E;background:transparent;color:#5A5A5A;font-weight:600;font-size:14px;font-family:var(--mono)}
+.mapa button:hover{border-color:var(--cerna);color:var(--cerna)}
+.mapa button[aria-current="step"]{border:2px solid var(--cerna);color:var(--cerna);font-weight:800;box-shadow:0 0 0 3px var(--papir),0 0 0 5px var(--cerna)}
+.mapa .oddel{width:10px}
+.lista-hry{max-width:1840px;margin:0 auto}
+.mise-lista{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;max-width:1840px;margin:0 auto;padding:18px 28px 2px}
+.ml-nazev{margin:0;font-family:var(--disp);font-weight:800;font-size:24px;line-height:1.1}
+.ml-cislo{background:var(--cerna);color:var(--papir);padding:0 8px;border-radius:4px}
+.kroky{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:6px}
+.krok-sipka{width:18px;height:2px;background:#A39B8E}
+.krok{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 6px;border-radius:999px;border:1.5px solid #A39B8E;background:transparent;color:#5A5A5A;font-size:15px;font-weight:600}
+.krok-c{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;font-size:13px;font-weight:800}
+.krok.hotovy{color:var(--cerna);border-color:var(--cerna)}
+.krok.hotovy .krok-c{background:var(--zelena);border-color:var(--zelena);color:var(--cerna)}
+.krok[aria-current="step"]{background:var(--ruzova);color:var(--cerna);border:2px solid var(--cerna);font-weight:800;box-shadow:3px 3px 0 var(--cerna)}
+.krok[aria-current="step"] .krok-c{background:var(--cerna);color:#FFFFFF;border-color:var(--cerna)}
+.krok:disabled{cursor:default;opacity:.7}
+.ml-co{margin:0;flex:1 1 280px;font-size:16px;font-weight:600;color:var(--cerna)}
+
+/* rozložení hry */
+.hra-mrizka{display:grid;grid-template-columns:minmax(270px,340px) minmax(320px,380px) minmax(0,1fr);gap:20px;padding:16px 28px 40px;max-width:1840px;margin:0 auto;align-items:start}
+.panel{min-width:0}
+.chat{background:#FFFFFF;border:2px solid var(--cerna);border-radius:14px;display:flex;flex-direction:column}
+.chat-hlava{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:14px 16px 10px;border-bottom:1px solid var(--linka)}
+.chat-hlava p{margin:0}
+.chat-info{font-size:13px;color:var(--sedy-2)}
+.chat-zpravy{padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px;max-height:640px;overflow-y:auto}
+.sys{align-self:center;margin:0;font-size:13px;color:var(--sedy-2);background:var(--papir-2);border-radius:999px;padding:2px 12px}
+.zprava{display:flex;gap:10px;align-items:flex-start}
+.avatar{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.zprava-telo{display:flex;flex-direction:column;gap:3px;min-width:0}
+.zprava-kdo{margin:0;font-size:13px;font-weight:600}
+.bublina{margin:0;align-self:flex-start;background:var(--papir-2);border-radius:4px 12px 12px 12px;padding:8px 10px}
+.bublina pre{margin:6px 0 0;white-space:pre-wrap;background:#FFFFFF;border-radius:6px;padding:6px 8px;font-size:13px}
+.bublina.chyba{background:var(--chyba-svetla);border:1px solid var(--chyba)}
+.bublina.ok{background:var(--ok-svetla);border:1px solid var(--ok)}
+.ukol{background:var(--ruzova);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.ukol p{margin:0}
+.ukol-nazev{font-family:var(--disp);font-weight:800;font-size:18px;line-height:1.2}
+.karta-chat{border:2px solid var(--cerna);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.karta-chat.aktivni{border:3px solid var(--ruzova);padding:13px}
+.karta-chat > p{margin:0}
+.karta-popis{font-size:13px;font-weight:600;color:var(--sedy-2)}
+.otazka{font-weight:700;font-size:16px}
+.strom{margin:0;background:var(--papir-2);border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.5}
+.volba{display:flex;align-items:center;gap:12px;text-align:left;padding:10px;border-radius:10px;border:2px solid var(--linka);background:#FFFFFF;min-height:48px}
+.volba:hover:not(:disabled){border-color:var(--cerna)}
+.volba:disabled{cursor:default}
+.volba.spravne{border-color:var(--ok);background:var(--ok-svetla)}
+.volba.muj{border:3px solid var(--cerna)}
+.volba-pismeno{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--cerna);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.volba-text{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.volba-text b{font-weight:600}
+.volba-text .mono{font-size:13.5px;font-weight:600}
+.volba-hlasy{font-size:13px;color:#3A3A3A}
+.stitky{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.stitek{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid var(--cerna)}
+.stitek.spr{background:var(--zelena);border-color:var(--zelena)}
+.mini{flex:none;display:flex;width:96px;height:52px;border:2px solid var(--modra);border-radius:6px;padding:5px;background:#FFFFFF;overflow:hidden}
+.mini.vys{height:64px}
+.mb{display:block;flex:none;background:var(--ruzova);box-shadow:inset 0 0 0 1.5px #9E1F62;border-radius:2px}
+.mk{display:flex;flex-direction:column;gap:2px;width:44%;height:100%;padding:2px;border:1.5px solid #9E1F62;border-radius:3px}
+.radek{display:flex;flex-direction:column;gap:6px}
+.radek-popis{margin:0;font-size:13.5px;color:var(--sedy)}
+.cipy{display:flex;flex-wrap:wrap;gap:6px}
+.cip{min-height:40px;padding:6px 12px;border-radius:8px;border:2px solid var(--cerna);background:#FFFFFF;font-family:var(--mono);font-size:13.5px}
+.cip[aria-pressed="true"]{background:var(--cerna);color:#FFFFFF}
+.cip:disabled{cursor:default;opacity:.75}
+.cip-pozn{margin:0;font-size:13.5px;color:var(--sedy);min-height:1.45em}
+.akce{display:flex;flex-wrap:wrap;gap:8px}
+.tl-hlavni{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid var(--cerna);background:var(--ruzova);color:var(--cerna);font-weight:800;font-size:16px;box-shadow:4px 4px 0 var(--cerna)}
+.tl-hlavni:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--cerna)}
+.tl-hlavni:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--cerna)}
+.tl-dal::after{content:" →"}
+.chat-zpravy > .akce .tl-hlavni,.prace-obsah > .akce .tl-hlavni{flex:1}
+.tl-vedlejsi{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--cerna);background:#FFFFFF;font-weight:700}
+.tl-vedlejsi:disabled{color:#8A8378;border-color:#8A8378;cursor:not-allowed}
+.pruhy{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pruhy li{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;border:2px solid var(--linka);font-size:14px}
+.pruhy li.ted{border-color:var(--cerna);font-weight:700}
+.pruhy li.hotovo{background:var(--ok-svetla);border-color:var(--ok)}
+.tahak-mini{border:2px solid var(--cerna);border-radius:12px;padding:10px 14px}
+.tahak-mini summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.tahak-mini ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+
+/* pracovní panel: v kroku Tipni si anketa, v kroku Zkus čipy; kód je vidět až v kroku Oprav */
+.prace{background:#FFFFFF;border:2px solid var(--cerna);border-radius:14px}
+.prace-obsah{padding:16px;display:flex;flex-direction:column;gap:12px}
+.prace .karta-chat,.prace .karta-chat.aktivni{border:0;padding:0}
+.prace .otazka{font-size:17px}
+.jen-uzke{display:none}
+.hra-mrizka[data-faze="tipni"] > .editor,.hra-mrizka[data-faze="zkus"] > .editor{display:none}
+.hra-mrizka:not([data-faze="tipni"]):not([data-faze="zkus"]) > .prace{display:none}
+
+/* editor */
+.editor{background:var(--cerna);color:#EDEDED;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+/* hierarchie: panel, ve kterém se právě pracuje, má růžový stín */
+.hra-mrizka[data-faze="tipni"] > .prace,.hra-mrizka[data-faze="zkus"] > .prace,.hra-mrizka[data-faze="hotovo"] > .chat,
+.hra-mrizka[data-faze="oprav"] > .editor,.hra-mrizka[data-faze="finale"] > .editor{box-shadow:6px 6px 0 var(--ruzova)}
+.zalozky{display:flex;gap:6px}
+.zalozka{min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid #4A4A4A;background:transparent;color:#EDEDED;font-family:var(--mono);font-size:13.5px}
+.zalozka[aria-pressed="true"]{border-color:var(--ruzova);background:var(--ruzova);color:var(--cerna);font-weight:600}
+.ed-popis{margin:0;font-size:13px;color:#BDBDBD}
+.soubor{font-family:var(--mono);font-size:14px;line-height:1.7;display:flex;flex-direction:column}
+.sel{color:#FFB3D9}
+.zl{color:#BDBDBD;padding-left:16px;white-space:pre-wrap}
+.zl.zaka{color:#EDEDED}
+.sbaleny summary{list-style:none;cursor:pointer;border-radius:4px;color:#9A9A9A}
+.sbaleny summary .sel{color:#C9A3B6}
+.sbaleny summary::-webkit-details-marker{display:none}
+.sbaleny summary:hover{background:#262626}
+.sbaleny[open] > summary .tecky{display:none}
+.blok-edit{margin:8px -18px;padding:8px 18px;background:rgba(255,79,163,.16);border-left:4px solid var(--ruzova);display:flex;flex-direction:column;gap:4px}
+.role{margin-left:8px;font-family:var(--sans);font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;border:2px solid transparent}
+.role-rodic{background:var(--modra);color:#FFFFFF}
+.role-dite{border-color:var(--ruzova);color:#FFB3D9}
+.role-obal{border:2px dashed #9A9A9A;color:#EDEDED}
+.sem{margin-left:8px;font-family:var(--sans);font-size:12px;font-weight:700;background:var(--ruzova);color:var(--cerna);border-radius:999px;padding:1px 8px}
+.blok-edit textarea{display:block;width:calc(100% - 16px);margin:2px 0 2px 16px;min-height:62px;resize:vertical;background:#262626;color:#FFFFFF;border:1px solid var(--ruzova);border-radius:6px;padding:6px 10px;font:14px/1.6 var(--mono)}
+.blok-edit textarea::placeholder{color:#9A9A9A}
+.blok-edit textarea:disabled{opacity:.5;cursor:not-allowed}
+.naseptavac{display:flex;flex-wrap:wrap;gap:6px;margin-left:16px}
+.naseptavac:empty{display:none}
+.naseptavac button{min-height:32px;padding:2px 10px;border-radius:6px;border:1px solid var(--ruzova);background:transparent;color:#FFFFFF;font:13px var(--mono)}
+#html-view{display:flex;flex-direction:column;gap:12px}
+#html-view[hidden]{display:none}
+.soubor-html{font:13px/1.6 var(--mono);color:#EDEDED}
+.hl{--k:2ch;display:block;padding-left:calc(var(--d,0) * var(--k) + 2ch);text-indent:-2ch;white-space:pre-wrap;overflow-wrap:break-word}
+.role-par{display:inline-flex;text-indent:0;white-space:nowrap}
+.role-par .role:first-child{margin-left:0}
+@media (max-width:899px){.hl{--k:1.5ch}}
+.ha{color:#BDBDBD}
+.hv{color:#FFFFFF}
+.htext{color:#EDEDED}
+.sbaleny summary .ha,.sbaleny summary .hv{color:#9A9A9A}
+.sbaleny[open] > summary .ha{color:#BDBDBD}
+.sbaleny[open] > summary .hv{color:#FFFFFF}
+.sbaleny[open] > summary .sel{color:#FFB3D9}
+
+/* náhled */
+.nahled{display:flex;flex-direction:column;gap:12px;min-width:0}
+.prohlizec{width:100%;margin:0 auto;background:#FFFFFF;border:2px solid var(--cerna);border-radius:12px;box-shadow:6px 6px 0 var(--cerna);overflow:hidden}
+.prohlizec-lista{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;height:38px;padding:0 12px;background:#E9E3D8;border-bottom:2px solid var(--cerna)}
+.semafor{display:flex;gap:7px}
+.semafor i{display:block;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.semafor i:nth-child(1){background:#FF5F57}
+.semafor i:nth-child(2){background:#FEBC2E}
+.semafor i:nth-child(3){background:#28C840}
+.adresa{justify-self:center;width:100%;max-width:340px;height:24px;display:flex;align-items:center;justify-content:center;background:#FFFFFF;border-radius:6px;font:13px var(--sans);color:var(--sedy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ram{position:relative;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;max-height:min(70vh,760px);min-height:160px;background:#FFFFFF}
+.o-padding{position:absolute;background:repeating-linear-gradient(45deg,rgba(91,84,74,.4) 0 2px,rgba(255,255,255,.35) 2px 3px,transparent 3px 8px)}
+.lg-padding{border:2px dashed #7B7368;background:repeating-linear-gradient(45deg,rgba(91,84,74,.45) 0 2px,transparent 2px 5px)}
+.o-padding-pruh{background:repeating-linear-gradient(-45deg,rgba(91,84,74,.22) 0 2px,rgba(255,255,255,.22) 2px 3px,transparent 3px 8px)}
+.lg-padding-pruh{border:1px solid #B9B1A5;background:repeating-linear-gradient(-45deg,rgba(91,84,74,.3) 0 2px,transparent 2px 5px)}
+.scena{position:absolute;top:0;left:0;transform-origin:0 0}
+.scena.mobil{box-shadow:0 0 0 2px var(--linka)}
+#web-host{display:block}
+.vrstva{position:absolute;inset:0;pointer-events:none}
+.testy{position:fixed;left:-30000px;top:0;visibility:hidden;pointer-events:none}
+.testy > div{display:block}
+.duch{position:absolute;border:3px dashed var(--cerna);border-radius:4px;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.duch.sedi{border-style:solid;border-color:var(--ok);background:rgba(15,122,67,.10);box-shadow:none}
+.duch.sedi::after{content:"";position:absolute;top:-15px;right:-15px;width:30px;height:30px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/17px no-repeat}
+.o-rodic{position:absolute;border:4px solid var(--modra);border-radius:6px}
+.o-dite{position:absolute;border:3px solid var(--ruzova);border-radius:4px}
+.o-obal{position:absolute;border:3px dashed #7B7368;border-radius:6px}
+.o-stitek{position:absolute;left:-4px;padding:2px 10px;border-radius:6px;font:600 17px/1.3 var(--sans);color:#FFFFFF;background:var(--modra);white-space:nowrap}
+.o-obal .o-stitek{left:auto;right:-3px;background:#5B544A}
+.o-sipka{position:absolute;height:4px;background:var(--modra)}
+.o-sipka::after{content:"";position:absolute;right:-4px;top:-8px;border-left:16px solid var(--modra);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.o-sipka-v{position:absolute;width:4px;background:var(--modra)}
+.o-sipka-v::after{content:"";position:absolute;bottom:-4px;left:-8px;border-top:16px solid var(--modra);border-left:10px solid transparent;border-right:10px solid transparent}
+.o-napric{position:absolute;border-left:4px dashed var(--modra)}
+.o-popis{position:absolute;font:600 16px/1.2 var(--sans);color:var(--modra);background:rgba(255,255,255,.94);padding:1px 6px;border-radius:4px;white-space:nowrap}
+.ovladani{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.stav{font-weight:700;font-size:15px;background:#FFFFFF;border:2px solid var(--cerna);border-radius:999px;padding:4px 14px}
+.stav.vse{background:var(--ok-svetla);border-color:var(--ok);color:var(--ok)}
+.sirka{display:flex;border:2px solid var(--cerna);border-radius:10px;overflow:hidden}
+.sirka button{min-height:40px;padding:4px 12px;border:0;background:#FFFFFF;font-weight:600;font-size:14px}
+.sirka button[aria-pressed="true"]{background:var(--cerna);color:#FFFFFF}
+.prepinac{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+.prepinac input{width:20px;height:20px;accent-color:var(--modra);cursor:pointer}
+.ovladani-prava{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.legenda{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--sedy)}
+.legenda li{display:flex;align-items:center;gap:6px}
+.lg{display:inline-block;width:20px;height:14px;border-radius:3px}
+.lg-cil{border:2px dashed var(--cerna)}
+.lg-sedi{border:2px solid var(--ok);background:var(--ok-svetla)}
+.lg-rodic{border:3px solid var(--modra)}
+.lg-dite{border:2px solid var(--ruzova)}
+.lg-obal{border:2px dashed #7B7368}
+
+/* okna */
+.zaves{position:fixed;inset:0;z-index:50;background:rgba(22,22,22,.6);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.okno{background:#FFFFFF;border:2px solid var(--cerna);border-radius:16px;box-shadow:6px 6px 0 var(--cerna);width:100%;max-width:520px;padding:24px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 32px);overflow-y:auto}
+.okno.siroke{max-width:760px}
+.okno h2{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;line-height:1.1}
+.okno p{margin:0}
+.okno ol,.okno ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.hv-velke{display:flex;gap:6px;color:#C98A00}
+.hv-velke svg{width:34px;height:34px}
+.karta{border:2px solid var(--cerna);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.karta-hlava{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.karta-hlava code{font-size:16px;font-weight:600}
+.odznak{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--cerna)}
+.odznak.rodic{background:#DCE6FB}
+.odznak.dite{background:#FFD3E9}
+.odznak.oboje{background:#FFFFFF}
+.odznak.obal{background:var(--papir)}
+.preklad{font-size:17px;font-weight:700}
+.karta pre{margin:0;background:var(--cerna);color:#EDEDED;border-radius:8px;padding:10px 12px;font-size:13.5px;white-space:pre-wrap}
+.doma{background:var(--papir);border-radius:8px;padding:8px 10px}
+.kapitola-hotova{background:var(--ok-svetla);border:2px solid var(--ok);border-radius:12px;padding:12px 14px}
+.tahak-seznam{display:flex;flex-direction:column;gap:12px}
+.okno-tlacitka{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.pole{display:flex;flex-direction:column;gap:4px}
+.pole input{min-height:44px;border:2px solid var(--cerna);border-radius:8px;padding:8px 10px}
+.vysledne-css{margin:0;background:var(--cerna);color:#EDEDED;border-radius:8px;padding:12px;font-size:12.5px;max-height:300px;overflow:auto;white-space:pre}
+.crew{display:inline-flex;align-items:center;justify-content:center;width:180px;height:44px;border-radius:10px;background:var(--cerna);color:var(--ruzova);font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:.2em;border:2px solid var(--cerna);box-shadow:4px 4px 0 var(--ruzova)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#FFFFFF}#start,#hra,.testy{display:none!important}.zaves{position:static;background:none;padding:0;display:block}.okno{box-shadow:none;border:0;max-width:none;max-height:none;overflow:visible;padding:0}.okno-tlacitka{display:none}.karta{break-inside:avoid}.karta pre{background:#FFFFFF;color:#161616;border:1px solid #161616}}
+/* ---------- tablet a mobil: až na konci, aby měly přednost ---------- */
+#hra,#start{overflow-x:clip}
+.prepinac-panelu{display:none}
+.kuba-v-kodu{display:block;margin:12px 0 4px;padding:8px 10px;border-radius:8px;background:#2A2A2A;color:#EDEDED;font:14px/1.45 var(--sans)}
+.kuba-v-kodu.chyba{background:#4A1F1C;box-shadow:inset 0 0 0 1px #F97066}
+.kuba-v-kodu.ok{background:#123D29;box-shadow:inset 0 0 0 1px #3CCB7F}
+.kuba-v-kodu code{color:#FFB3D9}
+.kratky{display:none}
+@media (min-width:1181px){.nahled{position:sticky;top:12px}}
+/* tablet: panel Chat / Kód vlevo, náhled vpravo */
+@media (max-width:1180px){
+  .hra-mrizka{grid-template-columns:minmax(300px,420px) minmax(0,1fr);grid-template-areas:"prepinac nahled" "panel nahled";grid-template-rows:auto 1fr;padding:12px 20px 40px}
+  .mise-lista{padding:14px 20px 2px}
+  .hra-mrizka > .chat,.hra-mrizka > .prace,.hra-mrizka > .editor{grid-area:panel}
+  .hra-mrizka.panel-chat > .prace,.hra-mrizka.panel-chat > .editor,.hra-mrizka.panel-prace > .chat{display:none}
+  .jen-uzke{display:block}
+  html{scroll-padding-bottom:16px}
+  .nahled{grid-area:nahled;position:sticky;top:12px}
+  .prepinac-panelu{grid-area:prepinac;position:sticky;top:12px;z-index:6;display:flex;gap:4px;padding:4px;border:2px solid var(--cerna);border-radius:12px;background:#FFFFFF}
+  .prepinac-panelu button{flex:1;min-height:44px;border:0;border-radius:8px;background:transparent;font-weight:700;font-size:15px}
+  .prepinac-panelu button[aria-pressed="true"]{background:var(--cerna);color:#FFFFFF}
+  .chat-zpravy{max-height:none;overflow:visible}
+  .kuba-v-kodu{display:block}
+}
+/* mobil a tablet na výšku: náhled nahoře, přepínač dole */
+@media (max-width:899px){
+  .hra-mrizka{grid-template-columns:minmax(0,1fr);grid-template-areas:"nahled" "panel";gap:12px;padding:0 12px 96px}
+  .nahled{top:0;z-index:5;margin:0 -12px;padding:10px 12px 8px;background:var(--papir);border-bottom:2px solid var(--cerna);gap:8px}
+  .prohlizec{box-shadow:4px 4px 0 var(--cerna);border-radius:10px}
+  .prohlizec-lista{height:28px;grid-template-columns:48px minmax(0,1fr) 48px;padding:0 8px}
+  .semafor{gap:5px}
+  .semafor i{width:9px;height:9px}
+  .adresa{height:18px;font-size:12px}
+  .ram{max-height:34vh}
+  .legenda{display:none}
+  .hra-mrizka:has(#osy:checked) .legenda{display:flex}
+  .hra-mrizka:has(.blok-edit textarea:focus) .ram{max-height:20vh}
+  .hra-mrizka:has(.blok-edit textarea:focus) .prepinac,.hra-mrizka:has(.blok-edit textarea:focus) .legenda{display:none}
+  .stav{font-size:13.5px;padding:2px 10px}
+  .sirka button{padding:4px 10px;font-size:13.5px}
+  .ovladani-prava .tl-vedlejsi{padding:6px 12px;font-size:14px}
+  .hra-mrizka:has(.blok-edit textarea:focus) .ovladani-prava{margin-left:auto}
+  .ovladani{gap:8px}
+  .ovladani-prava{margin-left:0}
+  .sirka button,.tl-vedlejsi{min-height:40px}
+  .prepinac-panelu{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;border:0;border-top:2px solid var(--cerna);border-radius:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--cerna)}
+  .prepinac-panelu button{color:#FFFFFF}
+  .prepinac-panelu button[aria-pressed="true"]{background:var(--ruzova);color:var(--cerna)}
+  html{scroll-padding-bottom:80px}
+  .lista{padding:12px 12px 4px;gap:8px}
+  .mise-lista{padding:10px 12px 8px;gap:8px 12px}
+  .ml-nazev{font-size:19px;flex-basis:100%}
+  .krok{font-size:14px;padding:3px 10px 3px 4px;gap:6px;min-height:36px}
+  .krok-c{width:22px;height:22px;font-size:12px}
+  .krok-sipka{width:8px}
+  .ml-co{font-size:14px;flex-basis:100%}
+  .pasky{gap:3px}
+  .paska{width:22px}
+  .paska-crew{width:34px;font-size:8px}
+  .tl-tahak{padding:4px 8px;font-size:13.5px;gap:6px}
+  .tl-znovu{order:0;width:40px;padding:0;font-size:18px}
+  .znovu-text{display:none}
+  .pasky,.tezsi,.tl-tahak{order:1}
+  .tezsi{font-size:13.5px;gap:4px}
+  .lista-prava{display:contents}
+  .znacka{font-size:24px}
+  .podtitul{display:none}
+  .odpocet{margin-left:auto;font-size:15px;padding:4px 10px}
+  .tl-tahak{margin-left:auto}
+  .dlouhy{display:none}
+  .kratky{display:inline}
+  .mapa{padding:6px 0 0}
+  .mapa ol{flex-wrap:nowrap;overflow-x:auto;padding:2px 12px 6px;scrollbar-width:none}
+  .mapa ol::-webkit-scrollbar{display:none}
+  .mapa li{flex:none}
+  .start{padding:16px 12px 32px;gap:20px}
+  .plakat-velky{padding:24px 20px 28px}
+  .obri{font-size:clamp(96px,30vw,168px)!important}
+  .datum-velke{font-size:clamp(28px,9vw,40px)!important}
+  .okno{padding:18px}
+  .okno h2{font-size:24px}
+}
+@media (pointer:coarse){
+  .naseptavac button{min-height:40px;padding:4px 14px}
+  .krok,.zalozka{min-height:40px}
+  .blok-edit textarea,.pole input{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<div id="start" class="start" hidden>
+  <header class="lista" style="padding:0">
+    <p class="znacka">FlexFix <span>ŠUM</span></p>
+    <span class="odpocet" style="margin-left:auto">Do festivalu 14 dní</span>
+  </header>
+  <div class="start-hlavni">
+    <section class="plakat-velky" aria-label="Plakát festivalu">
+      <span class="paska-lepici" aria-hidden="true" style="top:-14px;left:40px;transform:rotate(-7deg)"></span>
+      <span class="paska-lepici" aria-hidden="true" style="top:-12px;right:40px;transform:rotate(6deg)"></span>
+      <p style="font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase">Studentský festival</p>
+      <p class="disp obri" style="margin-top:24px;font-size:168px;font-weight:800;line-height:.82;letter-spacing:-.05em;text-shadow:7px 6px 0 #1F5FD1">ŠUM</p>
+      <p class="disp datum-velke" style="margin-top:12px;font-size:40px;font-weight:800;line-height:1">13.–14. června</p>
+      <p style="font-size:18px;font-weight:600">Letní kino u řeky</p>
+      <p style="margin-top:18px;align-self:flex-start;background:#161616;color:#FF4FA3;font-weight:700;padding:6px 12px">Program brzy na webu</p>
+    </section>
+    <section class="chat" style="flex:1 1 360px;max-width:480px" aria-label="Skupinový chat ŠUM crew">
+      <div class="chat-hlava"><p><b>ŠUM crew</b></p><p class="chat-info">5 lidí · den 14</p></div>
+      <div class="chat-zpravy" id="start-chat"></div>
+    </section>
+  </div>
+  <section class="cesta" aria-label="Cesta k festivalu">
+    <p class="disp" style="margin:0;font-size:22px;font-weight:800">Cesta k festivalu · za každou kapitolu jedna páska</p>
+    <div class="cesta-pasky" id="start-pasky"></div>
+  </section>
+</div>
+
+<div id="hra" hidden>
+  <header class="lista lista-hry">
+    <p class="znacka">FlexFix <span>ŠUM</span></p>
+    <p class="podtitul">Studentský festival. Web děláš ty.</p>
+    <div class="lista-prava">
+      <span class="odpocet" id="odpocet"></span>
+      <div class="pasky" id="pasky"></div>
+      <label class="tezsi"><input type="checkbox" id="tezsi"> <span class="dlouhy">Těžší verze bez obrysů</span><span class="kratky">Bez obrysů</span></label>
+      <button type="button" class="tl-tahak" id="tahak-btn">Taháček <span id="tahak-pocet">0</span></button>
+      <button type="button" class="tl-znovu" id="znovu-btn" aria-label="Začít znovu" title="Začít znovu"><span aria-hidden="true">↺</span><span class="znovu-text" aria-hidden="true"> Začít znovu</span></button>
+    </div>
+  </header>
+  <nav class="mapa" aria-label="Mapa misí"><ol id="mapa"></ol></nav>
+  <section class="mise-lista" id="mise-lista" aria-label="Kde právě jsi" aria-live="polite"></section>
+  <main class="hra-mrizka panel-prace" data-faze="tipni">
+    <div class="prepinac-panelu" role="group" aria-label="Co zobrazit">
+      <button type="button" data-panel="chat" aria-pressed="false">Chat</button>
+      <button type="button" data-panel="prace" aria-pressed="true" id="tl-prace">Anketa</button>
+    </div>
+    <section class="panel chat" aria-label="Skupinový chat ŠUM crew">
+      <div class="chat-hlava"><p><b>ŠUM crew</b></p><p class="chat-info" id="chat-info"></p></div>
+      <div class="chat-zpravy" id="chat"></div>
+    </section>
+    <section class="panel prace" id="prace-panel" aria-label="Anketa">
+      <div class="prace-obsah" id="prace"></div>
+    </section>
+    <section class="panel editor" aria-label="Editor">
+      <div class="zalozky">
+        <button type="button" class="zalozka" data-pohled="css" aria-pressed="true">styl.css</button>
+        <button type="button" class="zalozka" data-pohled="html" aria-pressed="false">index.html</button>
+      </div>
+      <div id="editor"></div>
+      <div id="html-view" hidden></div>
+    </section>
+    <section class="nahled" aria-label="Náhled webu festivalu">
+      <div class="prohlizec" id="prohlizec">
+        <div class="prohlizec-lista" aria-hidden="true"><span class="semafor"><i></i><i></i><i></i></span><span class="adresa">index.html</span></div>
+        <div class="ram" id="ram"><div class="scena" id="scena"><div id="web-host"></div><div class="vrstva" id="vrstva"></div></div></div>
+      </div>
+      <div class="ovladani">
+        <span class="stav" id="stav" aria-live="polite"></span>
+        <div class="sirka" id="sirka" role="group" aria-label="Šířka náhledu">
+          <button type="button" data-sirka="pc" aria-pressed="true">Počítač</button>
+          <button type="button" data-sirka="mobil" aria-pressed="false">Mobil</button>
+        </div>
+        <label class="prepinac"><input type="checkbox" id="osy"> Ukaž osy</label>
+        <div class="ovladani-prava">
+          <button type="button" class="tl-vedlejsi" id="zkontrolovat" hidden>Zkontrolovat pruh</button>
+          <button type="button" class="tl-vedlejsi" id="napoveda">Nápověda (−1 hvězda)</button>
+        </div>
+      </div>
+      <ul class="legenda" id="legenda"></ul>
+    </section>
+  </main>
+</div>
+
+<div class="testy" aria-hidden="true"><div id="t-cil-pc"></div><div id="t-cil-mobil"></div><div id="t-zak-pc"></div><div id="t-zak-mobil"></div></div>
+<div id="okno-misto"></div>
+
+<script>
+(() => {
+'use strict';
+const SIRKA = { pc: 900, mobil: 390 };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const cz = t => t.replace(/(?<=^|[\s(„])([vkszouaiVKSZOUAI]) /g, '$1\u00a0').replace(/(\d) (?=px\b|Kč\b|hvězd)/g, '$1\u00a0');
+const fmt = t => cz(esc(t)).replace(/`([^`]+)`/g, (m, k) => '<code>' + k.replace(/\u00a0/g, ' ') + '</code>');
+
+/* ---------- lidé, kapitoly ---------- */
+const LIDE = {
+  B: { jmeno: 'Bára', role: 'organizace', barva: '#FF4FA3', text: '#161616' },
+  O: { jmeno: 'Ondra', role: 'kapely', barva: '#1F5FD1', text: '#FFFFFF' },
+  T: { jmeno: 'Tereza', role: 'fotky a grafika', barva: '#00A95C', text: '#161616' },
+  K: { jmeno: 'Kuba', role: 'zvuk', barva: '#161616', text: '#FFFFFF' }
+};
+const KAPITOLY = [
+  { nazev: 'Řada', mise: [1, 2, 3, 4, 5], dny: 'dny 14–11', barva: '#00A95C', paska: 'zelenou' },
+  { nazev: 'Napříč', mise: [6, 7, 8], dny: 'dny 10–8', barva: '#1F5FD1', paska: 'modrou' },
+  { nazev: 'Prostor', mise: [9, 10, 11], dny: 'dny 7–5', barva: '#FF4FA3', paska: 'růžovou' },
+  { nazev: 'Krabice v krabici', mise: [12, 13, 14, 15], dny: 'dny 4–1', barva: '#161616', paska: 'černou' }
+];
+const kapitolaMise = id => KAPITOLY.findIndex(k => k.mise.includes(id));
+
+/* ---------- obrázky v náhledu (v HTML zůstávají skutečné cesty) ---------- */
+function obr(pozadi, popredi, tvar) {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120' preserveAspectRatio='none'><rect width='160' height='120' fill='${pozadi}'/>${tvar(popredi)}<\/svg>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+const kapelaTvar = c => `<circle cx='54' cy='54' r='17' fill='${c}'/><circle cx='108' cy='50' r='19' fill='${c}'/><rect y='92' width='160' height='28' fill='${c}'/>`;
+const merchTvar = c => `<rect x='50' y='28' width='60' height='66' rx='8' fill='${c}'/><circle cx='80' cy='60' r='12' fill='#FF4FA3'/>`;
+const novinkaTvar = c => `<circle cx='80' cy='60' r='34' fill='${c}'/><circle cx='80' cy='60' r='12' fill='#FFFFFF'/>`;
+const OBRAZKY = {
+  'obrazky/kapela-1.jpg': obr('#FF4FA3', '#161616', kapelaTvar),
+  'obrazky/kapela-2.jpg': obr('#1F5FD1', '#FFFFFF', kapelaTvar),
+  'obrazky/kapela-3.jpg': obr('#161616', '#FF4FA3', kapelaTvar),
+  'obrazky/merch-1.jpg': obr('#F3EEE4', '#161616', merchTvar),
+  'obrazky/merch-2.jpg': obr('#F3EEE4', '#1F5FD1', merchTvar),
+  'obrazky/merch-3.jpg': obr('#F3EEE4', '#161616', merchTvar),
+  'obrazky/merch-4.jpg': obr('#F3EEE4', '#00A95C', merchTvar),
+  'obrazky/novinka-1.jpg': obr('#1F5FD1', '#FF4FA3', novinkaTvar),
+  'obrazky/novinka-2.jpg': obr('#5A5A5A', '#F3EEE4', novinkaTvar)
+};
+const sObrazky = html => html.replace(/src="(obrazky\/[^"]+)"/g, (m, p) => `src="${OBRAZKY[p] || ''}"`);
+
+/* ---------- styl.css festivalu ----------
+   d.m = mise, ve které deklaraci píše žák; d.f = ve finále ji píše žák (true) nebo zůstane hotová (false);
+   d.od / d.do = od které / do které mise v souboru je. */
+const d = (t, o) => Object.assign({ t }, o || {});
+const PRAVIDLA = [
+  { sel: '*', decls: [d('box-sizing: border-box;'), d('margin: 0;'), d('padding: 0;')] },
+  { sel: 'body', decls: [d("font-family: 'IBM Plex Sans', sans-serif;"), d('font-size: 16px;'), d('line-height: 1.45;'), d('color: #161616;')] },
+  { sel: 'header, section, footer', decls: [d('padding: 24px 0;')] },
+  { sel: 'header', trap: [4], decls: [d('background: #FF4FA3;')] },
+  { sel: '.container', pruh: 1, decls: [d('padding: 0 24px;'), d('max-width: 720px;', { m: 1 }), d('margin: 0 auto;', { m: 1 })] },
+  { sel: 'header .container', pruh: 1, decls: [d('display: flex;', { m: 4 }), d('gap: 24px;', { od: 4 }), d('justify-content: space-between;', { m: 5 }), d('align-items: center;', { m: 6 })] },
+  { sel: '.logo', decls: [d('display: block;'), d("font-family: 'Bricolage Grotesque', sans-serif;"), d('font-size: 32px;', { do: 5 }), d('font-size: 48px;', { od: 6 }), d('font-weight: 800;'), d('color: #161616;'), d('text-decoration: none;')] },
+  { sel: 'nav', od: 2, pruh: 1, decls: [d('display: flex;', { m: 2 }), d('gap: 16px;', { m: 3, f: false })] },
+  { sel: 'nav a', decls: [d('display: block;'), d('padding: 8px 12px;'), d('background: #161616;'), d('color: #FF4FA3;'), d('font-weight: 700;'), d('text-decoration: none;')] },
+  { sel: '.kosik', od: 11, pruh: 1, dite: true, decls: [d('padding: 6px 12px;'), d('border: 2px solid #161616;'), d('color: #161616;'), d('font-weight: 700;'), d('text-decoration: none;'), d('margin-left: auto;', { m: 11 })] },
+  { sel: 'h1', decls: [d('margin-bottom: 8px;'), d("font-family: 'Bricolage Grotesque', sans-serif;"), d('font-size: 40px;'), d('line-height: 1.05;')] },
+  { sel: 'h2', od: 7, decls: [d('margin-bottom: 16px;'), d("font-family: 'Bricolage Grotesque', sans-serif;"), d('font-size: 28px;')] },
+  { sel: 'h3', od: 7, decls: [d('margin-bottom: 4px;'), d('font-size: 18px;')] },
+  { sel: '.uvod .container', od: 7, pruh: 2, decls: [d('min-height: 280px;'), d('display: flex;', { f: true }), d('flex-direction: column;', { m: 7 }), d('justify-content: center;', { f: true }), d('align-items: center;', { m: 8 })] },
+  { sel: '.datum', od: 7, decls: [d('font-size: 20px;'), d('font-weight: 700;')] },
+  { sel: '.tlacitko', od: 7, decls: [d('margin-top: 16px;'), d('padding: 12px 24px;'), d('background: #161616;'), d('color: #FF4FA3;'), d('font-weight: 700;'), d('text-decoration: none;')] },
+  { sel: '.karty', od: 7, pruh: 3, decls: [d('display: flex;', { f: true }), d('flex-wrap: wrap;', { f: true }), d('gap: 16px;')] },
+  { sel: '.kapela', od: 7, decls: [d('width: 200px;')] },
+  { sel: '.fotka', od: 7, decls: [d('display: block;'), d('width: 100%;'), d('height: 120px;'), d('object-fit: cover;'), d('margin-bottom: 8px;')] },
+  { sel: '.kapela a', od: 7, decls: [d('color: #161616;'), d('font-weight: 700;')] },
+  { sel: '.hledani', od: 9, pruh: 4, decls: [d('display: flex;', { f: true }), d('gap: 12px;'), d('align-items: center;', { f: true })] },
+  { sel: '.hledani input', od: 9, pruh: 4, dite: true, decls: [d('padding: 10px 12px;'), d('border: 2px solid #161616;'), d('font-size: 16px;'), d('flex: 1;', { m: 9 })] },
+  { sel: '.hledani button', od: 9, decls: [d('padding: 10px 16px;'), d('border: 0;'), d('background: #161616;'), d('color: #FFFFFF;'), d('font-size: 16px;'), d('font-weight: 700;')] },
+  { sel: '.produkty', od: 10, pruh: 5, decls: [d('display: flex;', { f: true }), d('gap: 16px;'), d('flex-wrap: wrap;', { m: 10 })] },
+  { sel: '.produkt', od: 10, pruh: 5, decls: [d('padding: 12px;'), d('border: 2px solid #161616;'), d('flex: 1;', { f: true }), d('min-width: 240px;', { m: 10 }), d('display: flex;', { m: 12 }), d('flex-direction: column;', { m: 12 }), d('gap: 8px;', { od: 12 })] },
+  { sel: '.cena', od: 10, decls: [d('margin-bottom: 8px;'), d('font-weight: 700;')] },
+  { sel: '.do-kosiku', od: 10, pruh: 5, dite: true, decls: [d('display: block;'), d('padding: 8px 12px;'), d('background: #FF4FA3;'), d('color: #161616;'), d('font-weight: 700;'), d('text-align: center;'), d('text-decoration: none;'), d('margin-top: auto;', { m: 12 })] },
+  { sel: '.clanky', od: 14, pruh: 6, decls: [d('display: flex;', { m: 14 }), d('flex-wrap: wrap;', { m: 14 }), d('gap: 24px;')] },
+  { sel: '.clanek', od: 13, pruh: 6, decls: [d('display: flex;', { f: true }), d('gap: 16px;'), d('align-items: flex-start;', { m: 13, alt: ['align-items: center;'] }), d('flex: 1;', { m: 14 }), d('min-width: 280px;', { m: 14 })] },
+  { sel: '.clanek img', od: 13, decls: [d('width: 120px;')] },
+  { sel: 'footer', decls: [d('background: #161616;'), d('color: #FFFFFF;')] },
+  { sel: 'footer a', decls: [d('color: #FFFFFF;'), d('text-decoration: none;')] },
+  { sel: 'footer .container', pruh: 7, decls: [d('display: flex;', { f: true }), d('gap: 32px;'), d('justify-content: center;', { m: 5 })] },
+  { sel: 'footer nav', od: 15, pruh: 7, decls: [d('flex-direction: column;', { m: 15 })] },
+];
+const jeFinaleZaka = x => x.f === true || (!!x.m && x.f !== false);
+
+/* ---------- index.html festivalu podle dne ---------- */
+function stranka(m) {
+  const p = [];
+  p.push(`<header><div class="container" data-t="obal-hlavicka"><a class="logo" href="index.html" data-t="logo">ŠUM</a><nav data-t="nav"><a href="program.html" data-t="n1">Program</a><a href="kapely.html" data-t="n2">Kapely</a><a href="vstupenky.html" data-t="n3">Vstupenky</a><a href="kde-to-je.html" data-t="n4">Kde to je</a></nav>${m >= 11 ? '<a class="kosik" href="kosik.html" data-t="kosik">Košík</a>' : ''}</div></header>`);
+  p.push('<main>');
+  if (m < 7) p.push('<section class="uvod"><div class="container" data-t="obal-uvod"><h1>Dva dny hudby u řeky</h1><p>Program a kapely najdeš v menu.</p></div></section>');
+  else p.push('<section class="uvod"><div class="container"><h1 data-t="u-h1">Dva dny hudby u řeky</h1><p class="datum" data-t="u-datum">13.–14. června · Letní kino u řeky</p><a class="tlacitko" href="vstupenky.html" data-t="u-tlacitko">Vstupenky</a></div></section>');
+  if (m >= 7) {
+    const kapely = [
+      ['vlnolam', 'Vlnolam', 'indie rock', 'Kapela Vlnolam na pódiu'],
+      m >= 13 ? ['nocni-linka', 'Noční linka', 'elektronika', 'Kapela Noční linka na pódiu'] : ['kyslik', 'Kyslík', 'elektronika', 'Kapela Kyslík na pódiu'],
+      ['sedm-minut', 'Sedm minut', 'punk', 'Kapela Sedm minut na pódiu']
+    ];
+    p.push('<section class="kapely"><div class="container"><h2>Kapely</h2><div class="karty">' + kapely.map((k, i) => `<article class="kapela"><img class="fotka" src="obrazky/kapela-${i + 1}.jpg" alt="${k[3]}" data-t="k${i + 1}-foto"><h3 data-t="k${i + 1}-jmeno">${k[1]}</h3><p class="zanr" data-t="k${i + 1}-zanr">${k[2]}</p><a href="kapely.html#${k[0]}" data-t="k${i + 1}-odkaz">Poslechnout</a></article>`).join('') + '</div></div></section>');
+  }
+  if (m >= 9) p.push('<section class="program"><div class="container"><h2>Program</h2><form class="hledani"><label for="hledat" data-t="h-label">Hledej kapelu</label><input id="hledat" type="search" placeholder="třeba Vlnolam" data-t="h-input"><button type="submit" data-t="h-btn">Hledat</button></form></div></section>');
+  if (m >= 10) {
+    const zbozi = [
+      ['Tričko ŠUM', '350 Kč', 'Černé tričko s růžovým nápisem ŠUM'],
+      ['Plátěná taška', '200 Kč', 'Plátěná taška s logem festivalu'],
+      ['Mikina s kapucí a velkým logem na zádech', '690 Kč', 'Mikina s logem ŠUM na zádech'],
+      ['Odznak', '60 Kč', 'Kulatý odznak s logem festivalu']
+    ];
+    p.push('<section class="merch"><div class="container"><h2>Merch</h2><div class="produkty">' + zbozi.map((z, i) => `<article class="produkt" data-t="p${i + 1}"><img class="fotka" src="obrazky/merch-${i + 1}.jpg" alt="${z[2]}"><h3>${z[0]}</h3><p class="cena">${z[1]}</p><a class="do-kosiku" href="kosik.html" data-t="p${i + 1}-btn">Do košíku</a></article>`).join('') + '</div></div></section>');
+  }
+  if (m >= 13) {
+    let clanky = '<article class="clanek" data-t="c1"><img src="obrazky/novinka-1.jpg" alt="Kapela Noční linka při zkoušce" data-t="c1-img"><div class="text" data-t="c1-text"><h3>Kyslík nepřijede, zahraje Noční linka</h3><p>Kyslík musel zrušit celé letní turné, takže na ŠUM nepřijede. Místo nich v sobotu ve 21:00 zahraje Noční linka, která se ozvala pár hodin po zprávě. Vstupenky platí dál a nic vyměňovat nemusíte. Program jsme upravili a nové pořadí najdete výš na stránce.</p></div></article>';
+    if (m >= 14) clanky += '<article class="clanek" data-t="c2"><img src="obrazky/novinka-2.jpg" alt="Mraky nad letním kinem" data-t="c2-img"><div class="text"><h3>V sobotu může pršet</h3><p>Koncerty se hrají i za deště. U vstupu budou pláštěnky s logem ŠUM.</p></div></article>';
+    p.push(`<section class="novinky"><div class="container"><h2>Novinky</h2><div class="clanky">${clanky}</div></div></section>`);
+  }
+  p.push('</main>');
+  if (m < 15) p.push('<footer><div class="container"><a href="sponzori.html#kavarna" data-t="s1">Kavárna Na Rohu</a><a href="sponzori.html#tiskarna" data-t="s2">Tiskárna Rastr</a><a href="sponzori.html#klub" data-t="s3">Městský klub</a></div></footer>');
+  else p.push('<footer><div class="container"><nav data-t="f1"><h3>Kontakt</h3><a href="kontakt.html">Napiš nám</a><a href="kde-to-je.html">Kde to je</a></nav><nav data-t="f2"><h3>Sponzoři</h3><a href="sponzori.html#kavarna">Kavárna Na Rohu</a><a href="sponzori.html#tiskarna">Tiskárna Rastr</a><a href="sponzori.html#klub">Městský klub</a></nav><nav data-t="f3"><h3>Sítě</h3><a href="https://www.instagram.com/">Instagram</a><a href="https://www.youtube.com/">YouTube</a></nav></div></footer>');
+  return `<div class="web">${p.join('')}</div>`;
+}
+
+/* ---------- obrázky v anketách ---------- */
+const b = st => `<i class="mb" style="${st}"></i>`;
+const mini = (st, vnitrek, vys) => `<span class="mini${vys ? ' vys' : ''}" aria-hidden="true" style="${st}">${vnitrek}</span>`;
+const mk = (vnitrek, st) => `<span class="mk" style="${st || ''}">${vnitrek}</span>`;
+const LOGO_MENU = b('width:16%;height:100%') + b('width:36%;height:100%');
+const HLAVA3 = b('width:14%;height:100%') + b('width:34%;height:100%') + b('width:14%;height:100%');
+const PICS = {
+  m1a: mini('', b('width:55%;height:100%')),
+  m1b: mini('justify-content:center', b('width:55%;height:100%')),
+  m1c: mini('flex-direction:column;justify-content:center;gap:5px', b('width:100%;height:4px').repeat(4)),
+  m2a: mini('flex-direction:column;gap:3px', b('width:28%;height:7px').repeat(4)),
+  m2b: mini('', b('width:18%;height:100%').repeat(4)),
+  m2c: mini('flex-direction:column;gap:3px', b('width:100%;height:7px').repeat(4)),
+  m3a: mini('gap:8px', b('width:16%;height:100%').repeat(4)),
+  m3b: mini('padding:11px', b('width:16%;height:100%').repeat(4)),
+  m3c: mini('', b('width:23%;height:100%').repeat(4)),
+  m5a: mini('justify-content:center;gap:4px', LOGO_MENU),
+  m5b: mini('justify-content:space-between', LOGO_MENU),
+  m5c: mini('justify-content:flex-end;gap:4px', LOGO_MENU),
+  m6a: mini('align-items:center;gap:4px', b('width:20%;height:100%') + b('width:44%;height:40%')),
+  m6b: mini('justify-content:center;align-items:flex-start;gap:4px', b('width:20%;height:100%') + b('width:44%;height:40%')),
+  m6c: mini('align-items:flex-start;gap:4px', b('width:20%;height:40%') + b('width:44%;height:40%')),
+  m7a: mini('flex-direction:column;justify-content:center;gap:3px', b('width:100%;height:8px').repeat(3), true),
+  m7b: mini('flex-direction:column;gap:3px', b('width:100%;height:8px').repeat(3), true),
+  m7c: mini('justify-content:center;gap:3px', b('width:24%;height:100%').repeat(3), true),
+  m8a: mini('flex-direction:column;justify-content:center;align-items:center;gap:3px', b('width:30%;height:8px').repeat(3), true),
+  m8b: mini('flex-direction:column;justify-content:center;align-items:flex-start;gap:3px', b('width:30%;height:8px').repeat(3), true),
+  m8c: mini('flex-direction:column;justify-content:center;gap:3px', b('width:100%;height:8px').repeat(3), true),
+  m9a: mini('align-items:center;gap:4px', b('width:18%;height:40%') + b('flex:1;height:40%') + b('width:18%;height:40%')),
+  m9b: mini('flex-wrap:wrap;align-content:center;gap:4px', b('width:18%;height:30%') + b('width:76%;height:30%') + b('width:18%;height:30%')),
+  m9c: mini('align-items:center;gap:4px', b('width:18%;height:40%') + b('width:2%;height:40%') + b('width:18%;height:40%')),
+  m10a: mini('gap:3px', b('width:8%;height:100%').repeat(4)),
+  m10b: mini('gap:3px', b('width:40%;height:100%').repeat(4)),
+  m10c: mini('flex-wrap:wrap;align-content:center;gap:3px', b('width:47%;height:18px').repeat(4)),
+  m11a: mini('gap:3px', b('width:14%;height:100%') + b('width:34%;height:100%') + b('width:14%;height:100%;margin-left:auto')),
+  m11b: mini('justify-content:center;gap:3px', HLAVA3),
+  m11c: mini('justify-content:space-between', HLAVA3),
+  m12a: mini('justify-content:space-between', mk(b('height:12px') + b('height:5px') + b('height:5px') + b('height:8px;margin-top:auto')) + mk(b('height:12px') + b('height:5px') + b('height:8px;margin-top:auto'))),
+  m12b: mini('justify-content:space-between', mk(b('height:12px') + b('height:5px') + b('flex:1')) + mk(b('height:12px') + b('height:5px') + b('flex:1'))),
+  m12c: mini('justify-content:space-between', mk(b('height:12px') + b('height:5px') + b('height:5px')) + mk(b('height:12px') + b('height:5px')))
+};
+
+/* ---------- mise ---------- */
+const MISE = [
+{
+  id: 1, den: 14, nazev: 'Obal na obsah', kdo: 'B',
+  uvod: [{ sys: 'Bára tě přidala do skupiny' }, { kdo: 'B', t: 'Ahoj. Prý umíš trochu HTML, tak jsem tě přidala.' }, { kdo: 'B', t: 'Web festivalu je rozbitý a za 14 dní otevíráme brány.' }, { kdo: 'O', t: 'Žádný stres.' }, { kdo: 'O', t: 'Dobře, trochu stres.' }, { kdo: 'K', t: 'Kdyby něco nešlo, napiš. Weby jsem kdysi dělal, než jsem přešel na kabely.' }],
+  zprava: 'Vítej v týmu. Na velkém monitoru utíká text až do rohů, takhle to do tisku nedám.',
+  ukol: 'Obsah má být nejvýš 720 px široký a uprostřed.',
+  anketa: {
+    otazka: 'Obalu `.container` dáš `max-width: 720px` a `margin: 0 auto`. Co udělá obsah?',
+    volby: [{ t: 'Zúží se a zůstane vlevo', pic: 'm1a' }, { t: 'Zúží se a postaví se doprostřed', pic: 'm1b' }, { t: 'Zmenší se mu písmo', pic: 'm1c' }],
+    ok: 1, hlasy: { B: 1, O: 0, T: 1 },
+    kuba: 'Béčko. `max-width` je strop šířky. `margin: 0 auto` dá obsah doprostřed.'
+  },
+  zkus: [
+    { popis: '.container { max-width: … }', volby: [
+      { t: 'none', css: '.container{max-width:none}', pozn: 'Žádný strop: obsah jde přes celou šířku.' },
+      { t: '480px', css: '.container{max-width:480px}', pozn: 'Obal je nejvýš 480 px široký.' },
+      { t: '720px', css: '.container{max-width:720px}', pozn: 'Obal je nejvýš 720 px široký.' }] },
+    { popis: '.container { margin: … }', volby: [
+      { t: '0', css: '.container{margin:0}', pozn: 'Žádné okraje: obal se drží vlevo.' },
+      { t: '0 auto', css: '.container{margin:0 auto}', pozn: 'Nahoře a dole 0, po stranách stejně.' }] }
+  ],
+  napovedy: ['Potřebuješ strop šířky a střed. Co dává strop?', 'Potřebuješ dvě vlastnosti: `max-width` a `margin`.', 'max-width: 720px;\nmargin: 0 auto;'],
+  past: dd => ma(dd, 0, x => x.prop === 'text-align') ? '`text-align` hýbe jen textem. Obal zúží `max-width`.'
+    : ma(dd, 0, x => x.prop.startsWith('padding')) ? '`padding` přidá místo uvnitř. Strop šířky dá `max-width`.' : null,
+  karta: { vlastnost: '.container', role: 'obal', preklad: 'drží obsah uprostřed a hlídá jeho šířku', kod: '.container {\n  padding: 0 24px;\n  max-width: 720px;\n  margin: 0 auto;\n}', kde: 'Skoro každý web. Bez něj se text na velkém monitoru rozleje do rohů.', doma: 'Dej svému `.container` `max-width` a `margin: 0 auto`. Nemáš ho? Obal obsah pruhů do `<div class="container">`.' },
+  reakce: { kdo: 'B', t: 'Konečně se to dá číst. QR kód jde do tisku.' },
+  sleduj: ['obal-hlavicka', 'obal-uvod'], ukaz: []
+},
+{
+  id: 2, den: 14, nazev: 'Menu do řady', kdo: 'O',
+  zprava: 'Menu stojí pod sebou jako fronta na langoše.',
+  ukol: 'Dej odkazy v menu vedle sebe.',
+  anketa: {
+    otazka: 'Co udělají odkazy, když `nav` dostane `display: flex`?',
+    volby: [{ t: 'Zůstanou pod sebou', pic: 'm2a' }, { t: 'Postaví se vedle sebe do řady', pic: 'm2b' }, { t: 'Roztáhnou se přes celou šířku', pic: 'm2c' }],
+    ok: 1, hlasy: { B: 2, O: 0, T: 1 },
+    kuba: 'Béčko. Flex dostává rodič, tady `nav`, a ten postaví své děti do řady. Ondro, langoše počkají.'
+  },
+  zkus: [{ popis: 'nav { display: … }', volby: [
+    { t: 'block', css: 'nav{display:block}', pozn: 'Děti stojí pod sebou, každé na svém řádku.' },
+    { t: 'flex', css: 'nav{display:flex}', pozn: 'Rodič postaví děti do řady.' }] }],
+  napovedy: ['Kdo má odkazy postavit do řady: rodič `nav`, nebo každý odkaz zvlášť?', 'Vlastnost se jmenuje `display`.', 'display: flex;'],
+  past: dd => ma(dd, 0, x => x.prop === 'display' && x.val.startsWith('inline') && !x.val.includes('flex')) ? 'S `inline` zůstanou odkazy pod sebou. Do řady je dá `display: flex`.' : null,
+  karta: { vlastnost: 'display: flex', role: 'rodic', preklad: 'postav děti do řady', kod: 'nav {\n  display: flex;\n}', kde: 'Menu v hlavičce.', doma: 'Napiš do svého `styl.css` `nav { display: flex; }`.' },
+  reakce: { kdo: 'O', t: 'Paráda, menu konečně vypadá jako menu.' },
+  sleduj: ['n1', 'n2', 'n3', 'n4'], ukaz: ['nav a']
+},
+{
+  id: 3, den: 13, nazev: 'Mezery v menu', kdo: 'T',
+  zprava: 'Ty odkazy se slily do jednoho černého pruhu.',
+  ukol: 'Mezi odkazy udělej mezery 16 px.',
+  anketa: {
+    otazka: 'Rodiči `nav` přidáš `gap: 16px`. Kde se objeví mezera?',
+    volby: [{ t: 'Mezi odkazy', pic: 'm3a' }, { t: 'Kolem celého menu', pic: 'm3b' }, { t: 'Nikde, jen se odkazy zvětší', pic: 'm3c' }],
+    ok: 0, hlasy: { B: 0, O: 2, T: 1 },
+    kuba: 'Áčko. `gap` dělá mezery jen mezi dětmi, na krajích ne.'
+  },
+  zkus: [{ popis: 'nav { gap: … }', volby: [
+    { t: '0', css: 'nav{gap:0}', pozn: 'Žádná mezera, děti se dotýkají.' },
+    { t: '8px', css: 'nav{gap:8px}', pozn: 'Malá mezera mezi dětmi.' },
+    { t: '16px', css: 'nav{gap:16px}', pozn: 'Mezera 16 px mezi dětmi.' },
+    { t: '32px', css: 'nav{gap:32px}', pozn: 'Velká mezera mezi dětmi.' }] }],
+  napovedy: ['Mezera má být mezi dětmi, ne kolem celého menu. Nastavuje ji rodič.', 'Vlastnost se jmenuje `gap`.', 'gap: 16px;'],
+  past: dd => ma(dd, 0, x => x.prop.startsWith('margin')) ? '`margin` odsune celé menu, ne odkazy od sebe. Mezery mezi dětmi dělá `gap`.'
+    : ma(dd, 0, x => x.prop.startsWith('padding')) ? '`padding` dělá místo kolem menu. Mezery mezi odkazy dělá `gap`.' : null,
+  karta: { vlastnost: 'gap', role: 'rodic', preklad: 'mezera mezi dětmi', kod: 'nav {\n  display: flex;\n  gap: 16px;\n}', kde: 'Mezery v menu, mezi kartami nebo mezi ikonami.', doma: 'Přidej do `nav` `gap` a smaž mezery přes `margin`.' },
+  reakce: { kdo: 'T', t: 'Teď to dýchá. Přesně takhle.' },
+  sleduj: ['n1', 'n2', 'n3', 'n4'], ukaz: []
+},
+{
+  id: 4, den: 12, nazev: 'Logo vedle menu', kdo: 'B',
+  zprava: 'Logo a menu vedle sebe, jako má každý festival. Ať dělám, co dělám, nejde to.',
+  ukol: 'Postav logo a menu vedle sebe.',
+  anketa: {
+    strom: 'header\n└─ .container\n   ├─ a.logo\n   └─ nav\n      ├─ a\n      ├─ a\n      ├─ a\n      └─ a',
+    otazka: 'Kam patří `display: flex`, aby logo a menu stála vedle sebe?',
+    volby: [{ t: 'header { display: flex; }', kod: true }, { t: 'header .container { display: flex; }', kod: true }, { t: '.logo { display: flex; }', kod: true }],
+    ok: 1, hlasy: { B: 0, O: 2, T: 1 },
+    kuba: 'Béčko. Flex řadí jen přímé děti. Logo a menu jsou děti `.container` v `header`.'
+  },
+  zkus: [{ popis: 'Kam dáš display: flex?', volby: [
+    { t: 'header', css: 'header{display:flex}', pozn: 'Do řady šel jen `.container`. Logo a menu jsou pořád pod sebou.' },
+    { t: 'header .container', css: 'header .container{display:flex}', pozn: 'Logo a `nav` jsou přímé děti `.container`, takže stojí v řadě.' }] }],
+  napovedy: ['Ve stromečku najdi, kdo je přímý rodič loga a `nav`.', 'Pravidlo patří do bloku `header .container`.', 'header .container {\n  display: flex;\n}'],
+  past: dd => ma(dd, 0, x => x.prop === 'display' && x.val.includes('flex')) ? 'Flex srovná jen přímé děti. Tvoje logo a menu bydlí o patro níž, v `.container`. Blok `header` nech prázdný.' : null,
+  karta: { vlastnost: 'přímé děti', role: 'rodic', preklad: 'flex srovná jen přímé děti, ne vnoučata', kod: 'header .container {\n  display: flex;\n}', kde: 'Každá hlavička s `.container`. `header .container` znamená: `.container` uvnitř `header`.', doma: 'Najdi v `index.html` přímého rodiče loga a `nav`. Flex dej jemu, nejspíš `header .container`.' },
+  reakce: { kdo: 'B', t: 'Konečně! Tohle jsem zkoušela celý večer.' },
+  sleduj: ['logo', 'nav'], ukaz: []
+},
+{
+  id: 5, den: 11, nazev: 'Na kraje a doprostřed', kdo: 'T',
+  zprava: 'Logo vlevo, menu vpravo. A sponzory v patičce doprostřed.',
+  ukol: 'Logo dej doleva, menu doprava. Sponzory v patičce doprostřed.',
+  anketa: {
+    otazka: 'Která hodnota `justify-content` dá logo doleva a menu doprava?',
+    volby: [{ t: 'center', pic: 'm5a', kod: true }, { t: 'space-between', pic: 'm5b', kod: true }, { t: 'flex-end', pic: 'm5c', kod: true }],
+    ok: 1, hlasy: { B: 1, O: 2, T: 1 },
+    kuba: 'Béčko. `space-between` pošle první dítě doleva, poslední doprava a místo dá mezi ně.'
+  },
+  zkus: [
+    { popis: 'header .container { justify-content: … }', volby: [
+      { t: 'flex-start', css: 'header .container{justify-content:flex-start}', pozn: 'Děti na začátek řady.' },
+      { t: 'center', css: 'header .container{justify-content:center}', pozn: 'Děti doprostřed řady.' },
+      { t: 'flex-end', css: 'header .container{justify-content:flex-end}', pozn: 'Děti na konec řady.' },
+      { t: 'space-between', css: 'header .container{justify-content:space-between}', pozn: 'Děti na kraje, volné místo mezi ně.' }] },
+    { popis: 'footer .container { justify-content: … }', volby: [
+      { t: 'flex-start', css: 'footer .container{justify-content:flex-start}', pozn: 'Děti na začátek řady.' },
+      { t: 'center', css: 'footer .container{justify-content:center}', pozn: 'Děti doprostřed řady.' },
+      { t: 'flex-end', css: 'footer .container{justify-content:flex-end}', pozn: 'Děti na konec řady.' }] }
+  ],
+  napovedy: ['Děti podél řady rozmísťuje jedna vlastnost rodiče. Která?', 'Vlastnost se jmenuje `justify-content`.', 'header .container:\njustify-content: space-between;\n\nfooter .container:\njustify-content: center;'],
+  past: dd => {
+    const vse = [...(dd[0] || []), ...(dd[1] || [])];
+    if (vse.some(x => x.prop.startsWith('align-') || x.prop === 'justify-items')) return 'Tohle zarovnává napříč. Podél řady rozmísťuje `justify-content`.';
+    if (vse.some(x => x.prop === 'text-align')) return '`text-align` zarovná jen text. Děti flexu rozmísťuje `justify-content`.';
+    return null;
+  },
+  karta: { vlastnost: 'justify-content', role: 'rodic', preklad: 'rozmísti děti podél řady', kod: 'header .container {\n  display: flex;\n  justify-content: space-between;\n}', kde: 'Hlavička s logem vlevo a menu vpravo, patička s odkazy uprostřed.', doma: 'Do svého pravidla `header .container` přidej `justify-content: space-between;`' },
+  reakce: { kdo: 'T', t: 'Tohle už vypadá jako opravdový festival.' },
+  sleduj: ['logo', 'nav', 's1', 's2', 's3'], ukaz: []
+},
+{
+  id: 6, den: 10, nazev: 'Menu na střed loga', kdo: 'T',
+  zprava: 'Zvětšila jsem logo a tlačítka v menu se natáhla do jeho výšky.',
+  ukol: 'Menu dej doprostřed výšky loga, ať se tlačítka nenatahují.',
+  anketa: {
+    otazka: 'Logo je vyšší než menu. Co udělá `align-items: center` v `header .container`?',
+    volby: [{ t: 'Menu se postaví doprostřed výšky loga', pic: 'm6a' }, { t: 'Menu se posune doprostřed šířky', pic: 'm6b' }, { t: 'Logo se zmenší na výšku menu', pic: 'm6c' }],
+    ok: 0, hlasy: { B: 0, O: 1, T: 0 },
+    kuba: 'Áčko. `align-items` zarovnává napříč řadou, tady tedy nahoru a dolů.'
+  },
+  zkus: [{ popis: 'header .container { align-items: … }', volby: [
+    { t: 'stretch', css: 'header .container{align-items:stretch}', pozn: 'Děti se natáhnou napříč celou řadou.' },
+    { t: 'flex-start', css: 'header .container{align-items:flex-start}', pozn: 'Děti nahoru, na začátek napříč.' },
+    { t: 'center', css: 'header .container{align-items:center}', pozn: 'Děti doprostřed výšky řady.' },
+    { t: 'flex-end', css: 'header .container{align-items:flex-end}', pozn: 'Děti dolů, na konec napříč.' }] }],
+  napovedy: ['Natahování napříč řadou řídí rodič. Kterou vlastností?', 'Vlastnost se jmenuje `align-items`.', 'align-items: center;'],
+  past: dd => ma(dd, 0, x => x.prop === 'justify-content') ? '`justify-content` rozmísťuje podél řady. Napříč řadou zarovnává `align-items`.' : null,
+  karta: { vlastnost: 'align-items', role: 'rodic', preklad: 'zarovnej děti napříč řadou', kod: 'header .container {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}', kde: 'Hlavička s velkým logem, ikona vedle textu v tlačítku.', doma: 'Do svého pravidla `header .container` přidej `align-items: center;`' },
+  reakce: { kdo: 'T', t: 'Teď to sedí. Logo konečně vypadá jako logo.' },
+  sleduj: ['logo', 'nav'], ukaz: ['.logo']
+},
+{
+  id: 7, den: 9, nazev: 'Úvod pod sebe', kdo: 'T',
+  uvod: [{ kdo: 'O', t: 'Lineup je venku! Karty kapel jsem zvládl sám, stačily obyčejné bloky.' }],
+  zprava: 'Udělala jsem nový úvod s datem a tlačítkem Vstupenky a zkusila ho vycentrovat. Jenže všechno stojí vedle sebe.',
+  ukol: 'Dej nadpis, datum a tlačítko pod sebe.',
+  anketa: {
+    otazka: 'Úvod je flex s `justify-content: center`. Co udělá `flex-direction: column`?',
+    volby: [{ t: 'Obsah bude pod sebou uprostřed výšky', pic: 'm7a' }, { t: 'Obsah bude pod sebou nahoře', pic: 'm7b' }, { t: 'Obsah zůstane vedle sebe', pic: 'm7c' }],
+    ok: 0, hlasy: { B: 1, O: 2, T: 0 },
+    kuba: 'Áčko. `column` otočí řadu shora dolů. `justify-content: center` teď posouvá svisle, takže obsah je uprostřed výšky.'
+  },
+  zkus: [{ popis: '.uvod .container { flex-direction: … }', volby: [
+    { t: 'row', css: '.uvod .container{flex-direction:row}', pozn: 'Řada vede vodorovně, děti stojí vedle sebe.' },
+    { t: 'column', css: '.uvod .container{flex-direction:column}', pozn: 'Řada vede shora dolů, děti stojí pod sebou.' }] }],
+  napovedy: ['Úvod už je flex. Čím se otáčí řada?', 'Vlastnost se jmenuje `flex-direction`.', 'flex-direction: column;'],
+  past: dd => ma(dd, 0, x => x.prop === 'display' && !x.val.includes('flex')) ? 'Bez flexu by obsah skončil nahoře. Nech `display: flex` a jen otoč řadu.' : null,
+  karta: { vlastnost: 'flex-direction: column', role: 'rodic', preklad: 'otoč řadu do sloupce', kod: '.uvod .container {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n}', kde: 'Úvodní banner, menu na mobilu.', doma: 'Stojí obsah tvého úvodu vedle sebe? Otoč ho přes `flex-direction: column`.' },
+  reakce: { kdo: 'T', t: 'Pod sebou! Teď ještě aby to bylo uprostřed.' },
+  sleduj: ['u-h1', 'u-datum', 'u-tlacitko'], ukaz: []
+},
+{
+  id: 8, den: 8, nazev: 'Střed úvodu', kdo: 'B',
+  zprava: 'Datum a tlačítko Vstupenky přesně doprostřed úvodu. Dneska spouštíme prodej.',
+  ukol: 'Dej obsah úvodu doprostřed i vodorovně.',
+  anketa: {
+    otazka: 'Úvod je sloupec. Co v něm udělá `align-items: center`?',
+    volby: [{ t: 'Posune obsah doprostřed zleva doprava', pic: 'm8a' }, { t: 'Posune obsah doleva', pic: 'm8b' }, { t: 'Nic, obsah už je uprostřed výšky', pic: 'm8c' }],
+    ok: 0, hlasy: { B: 0, O: 2, T: 1 },
+    kuba: 'Áčko. Ve sloupci je napříč zleva doprava. `align-items: center` dá obsah doprostřed a tlačítko se přestane natahovat.'
+  },
+  zkus: [{ popis: '.uvod .container { align-items: … }', volby: [
+    { t: 'stretch', css: '.uvod .container{align-items:stretch}', pozn: 'Děti se natáhnou přes celou šířku.' },
+    { t: 'flex-start', css: '.uvod .container{align-items:flex-start}', pozn: 'Děti doleva.' },
+    { t: 'center', css: '.uvod .container{align-items:center}', pozn: 'Děti doprostřed.' },
+    { t: 'flex-end', css: '.uvod .container{align-items:flex-end}', pozn: 'Děti doprava.' }] }],
+  napovedy: ['Ve sloupci je napříč zleva doprava. Čím se zarovnává napříč?', 'Vlastnost se jmenuje `align-items`.', 'align-items: center;'],
+  past: dd => ma(dd, 0, x => x.prop === 'text-align') ? '`text-align` hýbe jen textem, tlačítko zůstane natažené. Napříč zarovnává `align-items`.'
+    : ma(dd, 0, x => x.prop === 'justify-content') ? 'Ve sloupci posouvá `justify-content` svisle. Vodorovně zarovnává `align-items`.' : null,
+  karta: { vlastnost: 'align-items ve sloupci', role: 'rodic', preklad: 've sloupci zarovnává zleva doprava', kod: '.uvod .container {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n}', kde: 'Úvodní banner, přihlašovací okno.', doma: 'Dej nadpis na úvodní stránce doprostřed: `column` a dvakrát `center`. Úvod potřebuje i `min-height`.' },
+  reakce: { kdo: 'B', t: 'Prodej běží. Díky.' },
+  sleduj: ['u-h1', 'u-datum', 'u-tlacitko'], ukaz: []
+},
+{
+  id: 9, den: 7, nazev: 'Široké vyhledávání', kdo: 'K',
+  zprava: 'Vyhledávání v programu je malinké, má zabrat všechno volné místo.',
+  ukol: 'Pole má vyplnit místo mezi popiskem a tlačítkem.',
+  anketa: {
+    otazka: 'Vyhledávacímu poli dáš `flex: 1`. Co se stane?',
+    volby: [{ t: 'Pole zabere všechno volné místo v řadě', pic: 'm9a' }, { t: 'Pole zabere celý řádek, tlačítko spadne pod něj', pic: 'm9b' }, { t: 'Pole bude široké 1 pixel', pic: 'm9c' }],
+    ok: 0, hlasy: { B: 0, O: 2, T: 1 },
+    kuba: 'Áčko. `flex: 1` znamená: vezmi si zbytek místa.'
+  },
+  zkus: [{ popis: '.hledani input { flex: … }', volby: [
+    { t: 'bez flex', css: '.hledani input{flex:initial}', pozn: 'Pole má jen svou výchozí šířku.' },
+    { t: '1', css: '.hledani input{flex:1}', pozn: 'Pole si vezme všechno volné místo.' }] }],
+  napovedy: ['Tentokrát pravidlo dostane dítě, které má růst.', 'Vlastnost se jmenuje `flex`.', 'flex: 1;'],
+  past: dd => ma(dd, 0, x => x.prop === 'width') ? '`width` dá poli pevnou šířku. Zbytek místa si dítě vezme přes `flex: 1`.' : null,
+  karta: { vlastnost: 'flex: 1', role: 'dite', preklad: 'vezmi si zbytek místa', kod: '.hledani input {\n  flex: 1;\n}', kde: 'Vyhledávací pole, obsah vedle bočního panelu.', doma: 'Má něco vyplnit zbytek místa? Dej mu `flex: 1`.' },
+  reakce: { kdo: 'K', t: 'Dík. Teď to najde i Ondra.' },
+  sleduj: ['h-label', 'h-input', 'h-btn'], ukaz: []
+},
+{
+  id: 10, den: 6, nazev: 'Merch na mobilu', kdo: 'T', mobil: true,
+  zprava: 'Merch se na mobilu mačká do nudlí.',
+  ukol: 'Karty se mají zalamovat: na počítači dvě vedle sebe, na mobilu pod sebou.',
+  anketa: {
+    otazka: 'Co udělají karty s `flex-wrap: wrap`, když se nevejdou?',
+    volby: [{ t: 'Zmenší se ještě víc', pic: 'm10a' }, { t: 'Přetečou ven z obrazovky', pic: 'm10b' }, { t: 'Přejdou na další řádek', pic: 'm10c' }],
+    ok: 2, hlasy: { B: 2, O: 1, T: 0 },
+    kuba: 'Céčko. Karty přejdou na další řádek. Jenže se radši zmenšují, proto jim dáš i `min-width`.'
+  },
+  zkus: [
+    { popis: '.produkty { flex-wrap: … }', volby: [
+      { t: 'nowrap', css: '.produkty{flex-wrap:nowrap}', pozn: 'Všechno zůstane v jedné řadě.' },
+      { t: 'wrap', css: '.produkty{flex-wrap:wrap}', pozn: 'Když se děti nevejdou, přejdou na další řádek.' }] },
+    { popis: '.produkt { min-width: … }', volby: [
+      { t: 'auto', css: '.produkt{min-width:auto}', pozn: 'Karta se může zmenšit, jak chce.' },
+      { t: '240px', css: '.produkt{min-width:240px}', pozn: 'Karta nebude užší než 240 px.' }] }
+  ],
+  napovedy: ['Rodič musí pustit karty na další řádek. Karta potřebuje nejmenší šířku.', 'Potřebuješ `flex-wrap` u `.produkty` a `min-width` u `.produkt`.', '.produkty:\nflex-wrap: wrap;\n\n.produkt:\nmin-width: 240px;'],
+  past: dd => ma(dd, 1, x => x.prop === 'width') ? 'Karta se pořád zmenšuje. Spodní hranici dá `min-width`.' : null,
+  karta: { vlastnost: 'flex-wrap', role: 'rodic', preklad: 'když se děti nevejdou, pusť je na další řádek', kod: '.produkty {\n  display: flex;\n  flex-wrap: wrap;\n}\n.produkt {\n  flex: 1;\n  min-width: 240px;\n}', kde: 'Galerie, karty produktů, stránka Tvorba.', doma: 'Na stránce Tvorba dej rodiči karet `flex-wrap: wrap` a kartám `min-width`. Zkus úzké okno.' },
+  reakce: { kdo: 'T', t: 'Na mobilu to konečně vypadá jako obchod, ne jako nudle.' },
+  sleduj: ['p1', 'p2', 'p3', 'p4'], ukaz: []
+},
+{
+  id: 11, den: 5, nazev: 'Košík vpravo', kdo: 'B',
+  zprava: 'Když přibyl Košík, menu uteklo doprostřed. Chci menu hned u loga a Košík úplně vpravo.',
+  ukol: 'Vrať menu k logu a Košík dej úplně doprava.',
+  anketa: {
+    otazka: 'Košíku dáš `margin-left: auto`. Co se stane?',
+    volby: [{ t: 'Košík odjede doprava, menu se vrátí k logu', pic: 'm11a' }, { t: 'Košík se postaví doprostřed', pic: 'm11b' }, { t: 'Nic, auto je výchozí hodnota', pic: 'm11c' }],
+    ok: 0, hlasy: { B: 2, O: 0, T: 0 },
+    kuba: 'Áčko. Okraj `auto` spolkne volné místo. Košík odjede doprava, menu se vrátí k logu.'
+  },
+  zkus: [{ popis: '.kosik { margin-left: … }', volby: [
+    { t: '0', css: '.kosik{margin-left:0}', pozn: 'Žádný okraj, Košík zůstane, kde je.' },
+    { t: 'auto', css: '.kosik{margin-left:auto}', pozn: 'Okraj spolkne všechno volné místo vlevo od Košíku.' }] }],
+  napovedy: ['Tohle nastavuje dítě. Volné místo může spolknout okraj.', 'Použij `margin-left`.', 'margin-left: auto;'],
+  past: dd => ma(dd, 0, x => x.prop === 'float') ? '`float` do flexu nepatří, tady nic neudělá. Odsuň Košík okrajem.'
+    : ma(dd, 0, x => x.prop === 'margin-right' && x.val === 'auto') ? 'Okraj vpravo by Košík přisunul k menu. Potřebuješ okraj zleva.' : null,
+  karta: { vlastnost: 'margin-left: auto', role: 'dite', preklad: 'odsuň mě, co nejdál to jde', kod: '.kosik {\n  margin-left: auto;\n}', kde: 'Košík nebo Přihlásit v menu.', doma: 'Chceš jeden odkaz úplně vpravo? Dej mu `margin-left: auto`.' },
+  reakce: { kdo: 'B', t: 'Přesně takhle. Merch může jít ven.' },
+  sleduj: ['logo', 'nav', 'kosik'], ukaz: []
+},
+{
+  id: 12, den: 4, nazev: 'Tlačítka na jedné lince', kdo: 'T',
+  zprava: 'Tlačítka Do košíku skáčou, každé je jinde podle délky názvu.',
+  ukol: 'Tlačítka Do košíku dej dolů, ať jsou na jedné lince.',
+  anketa: {
+    otazka: 'Karta je sloupec. Co udělá `margin-top: auto` na tlačítku Do košíku?',
+    volby: [{ t: 'Tlačítko spadne na spodek karty', pic: 'm12a' }, { t: 'Tlačítko se roztáhne přes celou kartu', pic: 'm12b' }, { t: 'Tlačítko zmizí', pic: 'm12c' }],
+    ok: 0, hlasy: { B: 1, O: 0, T: 0 },
+    kuba: 'Áčko. Okraj `auto` spolkne volné místo nad tlačítkem. Karta ale musí být flex rodič.'
+  },
+  zkus: [
+    { popis: '.produkt { display: … }', volby: [
+      { t: 'block', css: '.produkt{display:block}', pozn: 'Karta je obyčejný blok.' },
+      { t: 'flex', css: '.produkt{display:flex}', pozn: 'Karta je flex rodič svého obsahu.' }] },
+    { popis: '.produkt { flex-direction: … }', volby: [
+      { t: 'row', css: '.produkt{flex-direction:row}', pozn: 'Obsah karty vedle sebe.' },
+      { t: 'column', css: '.produkt{flex-direction:column}', pozn: 'Obsah karty pod sebou.' }] },
+    { popis: '.do-kosiku { margin-top: … }', volby: [
+      { t: '8px', css: '.do-kosiku{margin-top:8px}', pozn: 'Malá mezera nad tlačítkem.' },
+      { t: 'auto', css: '.do-kosiku{margin-top:auto}', pozn: 'Okraj spolkne volné místo nad tlačítkem.' }] }
+  ],
+  napovedy: ['Nejdřív z karty udělej sloupec. Karta je dítě i rodič.', 'Kartě dej `display: flex` a `flex-direction: column`, tlačítku `margin-top`.', '.produkt:\ndisplay: flex;\nflex-direction: column;\n\n.do-kosiku:\nmargin-top: auto;'],
+  past: dd => [...(dd[0] || []), ...(dd[1] || [])].some(x => x.prop === 'position') ? '`position` tu nepotřebuješ. Stačí karta jako sloupec a `margin-top: auto`.' : null,
+  karta: { vlastnost: 'dítě i rodič', role: 'oboje', preklad: 'karta je dítě i rodič zároveň', kod: '.produkt {\n  display: flex;\n  flex-direction: column;\n}\n.do-kosiku {\n  margin-top: auto;\n}', kde: 'Karty produktů, ceník, karty článků.', doma: 'Na stránce Tvorba udělej z každé karty sloupec a odkazu dole dej `margin-top: auto`.' },
+  reakce: { kdo: 'T', t: 'Konečně jsou všechna tlačítka na jedné lince.' },
+  sleduj: ['p1-btn', 'p2-btn', 'p3-btn', 'p4-btn'], ukaz: []
+},
+{
+  id: 13, den: 3, nazev: 'Fotka vedle textu', kdo: 'O',
+  zprava: 'Hlavní kapela odřekla. Píšu novinku o náhradě, fotka vlevo, text vpravo. Fotka se mi natahuje.',
+  ukol: 'Fotka se nesmí natahovat do výšky textu.',
+  anketa: {
+    otazka: 'Proč se fotka natahuje do výšky textu?',
+    volby: [{ t: 'Natahuje ji výchozí `align-items: stretch`' }, { t: 'Fotka má moc velké rozlišení' }, { t: 'Chybí `gap`' }],
+    ok: 0, hlasy: { B: 1, O: 1, T: 0 },
+    kuba: 'Áčko. Flex natahuje děti do výšky toho nejvyššího. Vypneš to přes `align-items: flex-start`.'
+  },
+  zkus: [{ popis: '.clanek { align-items: … }', volby: [
+    { t: 'stretch', css: '.clanek{align-items:stretch}', pozn: 'Děti se natáhnou do výšky nejvyššího.' },
+    { t: 'flex-start', css: '.clanek{align-items:flex-start}', pozn: 'Děti zůstanou nahoře ve své výšce.' },
+    { t: 'center', css: '.clanek{align-items:center}', pozn: 'Děti doprostřed výšky.' }] }],
+  napovedy: ['Natahování napříč řadou řídí rodič. Znáš to z hlavičky v misi 6.', 'Vlastnost se jmenuje `align-items`.', 'align-items: flex-start;'],
+  past: dd => ma(dd, 0, x => x.prop === 'height') ? 'Výška nepomůže. Natahování vypneš přes `align-items`.' : null,
+  karta: { vlastnost: 'align-items: flex-start', role: 'rodic', preklad: 'nenatahuj děti napříč řadou', kod: '.clanek {\n  display: flex;\n  gap: 16px;\n  align-items: flex-start;\n}', kde: 'Novinky, recenze, položky v košíku.', doma: 'Fotka vedle textu? Rodiči dej `display: flex` a `align-items: flex-start`.' },
+  reakce: { kdo: 'O', t: 'Díky. Teď ještě aby nepršelo.' },
+  sleduj: ['c1-img', 'c1-text'], ukaz: ['.clanek img']
+},
+{
+  id: 14, den: 2, nazev: 'Dvě novinky vedle sebe', kdo: 'B', mobil: true,
+  zprava: 'Dvě novinky vedle sebe: náhradní kapela a počasí. Na mobilu pod sebou.',
+  ukol: 'Novinky dej vedle sebe, na mobilu pod sebe.',
+  anketa: {
+    otazka: 'Co je v novinkách dítětem i rodičem zároveň?',
+    volby: [{ t: '.clanky', kod: true }, { t: '.clanek', kod: true }, { t: 'img', kod: true }],
+    ok: 1, hlasy: { B: 0, O: 1, T: 1 },
+    kuba: 'Béčko. Článek je dítě řady `.clanky` a zároveň rodič fotky a textu.'
+  },
+  zkus: [
+    { popis: '.clanky { display: … }', volby: [
+      { t: 'block', css: '.clanky{display:block}', pozn: 'Novinky pod sebou.' },
+      { t: 'flex', css: '.clanky{display:flex}', pozn: 'Novinky vedle sebe.' }] },
+    { popis: '.clanky { flex-wrap: … }', volby: [
+      { t: 'nowrap', css: '.clanky{flex-wrap:nowrap}', pozn: 'Vždy v jedné řadě.' },
+      { t: 'wrap', css: '.clanky{flex-wrap:wrap}', pozn: 'Když se nevejdou, přejdou na další řádek.' }] },
+    { popis: '.clanek { flex: … }', volby: [
+      { t: 'bez flex', css: '.clanek{flex:initial}', pozn: 'Novinka má šířku podle obsahu.' },
+      { t: '1', css: '.clanek{flex:1}', pozn: 'Novinky si rozdělí místo rovným dílem.' }] },
+    { popis: '.clanek { min-width: … }', volby: [
+      { t: 'auto', css: '.clanek{min-width:auto}', pozn: 'Novinka se může zmenšit, jak chce.' },
+      { t: '280px', css: '.clanek{min-width:280px}', pozn: 'Novinka nebude užší než 280 px.' }] }
+  ],
+  napovedy: ['Postav to stejně jako merch v misi 10.', '`.clanky` potřebuje `display` a `flex-wrap`, `.clanek` potřebuje `flex` a `min-width`.', '.clanky:\ndisplay: flex;\nflex-wrap: wrap;\n\n.clanek:\nflex: 1;\nmin-width: 280px;'],
+  past: () => null,
+  karta: { vlastnost: 'tři patra', role: 'oboje', preklad: 'článek je dítě řady i rodič fotky s textem', kod: '.clanky {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px;\n}\n.clanek {\n  flex: 1;\n  min-width: 280px;\n}', kde: 'Blog, aktuality, výpis služeb.', doma: 'Na stránce Koníčky dej koníčky vedle sebe, v každém fotku vedle textu.' },
+  reakce: { kdo: 'B', t: 'Super. Zítra poslední den, pak už jen brány.' },
+  sleduj: ['c1', 'c2', 'c1-img', 'c2-img'], ukaz: []
+},
+{
+  id: 15, den: 1, nazev: 'Patička ve sloupcích', kdo: 'K',
+  zprava: 'Patička má mít tři sloupce: kontakt, sponzoři, sítě.',
+  ukol: 'V každém menu patičky dej odkazy pod sebe.',
+  anketa: {
+    otazka: 'Jak otočíš do sloupce jen menu v patičce?',
+    volby: [{ t: 'nav { flex-direction: column; }', kod: true }, { t: 'footer nav { flex-direction: column; }', kod: true }, { t: 'footer { flex-direction: column; }', kod: true }],
+    ok: 1, hlasy: { B: 0, O: 2, T: 1 },
+    kuba: 'Béčko. `footer nav` platí jen pro menu v patičce. Hlavička zůstane v řadě.'
+  },
+  zkus: [{ popis: 'footer nav { flex-direction: … }', volby: [
+    { t: 'row', css: 'footer nav{flex-direction:row}', pozn: 'Odkazy vedle sebe.' },
+    { t: 'column', css: 'footer nav{flex-direction:column}', pozn: 'Odkazy pod sebou.' }] }],
+  napovedy: ['Potřebuješ pravidlo, které platí jen pro menu v patičce.', 'Do bloku `footer nav` napiš, jak otočit řadu.', 'flex-direction: column;'],
+  past: () => null,
+  karta: { vlastnost: 'footer nav', role: 'rodic', preklad: 'platí jen pro menu v patičce', kod: 'footer nav {\n  flex-direction: column;\n}', kde: 'Patička webu, rozbalovací menu.', doma: 'Víc skupin odkazů v patičce? Každou dej do `nav` a `footer nav` otoč do sloupce.' },
+  reakce: { kdo: 'K', t: 'Hotovo. Zítra v 16:00 se otvírají brány.' },
+  sleduj: ['f1', 'f2', 'f3'], ukaz: ['footer nav a']
+}
+];
+
+const FINALE = {
+  id: 16,
+  uvod: [{ kdo: 'O', t: 'Lidi, omylem jsem na web nahrál starý styl.css. Je to celé rozsypané.' }, { kdo: 'B', t: 'Brány otvíráme v 16:00. Zvládneš to postavit znovu?' }, { kdo: 'K', t: 'Barvy, písmo a mezery zůstaly. Chybí obal a flex. Jdi pruh po pruhu.' }],
+  ukol: 'Postav layout znovu, pruh po pruhu.',
+  pruhy: [
+    { nazev: 'Hlavička', sleduj: ['obal-hlavicka', 'logo', 'nav', 'kosik'], napovedy: ['Obal z mise 1 a flex z misí 2 až 6 a 11.', 'Potřebuješ `max-width` a `margin` pro `.container`, flex pro `header .container` a `nav` a Košíku `margin-left`.', '.container:\nmax-width: 720px;\nmargin: 0 auto;\n\nheader .container:\ndisplay: flex;\njustify-content: space-between;\nalign-items: center;\n\nnav:\ndisplay: flex;\n\n.kosik:\nmargin-left: auto;'] },
+    { nazev: 'Úvod', sleduj: ['u-h1', 'u-datum', 'u-tlacitko'], napovedy: ['Úvod je sloupec se vším uprostřed, jako v misích 7 a 8.', 'Potřebuješ `display`, `flex-direction`, `justify-content` a `align-items`.', 'display: flex;\nflex-direction: column;\njustify-content: center;\nalign-items: center;'] },
+    { nazev: 'Kapely', sleduj: ['k1-foto', 'k1-odkaz', 'k2-foto', 'k2-odkaz', 'k3-foto', 'k3-odkaz'], napovedy: ['Zalamovací řada karet. Jako merch v misi 10.', '`.karty` potřebuje `display` a `flex-wrap`.', '.karty:\ndisplay: flex;\nflex-wrap: wrap;'] },
+    { nazev: 'Program', sleduj: ['h-label', 'h-input', 'h-btn'], napovedy: ['Popisek, pole a tlačítko v řadě, pole roste. Jako v misi 9.', '`.hledani` potřebuje `display` a `align-items`, pole potřebuje `flex`.', '.hledani:\ndisplay: flex;\nalign-items: center;\n\n.hledani input:\nflex: 1;'] },
+    { nazev: 'Merch', mobil: true, sleduj: ['p1', 'p2', 'p3', 'p4', 'p1-btn', 'p2-btn', 'p3-btn', 'p4-btn'], napovedy: ['Zalamovací řada a karty jako sloupce. Jako v misích 10 a 12.', '`.produkty`: `display` a `flex-wrap`. `.produkt`: `flex`, `min-width`, `display` a `flex-direction`. `.do-kosiku`: `margin-top`.', '.produkty:\ndisplay: flex;\nflex-wrap: wrap;\n\n.produkt:\nflex: 1;\nmin-width: 240px;\ndisplay: flex;\nflex-direction: column;\n\n.do-kosiku:\nmargin-top: auto;'] },
+    { nazev: 'Novinky', mobil: true, sleduj: ['c1', 'c2', 'c1-img', 'c2-img'], napovedy: ['Zalamovací řada a v článku fotka vedle textu. Jako v misích 13 a 14.', '`.clanky`: `display` a `flex-wrap`. `.clanek`: `display`, `align-items`, `flex` a `min-width`.', '.clanky:\ndisplay: flex;\nflex-wrap: wrap;\n\n.clanek:\ndisplay: flex;\nalign-items: flex-start;\nflex: 1;\nmin-width: 280px;'] },
+    { nazev: 'Patička', sleduj: ['f1', 'f2', 'f3'], napovedy: ['Řada uprostřed a menu jako sloupce. Jako v misích 5 a 15.', '`footer .container`: `display` a `justify-content`. `footer nav`: `flex-direction`.', 'footer .container:\ndisplay: flex;\njustify-content: center;\n\nfooter nav:\nflex-direction: column;'] }
+  ],
+  konec: { kdo: 'B', t: 'Brány jsou otevřené a web drží. Díky, bez tebe bychom to nedali.' }
+};
+
+const ma = (dd, i, test) => (dd[i] || []).some(test);
+
+/* ---------- slovník pro našeptávač a kontrolu ---------- */
+const VLASTNOSTI = ['display', 'gap', 'max-width', 'min-width', 'width', 'margin', 'margin-left', 'margin-right', 'margin-top', 'padding', 'justify-content', 'align-items', 'flex-direction', 'flex-wrap', 'flex', 'text-align', 'height'];
+const HODNOTY = {
+  display: ['block', 'flex', 'inline', 'none'],
+  gap: ['0', '8px', '16px', '24px', '32px'],
+  'max-width': ['none', '480px', '720px', '100%'],
+  'min-width': ['auto', '240px', '280px'],
+  width: ['auto', '100%'],
+  margin: ['0', '0 auto', 'auto'],
+  'margin-left': ['0', 'auto'], 'margin-right': ['0', 'auto'], 'margin-top': ['0', '8px', 'auto'],
+  padding: ['0', '16px', '24px'],
+  'justify-content': ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'],
+  'align-items': ['stretch', 'flex-start', 'center', 'flex-end'],
+  'flex-direction': ['row', 'column'],
+  'flex-wrap': ['nowrap', 'wrap'],
+  flex: ['1', 'none'],
+  'text-align': ['left', 'center', 'right']
+};
+const RODICOVSKE = ['justify-content', 'align-items', 'flex-direction', 'flex-wrap', 'gap'];
+
+function lev(a, c) {
+  const t = [];
+  for (let i = 0; i <= a.length; i++) t[i] = [i];
+  for (let j = 0; j <= c.length; j++) t[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= c.length; j++)
+      t[i][j] = Math.min(t[i - 1][j] + 1, t[i][j - 1] + 1, t[i - 1][j - 1] + (a[i - 1] === c[j - 1] ? 0 : 1));
+  return t[a.length][c.length];
+}
+function nejblizsi(x, seznam) {
+  let nej = null, vz = Infinity;
+  seznam.forEach(s => { const v = lev(x, s); if (v < vz) { vz = v; nej = s; } });
+  return nej && vz <= Math.max(2, Math.floor(x.length / 3)) ? nej : null;
+}
+function rozbor(text) {
+  const decls = [];
+  const radky = text.split('\n').map(r => r.replace(/\/\*.*?\*\//g, '').trim());
+  for (let i = 0; i < radky.length; i++) {
+    const r = radky[i];
+    if (!r) continue;
+    if (/[{}]/.test(r)) return { decls, chyba: 'Závorky už tu jsou. Piš jen `vlastnost: hodnota;`' };
+    if (/[<>]/.test(r)) return { decls, chyba: 'Sem patří jen `vlastnost: hodnota;`' };
+    for (const c0 of r.split(';')) {
+      const c = c0.trim();
+      if (!c) continue;
+      const dv = c.indexOf(':');
+      if (dv < 0) {
+        const tip = nejblizsi(c.toLowerCase(), VLASTNOSTI);
+        return { decls, chyba: `V „${c}“ chybí dvojtečka.` + (tip && tip !== c ? ` Nemyslíš \`${tip}\`?` : '') };
+      }
+      const prop = c.slice(0, dv).trim().toLowerCase();
+      const val = c.slice(dv + 1).trim();
+      if (!prop) return { decls, chyba: 'Před dvojtečkou chybí název vlastnosti.' };
+      if (prop === 'flex' && val.toLowerCase() === 'flex') return { decls, chyba: '`flex` je hodnota. Vlastnost se jmenuje `display`.' };
+      if (!CSS.supports(prop, 'inherit')) {
+        const tip = nejblizsi(prop, VLASTNOSTI);
+        return { decls, chyba: `Vlastnost „${prop}“ prohlížeč nezná.` + (tip ? ` Nemyslíš \`${tip}\`?` : ' Zkontroluj pravopis.') };
+      }
+      if (!val) return { decls, chyba: `Za dvojtečku u \`${prop}\` napiš hodnotu.` };
+      if (!CSS.supports(prop, val)) {
+        if (/^\d+(\.\d+)?$/.test(val) && CSS.supports(prop, val + 'px')) return { decls, chyba: `Číslu ${val} chybí jednotka. Nemyslíš \`${val}px\`?` };
+        const tip = nejblizsi(val.toLowerCase(), HODNOTY[prop] || []);
+        return { decls, chyba: `Hodnotu „${val}“ vlastnost \`${prop}\` nezná.` + (tip ? ` Nemyslíš \`${tip}\`?` : ' Zkontroluj pravopis a jednotky, třeba px.') };
+      }
+      decls.push({ prop, val: val.toLowerCase() });
+    }
+    if (!r.endsWith(';') && radky.slice(i + 1).some(Boolean)) return { decls, chyba: `Na konci řádku „${r}“ chybí středník.` };
+  }
+  return { decls, chyba: null };
+}
+
+/* ---------- pravidla pro misi a finále ---------- */
+function pravidlaMise(m) {
+  return PRAVIDLA.filter(r => (r.od || 1) <= m).map(r => {
+    const platne = r.decls.filter(x => (x.od || 1) <= m && (x.do || 99) >= m && !(x.m > m));
+    const cil = platne.filter(x => x.m === m);
+    return Object.assign({ sel: r.sel, cil, edit: cil.length > 0 || (r.trap || []).includes(m), dite: !!r.dite }, rozdel(platne, x => x.m === m));
+  });
+}
+function pravidlaFinale() {
+  return PRAVIDLA.map(r => {
+    const platne = r.decls.filter(x => (x.od || 1) <= 15 && (x.do || 99) >= 15);
+    const cil = platne.filter(jeFinaleZaka);
+    return Object.assign({ sel: r.sel, cil, edit: cil.length > 0, dite: !!r.dite, pruh: r.pruh }, rozdel(platne, jeFinaleZaka));
+  });
+}
+/* hotové řádky, které v souboru stojí před žákovým místem (pred) a za ním (po) */
+function rozdel(platne, jeZaka) {
+  const prvni = platne.findIndex(jeZaka);
+  const hotove = platne.map((x, i) => ({ t: x.t, i })).filter(x => !jeZaka(platne[x.i]));
+  const pred = hotove.filter(x => prvni < 0 || x.i < prvni).map(x => x.t);
+  const po = hotove.filter(x => prvni >= 0 && x.i > prvni).map(x => x.t);
+  return { pred, po, zamceno: pred.concat(po) };
+}
+const selWeb = s => s === 'body' ? '.web' : s;
+const cisty = t => (t || '').replace(/[{}<>]/g, '');
+function cilVarianty(pravidla, jeVidet) {
+  const zaklad = pravidla.map(p => jeVidet(p) ? p.cil.map(x => x.t) : []);
+  const varianty = [zaklad];
+  pravidla.forEach((p, i) => p.cil.forEach((x, j) => (x.alt || []).forEach(a => {
+    if (!jeVidet(p)) return;
+    const v = zaklad.map(z => z.slice());
+    v[i][j] = a;
+    varianty.push(v);
+  })));
+  return varianty.map(v => pravidla.map((p, i) => `${selWeb(p.sel)}{${p.pred.join('')}${v[i].join('')}${p.po.join('')}}`).join('\n'));
+}
+
+/* ---------- stav ---------- */
+const KLIC = 'flexfix-sum-v1';
+let postup = { hvezdy: {}, start: false, jmeno: '', finale: false };
+try { const s = localStorage.getItem(KLIC); if (s) postup = Object.assign(postup, JSON.parse(s)); } catch (e) { /* bez ukládání */ }
+function uloz() { try { localStorage.setItem(KLIC, JSON.stringify(postup)); } catch (e) { /* bez ukládání */ } }
+
+const stav = { mi: 0, krok: 'tipni', tip: null, zkus: [], texty: [], napovedy: 0, hotovo: false, sirka: 'pc', live: { t: 'Náhled se mění, jak píšeš.', typ: '' }, pruh: 0, ftexty: {}, fObrysy: {}, fNapovedy: 0, fHotove: [], fKonec: false };
+const jeFinale = () => stav.mi === 15;
+const mise = () => jeFinale() ? FINALE : MISE[stav.mi];
+const editBloky = () => jeFinale() ? pravidlaFinale().filter(p => p.edit && p.pruh === stav.pruh + 1) : pravidlaMise(mise().id).filter(p => p.edit);
+
+/* ---------- pomocné texty ---------- */
+const dny = n => n === 1 ? '1 den' : (n >= 2 && n <= 4 ? `${n} dny` : `${n} dní`);
+const hlasu = n => n === 1 ? '1 hlas' : (n >= 2 && n <= 4 ? `${n} hlasy` : `${n} hlasů`);
+const PISMENA = ['A', 'B', 'C'];
+const dve = n => String(n).padStart(2, '0');
+const HV = plna => `<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="${plna ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><\/svg>`;
+const hvezdyHtml = n => [0, 1, 2].map(i => HV(i < n)).join('');
+const hvezdyTed = () => Math.max(1, 3 - stav.napovedy);
+const celkemHvezd = () => Object.values(postup.hvezdy).reduce((a, c) => a + c, 0);
+
+/* ---------- náhled ---------- */
+const webHost = $('#web-host');
+const webRoot = webHost.attachShadow({ mode: 'open' });
+const TEST = {};
+['cil-pc', 'cil-mobil', 'zak-pc', 'zak-mobil'].forEach(k => { const h = $('#t-' + k); h.style.width = SIRKA[k.split('-')[1]] + 'px'; TEST[k] = { host: h, root: h.attachShadow({ mode: 'open' }) }; });
+webHost.inert = true;
+Object.values(TEST).forEach(t => { t.host.inert = true; });
+webRoot.addEventListener('click', e => e.preventDefault());
+const ram = $('#ram'), scena = $('#scena'), vrstva = $('#vrstva');
+
+function vykresli(root, css, html) {
+  root.innerHTML = sObrazky(html);
+  const st = document.createElement('style');
+  st.textContent = css;
+  root.prepend(st);
+}
+function cssZaka() {
+  if (jeFinale()) {
+    return pravidlaFinale().map(p => `${selWeb(p.sel)}{${p.pred.join('')}${p.edit && p.pruh <= stav.pruh + 1 ? cisty(stav.ftexty[p.sel]) : ''}${p.po.join('')}}`).join('\n');
+  }
+  const m = mise();
+  let i = -1;
+  const css = pravidlaMise(m.id).map(p => {
+    let navic = '';
+    if (p.edit) { i++; if (stav.krok === 'oprav') navic = cisty(stav.texty[i]); }
+    return `${selWeb(p.sel)}{${p.pred.join('')}${navic}${p.po.join('')}}`;
+  }).join('\n');
+  if (stav.krok !== 'zkus') return css;
+  return css + stav.zkus.map((v, ri) => v != null ? '\n' + m.zkus[ri].volby[v].css : '').join('');
+}
+function cssCile() {
+  if (jeFinale()) return cilVarianty(pravidlaFinale(), () => true);
+  return cilVarianty(pravidlaMise(mise().id), () => true);
+}
+function zmer(root, host, sk, ids) {
+  const hr = host.getBoundingClientRect();
+  const out = {};
+  ids.forEach(id => {
+    const el = root.querySelector(`[data-t="${id}"]`);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    out[id] = { x: (r.left - hr.left) / sk, y: (r.top - hr.top) / sk, w: r.width / sk, h: r.height / sk };
+  });
+  return out;
+}
+const sedi = (a, c) => !!(a && c) && Math.abs(a.x - c.x) <= 2 && Math.abs(a.y - c.y) <= 2 && Math.abs(a.w - c.w) <= 2 && Math.abs(a.h - c.h) <= 2;
+function sledovane() {
+  if (!jeFinale()) return { vse: mise().sleduj, mobil: mise().mobil ? mise().sleduj : [], duchy: mise().sleduj };
+  const hotove = FINALE.pruhy.slice(0, stav.pruh + 1);
+  const vse = [].concat(...hotove.map(p => p.sleduj));
+  const mobil = [].concat(...hotove.filter(p => p.mobil).map(p => p.sleduj));
+  return { vse, mobil, duchy: FINALE.pruhy[stav.pruh].sleduj };
+}
+function porovnej(sirka, ids, cile) {
+  const zak = zmer(TEST['zak-' + sirka].root, TEST['zak-' + sirka].host, 1, ids);
+  let nejlepsi = null;
+  cile.forEach(css => {
+    vykresli(TEST['cil-' + sirka].root, css, mise().html || stranka(jeFinale() ? 16 : mise().id));
+    const cil = zmer(TEST['cil-' + sirka].root, TEST['cil-' + sirka].host, 1, ids);
+    const ok = {};
+    let n = 0;
+    ids.forEach(id => { ok[id] = sedi(zak[id], cil[id]); if (ok[id]) n++; });
+    if (!nejlepsi || n > nejlepsi.n) nejlepsi = { n, ok, cil, css };
+  });
+  if (nejlepsi && nejlepsi.css !== cile[cile.length - 1]) vykresli(TEST['cil-' + sirka].root, nejlepsi.css, stranka(jeFinale() ? 16 : mise().id));
+  return Object.assign(nejlepsi, { celkem: ids.length, zak });
+}
+
+let posledniPosun = '';
+let _posuvnik = null;
+function sirkaPosuvniku() {
+  if (_posuvnik !== null) return _posuvnik;
+  const d = document.createElement('div');
+  d.style.cssText = 'position:absolute;top:-9999px;width:100px;height:100px;overflow:scroll;scrollbar-width:thin';
+  document.body.appendChild(d);
+  _posuvnik = d.offsetWidth - d.clientWidth;
+  d.remove();
+  return _posuvnik;
+}
+function prekresli() {
+  const html = stranka(jeFinale() ? 16 : mise().id);
+  const css = cssZaka();
+  const cile = cssCile();
+  const sl = sledovane();
+  vykresli(TEST['zak-pc'].root, css, html);
+  vykresli(TEST['zak-mobil'].root, css, html);
+  const pc = porovnej('pc', sl.vse, cile);
+  const mob = sl.mobil.length ? porovnej('mobil', sl.mobil, cile) : null;
+  const sirka = stav.sirka;
+  const W = SIRKA[sirka];
+  vykresli(webRoot, css, html);
+  webHost.style.width = W + 'px';
+  scena.style.width = W + 'px';
+  const prohlizec = $('#prohlizec');
+  const vyska = Math.max(TEST['zak-' + sirka].host.offsetHeight, TEST['cil-' + sirka].host.offsetHeight);
+  const odsazeni = $('#osy').checked ? 36 : 0;
+  const meritko = sirkaWebu => sirka === 'pc' ? Math.min(1.3, sirkaWebu / W) : Math.min(1, sirkaWebu / W);
+  // posuvník počítáme jen tehdy, když se stránka v okně opravdu posouvá
+  // šířka bez vnitřního odsazení panelu, jinak se náhled na mobilu vpravo uřízne
+  const panel = getComputedStyle(prohlizec.parentElement);
+  const bez = Math.max(200, (prohlizec.parentElement.clientWidth - parseFloat(panel.paddingLeft) - parseFloat(panel.paddingRight) || 600) - 4);
+  const maxV = parseFloat(getComputedStyle(ram).maxHeight) || Infinity;
+  const posuvnik = (vyska + odsazeni) * meritko(bez) > maxV ? sirkaPosuvniku() : 0;
+  const sk = meritko(bez - posuvnik);
+  prohlizec.style.width = sirka === 'pc' ? '' : Math.ceil(W * sk) + posuvnik + 4 + 'px';
+  const sirkaRamu = ram.clientWidth || 600;
+  scena.style.transform = `scale(${sk})`;
+  scena.style.left = Math.max(0, (sirkaRamu - W * sk) / 2) + 'px';
+  scena.style.top = odsazeni * sk + 'px';
+  scena.classList.toggle('mobil', sirka === 'mobil');
+  scena.style.height = vyska + 'px';
+  ram.style.height = Math.ceil((vyska + odsazeni) * sk) + 'px';
+  // obrysy a osy z nerotovaného měření pro aktuální šířku
+  const aktualni = sirka === 'pc' ? pc : (mob || porovnej('mobil', sl.vse, cile));
+  vrstva.innerHTML = '';
+  const ukazDuchy = !$('#tezsi').checked && (jeFinale() ? !!stav.fObrysy[stav.pruh] : stav.krok !== 'tipni');
+  if (ukazDuchy) sl.duchy.forEach(id => { if (aktualni.cil[id]) div('duch' + (aktualni.ok[id] ? ' sedi' : ''), aktualni.cil[id]); });
+  if (odsazeni) legenda(kresliOsy(TEST['zak-' + sirka], odsazeni));
+  // posun náhledu k místu, kde se pracuje
+  const klic = stav.mi + '|' + stav.krok + '|' + stav.pruh + '|' + sirka;
+  if (klic !== posledniPosun && aktualni.cil) {
+    posledniPosun = klic;
+    const ys = sl.duchy.flatMap(id => [aktualni.cil[id], aktualni.zak && aktualni.zak[id]].map(r => r ? r.y : Infinity));
+    const y = Math.min(...ys);
+    ram.scrollTop = isFinite(y) ? Math.max(0, (y + odsazeni - 40) * sk) : 0;
+    // posun nesmí skončit uprostřed nadpisu
+    const strana = TEST['zak-' + sirka], vrch = strana.host.getBoundingClientRect().top;
+    strana.root.querySelectorAll('h1, h2, h3').forEach(h => {
+      const r = h.getBoundingClientRect(), od = (r.top - vrch + odsazeni) * sk, po = (r.bottom - vrch + odsazeni) * sk;
+      if (od < ram.scrollTop && po > ram.scrollTop) ram.scrollTop = Math.max(0, od - 12 * sk);
+    });
+  }
+  const st = $('#stav');
+  const nSedi = sl.duchy.filter(id => aktualni.ok[id]).length;
+  st.textContent = !jeFinale() && stav.krok === 'tipni' ? 'Rozbitý web' : `Sedí ${nSedi} z ${sl.duchy.length}`;
+  const vsePc = pc.n === pc.celkem, vseMob = !mob || mob.n === mob.celkem;
+  st.classList.toggle('vse', vsePc && vseMob && (jeFinale() || stav.krok !== 'tipni'));
+  return { vsePc, vseMob, pc, mob };
+}
+function pos(el, r) { el.style.left = r.x + 'px'; el.style.top = r.y + 'px'; el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; }
+function div(cls, r) { const e = document.createElement('div'); e.className = cls; pos(e, r); vrstva.appendChild(e); return e; }
+function popis(text, x, y) { const p = document.createElement('div'); p.className = 'o-popis'; p.textContent = text; p.style.left = x + 'px'; p.style.top = y + 'px'; vrstva.appendChild(p); }
+function stitek(text, r, odsazeni) { const s = document.createElement('span'); s.className = 'o-stitek'; s.textContent = text; s.style.top = r.y + odsazeni >= 34 ? '-32px' : 'calc(100% + 4px)'; return s; }
+function kresliOsy(t, odsazeni) {
+  const hr = t.host.getBoundingClientRect();
+  const rel = el => { const r = el.getBoundingClientRect(); return { x: r.left - hr.left, y: r.top - hr.top, w: r.width, h: r.height }; };
+  const rodice = new Set();
+  editBloky().forEach(p => {
+    if (p.sel === '.container') return;
+    t.root.querySelectorAll(selWeb(p.sel)).forEach(el => rodice.add(p.dite ? el.parentElement : el));
+  });
+  // padding šrafovaně; v legendě je napsané, čí je
+  const vlastnici = new Set();
+  const padding = (el, r, cls) => {
+    const cs = getComputedStyle(el);
+    const [pt, pr, pb, pl] = ['Top', 'Right', 'Bottom', 'Left'].map(k => parseFloat(cs['padding' + k]) || 0);
+    if (pl) div(cls, { x: r.x, y: r.y, w: pl, h: r.h });
+    if (pr) div(cls, { x: r.x + r.w - pr, y: r.y, w: pr, h: r.h });
+    if (pt) div(cls, { x: r.x + pl, y: r.y, w: r.w - pl - pr, h: pt });
+    if (pb) div(cls, { x: r.x + pl, y: r.y + r.h - pb, w: r.w - pl - pr, h: pb });
+    return pt + pr + pb + pl > 0;
+  };
+  const jmeno = el => el.classList.length ? '.' + el.classList[0] : el.tagName.toLowerCase();
+  t.root.querySelectorAll('header, section, footer').forEach(el => padding(el, rel(el), 'o-padding o-padding-pruh'));
+  t.root.querySelectorAll('.container').forEach(el => {
+    if (rodice.has(el)) return;
+    const r = rel(el);
+    if (padding(el, r, 'o-padding')) vlastnici.add('.container');
+    div('o-obal', r).appendChild(stitek('.container', r, odsazeni));
+  });
+  rodice.forEach(el => {
+    const cs = getComputedStyle(el);
+    if (cs.display !== 'flex') return;
+    const r = rel(el);
+    if (padding(el, r, 'o-padding')) vlastnici.add(jmeno(el));
+    [...el.children].forEach(ch => div('o-dite', rel(ch)));
+    div('o-rodic', r).appendChild(stitek(el.classList.contains('container') ? 'rodič · .container' : 'rodič', r, odsazeni));
+    if (cs.flexDirection.startsWith('column')) {
+      div('o-sipka-v', { x: r.x + r.w / 2 - 2, y: r.y + 10, w: 4, h: Math.max(r.h - 28, 20) });
+      popis('směr řady', r.x + r.w / 2 + 10, r.y + 8);
+    } else {
+      div('o-sipka', { x: r.x + 10, y: r.y + r.h / 2 - 2, w: Math.max(r.w - 28, 20), h: 4 });
+      popis('směr řady', r.x + r.w - 110, r.y + odsazeni >= 30 ? r.y - 26 : r.y + 6);
+      div('o-napric', { x: r.x + 14, y: r.y + 6, w: 4, h: Math.max(r.h - 12, 16) });
+      if (r.x >= 80) popis('napříč', r.x - 72, r.y + r.h / 2 - 10);
+      else popis('napříč', r.x + 24, r.y + r.h + (r.y + odsazeni >= 34 ? 6 : 40));
+    }
+  });
+  return [...vlastnici];
+}
+function legenda(vlastnici) {
+  let h = '<li><i class="lg lg-cil"></i>cíl, kam má prvek dojet</li><li><i class="lg lg-sedi"></i>sedí</li>';
+  if ($('#osy').checked) {
+    h += '<li><i class="lg lg-rodic"></i>rodič (display: flex)</li><li><i class="lg lg-dite"></i>dítě</li><li><i class="lg lg-obal"></i>.container</li>';
+    if (vlastnici && vlastnici.length) h += `<li><i class="lg lg-padding"></i>padding ${esc(vlastnici.join(', '))}</li>`;
+    h += '<li><i class="lg lg-padding-pruh"></i>padding header, section, footer</li>';
+  }
+  $('#legenda').innerHTML = h;
+}
+
+/* ---------- chat ---------- */
+function zpravaHtml(kdo, t, typ) {
+  const l = LIDE[kdo];
+  return `<div class="zprava"><span class="avatar" style="background:${l.barva};color:${l.text}" aria-hidden="true">${l.jmeno[0]}</span><div class="zprava-telo"><p class="zprava-kdo">${l.jmeno} · ${l.role}</p><p class="bublina${typ ? ' ' + typ : ''}">${fmt(t)}</p></div></div>`;
+}
+function napovedaHtml(t, uroven) {
+  if (uroven < 2) return zpravaHtml('K', t);
+  const l = LIDE.K;
+  return `<div class="zprava"><span class="avatar" style="background:${l.barva};color:${l.text}" aria-hidden="true">K</span><div class="zprava-telo"><p class="zprava-kdo">${l.jmeno} · ${l.role}</p><div class="bublina">Tady je řešení. Opiš ho a zkus pochopit proč.<pre>${esc(t)}</pre></div></div></div>`;
+}
+const sysHtml = t => `<p class="sys">${esc(t)}</p>`;
+function anketaHtml(m) {
+  const a = m.anketa, tip = stav.tip;
+  let h = `<div class="karta-chat${stav.tip == null ? ' aktivni' : ''}" role="group" aria-label="Anketa">`;
+  h += `<p class="karta-popis">Anketa od Báry · ${tip == null ? 'hlasuj jako první' : 'hlasovali 4 z 5'}</p>`;
+  if (a.strom) h += `<pre class="strom">${esc(a.strom)}</pre>`;
+  h += `<p class="otazka">${fmt(a.otazka)}</p>`;
+  a.volby.forEach((v, i) => {
+    const hlasujici = [];
+    if (tip === i) hlasujici.push('ty');
+    ['B', 'O', 'T'].forEach(k => { if (a.hlasy[k] === i) hlasujici.push(LIDE[k].jmeno); });
+    const cls = tip == null ? '' : (i === a.ok ? ' spravne' : '') + (i === tip ? ' muj' : '');
+    const stitky = tip == null ? '' : `<span class="stitky">${i === a.ok ? '<span class="stitek spr">správně</span>' : ''}${i === tip ? '<span class="stitek">tvůj tip</span>' : ''}</span>`;
+    const hlasy = tip == null ? '' : `<span class="volba-hlasy">${hlasu(hlasujici.length)}${hlasujici.length ? ' · ' + hlasujici.join(', ') : ''}</span>`;
+    h += `<button type="button" class="volba${cls}" data-volba="${i}"${tip != null ? ' disabled' : ''}><span class="volba-pismeno" aria-hidden="true">${PISMENA[i]}</span>${v.pic ? PICS[v.pic] : ''}<span class="volba-text">${v.kod ? `<span class="mono">${esc(v.t)}</span>` : `<b>${fmt(v.t)}</b>`}${hlasy}${stitky}</span></button>`;
+  });
+  return h + '</div>';
+}
+function zkusHtml(m, aktivni) {
+  let h = `<div class="karta-chat${aktivni ? ' aktivni' : ''}" role="group" aria-label="Zkus si to naklikat">`;
+  m.zkus.forEach((r, ri) => {
+    const v = stav.zkus[ri];
+    h += `<div class="radek"><p class="radek-popis mono">${esc(r.popis)}</p><div class="cipy">` +
+      r.volby.map((o, vi) => `<button type="button" class="cip" data-r="${ri}" data-v="${vi}" aria-pressed="${v === vi}"${aktivni ? '' : ' disabled'}>${esc(o.t)}</button>`).join('') +
+      `</div><p class="cip-pozn">${v != null ? fmt(r.volby[v].pozn) : ''}</p></div>`;
+  });
+  if (m.mobil && aktivni) h += '<p class="cip-pozn">Kontroluje se i mobil. Přepni na Mobil.</p>';
+  return h + '</div>';
+}
+function ukolHtml(m) {
+  const nej = postup.hvezdy[m.id] || 0;
+  const nadpis = jeFinale() ? 'Finále · Den festivalu' : `Mise ${dve(m.id)} · ${m.nazev}`;
+  return `<div class="ukol"><p class="ukol-nazev">${esc(nadpis)}</p><p>${fmt(m.ukol)}</p>${nej ? `<p style="font-size:13px;font-weight:600">Tvůj nejlepší výsledek: ${nej} ze 3 hvězd</p>` : ''}</div>`;
+}
+const akceHtml = (id, t) => `<div class="akce"><button type="button" class="tl-hlavni tl-dal" id="${id}">${esc(t)}</button></div>`;
+const liveHtml = () => `<div id="kuba-live">${zpravaHtml('K', stav.live.t, stav.live.typ)}</div>`;
+
+let chatNahoru = true, chatMinule = [], chatNove = null;
+function renderChat(drzet) {
+  const m = mise();
+  const p = [];
+  if (jeFinale()) {
+    p.push(sysHtml('Den festivalu'));
+    FINALE.uvod.forEach(z => p.push(zpravaHtml(z.kdo, z.t)));
+    p.push(ukolHtml(m));
+    p.push(`<div class="karta-chat"><p class="karta-popis">Pruhy</p><ol class="pruhy">${FINALE.pruhy.map((x, i) => `<li class="${stav.fHotove.includes(i) ? 'hotovo' : i === stav.pruh ? 'ted' : ''}"><span>${i + 1}. ${esc(x.nazev)}</span><span>${stav.fHotove.includes(i) ? 'sedí' : i === stav.pruh ? 'teď' : 'zamčeno'}</span></li>`).join('')}</ol></div>`);
+    const karty = MISE.filter(x => postup.hvezdy[x.id]);
+    p.push(`<details class="tahak-mini" open><summary>Tahák</summary>${karty.length ? `<ul>${karty.map(x => `<li><code>${esc(x.karta.vlastnost)}</code> · ${esc(x.karta.preklad)}</li>`).join('')}</ul>` : '<p style="margin:8px 0 0;font-size:13.5px">Karty do taháku dostaneš za splněné mise.</p>'}</details>`);
+    stav.fHotove.forEach(i => p.push(zpravaHtml('K', `${FINALE.pruhy[i].nazev} sedí.${i < FINALE.pruhy.length - 1 ? ` Další pruh: ${FINALE.pruhy[i + 1].nazev.toLowerCase()}.` : ''}`, 'ok')));
+    if (stav.fKonec) {
+      p.push(zpravaHtml(FINALE.konec.kdo, FINALE.konec.t));
+      p.push(akceHtml('k-vysledek', 'Ukázat výsledek'));
+    } else {
+      FINALE.pruhy[stav.pruh].napovedy.slice(0, stav.fNapovedy).forEach((t, i) => p.push(napovedaHtml(t, i)));
+      p.push(liveHtml());
+    }
+  } else {
+    p.push(sysHtml(`Den ${m.den}`));
+    (m.uvod || []).forEach(z => p.push(z.sys ? sysHtml(z.sys) : zpravaHtml(z.kdo, z.t)));
+    p.push(zpravaHtml(m.kdo, m.zprava));
+    p.push(ukolHtml(m));
+    if (stav.krok === 'oprav') {
+      p.push(zpravaHtml('K', 'Teď to napiš do `styl.css` na zvýrazněné místo.'));
+      m.napovedy.slice(0, stav.napovedy).forEach((t, i) => p.push(napovedaHtml(t, i)));
+      if (stav.hotovo) {
+        p.push(zpravaHtml(m.reakce.kdo, m.reakce.t));
+        p.push(akceHtml('k-dalsi', stav.mi === 14 ? 'Do finále' : 'Další den'));
+      } else p.push(liveHtml());
+    }
+  }
+  const box = $('#chat');
+  const nahore = box.scrollTop;
+  box.innerHTML = p.join('');
+  box.scrollTop = nahore;
+  const deti = [...box.children], html = deti.map(x => x.outerHTML);
+  const vBoxu = el => el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+  const max = box.scrollHeight - box.clientHeight;
+  // horní hrana viditelného chatu: na počítači okno chatu, na tabletu a mobilu stránka pod náhledem
+  const vlastniPosuv = getComputedStyle(box).overflowY !== 'visible';
+  const hrana = vlastniPosuv ? box.getBoundingClientRect().top : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky')) || 0);
+  if (chatNahoru) {
+    // nová mise: chat se čte od začátku
+    chatNahoru = false; chatNove = deti[0] || null; box.scrollTop = 0;
+  } else if (drzet) box.scrollTop = Math.min(nahore, max);
+  else {
+    // první nová zpráva, která není nad tím, co je teď vidět; když se vše nové vejde, až dolů
+    // karta ankety nebo Zkus se mění na místě, tu žák právě vidí, takže se k ní neposouvá
+    const jeKarta = h => !!h && h.startsWith('<div class="karta-chat');
+    chatNove = deti.find((el, i) => html[i] !== chatMinule[i] && !(jeKarta(html[i]) && jeKarta(chatMinule[i])) && el.getBoundingClientRect().top >= hrana - 1) || null;
+    box.scrollTop = chatNove ? Math.max(nahore, Math.min(max, vBoxu(chatNove) - 12)) : Math.min(nahore, max);
+  }
+  chatMinule = html;
+  $('#chat-info').textContent = jeFinale() ? '5 lidí · den festivalu' : `5 lidí · den ${m.den}`;
+}
+/* pracovní panel: anketa v kroku Tipni si, čipy v kroku Zkus */
+function renderPrace() {
+  if (jeFinale() || stav.krok === 'oprav') { $('#prace').innerHTML = ''; return; }
+  const m = mise();
+  const p = [`<div class="jen-uzke">${ukolHtml(m)}</div>`];
+  if (stav.krok === 'tipni') {
+    p.push(anketaHtml(m));
+    if (stav.tip != null) p.push(`<div class="po-tipu">${zpravaHtml('K', m.anketa.kuba)}</div>`, akceHtml('na-zkus', 'Jdu to vyzkoušet'));
+  } else {
+    p.push(zpravaHtml('K', 'Nejdřív si to naklikej. Nic nerozbiješ.'), zkusHtml(m, true), akceHtml('na-oprav', 'Mám to, jdu psát'));
+  }
+  $('#prace').innerHTML = p.join('');
+  $('#prace-panel').setAttribute('aria-label', stav.krok === 'tipni' ? 'Anketa' : 'Zkus si to naklikat');
+}
+function rekni(t, typ) {
+  stav.live = { t, typ: typ || '' };
+  const el = $('#kuba-live');
+  if (el) el.innerHTML = zpravaHtml('K', t, typ);
+  kubaVKodu(t, typ);
+}
+function kubaVKodu(t, typ) {
+  const k = document.querySelector('.kuba-v-kodu');
+  if (!k) return;
+  k.className = 'kuba-v-kodu' + (typ ? ' ' + typ : '');
+  k.innerHTML = '<b>Kuba:</b> ' + fmt(t);
+}
+/* ---------- tablet a mobil ---------- */
+const UZKE = window.matchMedia('(max-width: 1180px)');
+const MOBIL = window.matchMedia('(max-width: 899px)');
+const KLID = window.matchMedia('(prefers-reduced-motion: reduce)');
+function nastavPanel(p) {
+  const g = $('.hra-mrizka');
+  g.classList.toggle('panel-chat', p === 'chat');
+  g.classList.toggle('panel-prace', p === 'prace');
+  document.querySelectorAll('.prepinac-panelu button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.panel === p)));
+}
+function posunChat() {
+  const posledni = $('#chat').lastElementChild;
+  posunNa(chatNove && chatNove.isConnected ? chatNove : posledni, posledni);
+}
+// na tabletu a mobilu ukáže pracovní panel od začátku, v kroku Oprav místo na psaní
+function ukazPraci() {
+  if (!UZKE.matches) return;
+  const ta = $('#ta0');
+  if (ta && !ta.disabled && ta.offsetParent) ta.closest('.blok-edit').scrollIntoView({ block: 'start' });
+  else if (MOBIL.matches) { const panel = [...document.querySelectorAll('.prace, .editor')].find(el => el.offsetParent); if (panel) panel.scrollIntoView({ block: 'start' }); }
+  else window.scrollTo(0, 0);
+}
+function posunNa(od, posledni) {
+  if (!UZKE.matches || !od || !posledni) return;
+  const chovani = KLID.matches ? 'auto' : 'smooth';
+  const misto = window.innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky')) || 0) - 80;
+  // nové zprávy se vejdou: ukázat je celé; nevejdou: ukázat je od začátku
+  if (posledni.getBoundingClientRect().bottom - od.getBoundingClientRect().top <= misto) posledni.scrollIntoView({ block: 'end', behavior: chovani });
+  else od.scrollIntoView({ block: 'start', behavior: chovani });
+}
+function vyskaNahledu() {
+  document.documentElement.style.setProperty('--sticky', MOBIL.matches && !$('#hra').hidden ? $('.nahled').offsetHeight + 'px' : '0px');
+}
+
+/* ---------- editor ---------- */
+function renderEditor() {
+  const finale = jeFinale();
+  const pravidla = finale ? pravidlaFinale() : pravidlaMise(mise().id);
+  const ukaz = finale ? [] : mise().ukaz;
+  const zamek = !finale && stav.krok !== 'oprav';
+  let i = -1;
+  const jeAktivni = p => finale ? p.edit && p.pruh === stav.pruh + 1 && !stav.fKonec : p.edit;
+  const pocetAktivnich = pravidla.filter(jeAktivni).length;
+  const ukazKubu = finale ? !stav.fKonec : stav.krok === 'oprav' && !stav.hotovo;
+  let h = `<p class="ed-popis">Celý styl.css. Píšeš jen do zvýrazněného místa. Sbalené pravidlo otevřeš kliknutím.</p><div class="soubor">`;
+  pravidla.forEach(p => {
+    const zl = a => a.map(x => `<div class="zl">${esc(x)}</div>`).join('');
+    const radky = zl(p.zamceno), nad = zl(p.pred), pod = zl(p.po);
+    if (jeAktivni(p)) {
+      i++;
+      h += `<div class="blok-edit"><div><span class="sel">${esc(p.sel)}</span> {${roleHtml(p)}${zamek || stav.hotovo ? '' : '<span class="sem">sem piš</span>'}</div>${nad}<label class="sr" for="ta${i}">Vlastnosti pro ${esc(p.sel)}</label><textarea id="ta${i}" data-i="${i}" data-sel="${esc(p.sel)}" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="vlastnost: hodnota;"${zamek ? ' disabled' : ''}></textarea><div class="naseptavac" data-i="${i}" aria-label="Návrhy"></div>${pod}<div>}</div></div>`;
+      if (ukazKubu && i === pocetAktivnich - 1) h += `<p class="kuba-v-kodu" aria-live="polite"></p>`;
+    } else if (finale && p.edit && (p.pruh <= stav.pruh || stav.fKonec)) {
+      const vlastni = (stav.ftexty[p.sel] || '').split('\n').map(x => x.trim()).filter(Boolean).map(x => `<div class="zl zaka">${esc(x)}</div>`).join('');
+      h += `<div><div><span class="sel">${esc(p.sel)}</span> {</div>${nad}${vlastni}${pod}<div>}</div></div>`;
+    } else if (ukaz.includes(p.sel)) {
+      h += `<div><div><span class="sel">${esc(p.sel)}</span> {</div>${radky}<div>}</div></div>`;
+    } else {
+      h += `<details class="sbaleny"><summary><span class="sel">${esc(p.sel)}</span> {<span class="tecky"> … }</span></summary>${radky}<div>}</div></details>`;
+    }
+  });
+  h += '</div>';
+  $('#editor').innerHTML = h;
+  kubaVKodu(stav.live.t, stav.live.typ);
+  document.querySelectorAll('#editor textarea').forEach(ta => {
+    const idx = +ta.dataset.i;
+    ta.value = finale ? (stav.ftexty[ta.dataset.sel] || '') : (stav.texty[idx] || '');
+    ta.addEventListener('input', () => {
+      if (finale) stav.ftexty[ta.dataset.sel] = ta.value; else stav.texty[idx] = ta.value;
+      naseptej(ta);
+      poZmene();
+    });
+    ['keyup', 'click', 'focus'].forEach(ev => ta.addEventListener(ev, () => naseptej(ta)));
+    ta.addEventListener('blur', () => setTimeout(() => {
+      const a = document.activeElement;
+      if (!(a && a.closest && a.closest('.naseptavac'))) { const box = document.querySelector(`.naseptavac[data-i="${idx}"]`); if (box) box.innerHTML = ''; }
+    }, 150));
+  });
+  document.querySelectorAll('.naseptavac').forEach(box => {
+    box.addEventListener('mousedown', e => e.preventDefault());
+    box.addEventListener('click', e => { const t = e.target.closest('button'); if (t) vloz($('#ta' + box.dataset.i), t.dataset.t, t.dataset.druh); });
+  });
+  $('#html-view').innerHTML = htmlStrom();
+  renderKroky();
+}
+const RODIC_VL = ['display', 'flex-direction', 'justify-content', 'align-items', 'flex-wrap', 'gap'];
+function roleBloku(p) {
+  if (!p.cil.length) return null;
+  if (p.sel === '.container') return 'obal';
+  const vl = t => t.split(':')[0].trim();
+  const cil = p.cil.map(x => x.t);
+  const dite = cil.some(t => ['flex', 'min-width'].includes(vl(t)) || (vl(t).startsWith('margin') && t.includes('auto'))) || p.zamceno.some(t => ['flex', 'min-width'].includes(vl(t)));
+  const rodic = cil.some(t => RODIC_VL.includes(vl(t))) || p.zamceno.some(t => /^display:\s*flex/.test(t));
+  return dite && rodic ? 'oboje' : dite ? 'dite' : 'rodic';
+}
+function roleHtml(p) {
+  const r = roleBloku(p);
+  if (!r) return '';
+  if (r === 'obal') return '<span class="role role-obal">obal</span>';
+  return (r !== 'rodic' ? '<span class="role role-dite">dítě</span>' : '') + (r !== 'dite' ? '<span class="role role-rodic">rodič</span>' : '');
+}
+function naseptavacZapnuty() { return !jeFinale() && mise().id <= 8; }
+function radekKurzoru(ta) {
+  const v = ta.value, p = ta.selectionStart;
+  const ls = v.lastIndexOf('\n', p - 1) + 1;
+  let le = v.indexOf('\n', p); if (le < 0) le = v.length;
+  return { v, ls, le, radek: v.slice(ls, le), pred: v.slice(ls, p) };
+}
+function naseptej(ta) {
+  const box = document.querySelector(`.naseptavac[data-i="${ta.dataset.i}"]`);
+  if (!box || ta.disabled || !naseptavacZapnuty()) { if (box) box.innerHTML = ''; return; }
+  const { pred } = radekKurzoru(ta);
+  let navrhy = [];
+  const mv = pred.match(/^\s*([a-z-]+)\s*:\s*([^;]*)$/i);
+  if (mv) {
+    const psano = mv[2].trim().toLowerCase();
+    navrhy = (HODNOTY[mv[1].toLowerCase()] || []).filter(x => x.startsWith(psano) && x !== psano).map(t => ({ t, druh: 'h' }));
+  }
+  box.innerHTML = navrhy.slice(0, 8).map(n => `<button type="button" data-t="${esc(n.t)}" data-druh="${n.druh}">${esc(n.t)}</button>`).join('');
+}
+function vloz(ta, t, druh) {
+  const { v, ls, le, radek } = radekKurzoru(ta);
+  let novy;
+  if (druh === 'v') novy = radek.match(/^\s*/)[0] + t + ': ';
+  else { const dv = radek.indexOf(':'); novy = radek.slice(0, dv + 1) + ' ' + t + ';'; }
+  ta.value = v.slice(0, ls) + novy + v.slice(le);
+  const c = ls + novy.length;
+  ta.focus();
+  ta.setSelectionRange(c, c);
+  ta.dispatchEvent(new Event('input'));
+}
+function htmlStrom() {
+  const t = document.createElement('template');
+  t.innerHTML = stranka(jeFinale() ? 16 : mise().id);
+  const web = t.content.querySelector('.web');
+  // prvky, kterým žák právě píše CSS: stejný štítek jako v styl.css
+  const znacky = new Map();
+  editBloky().forEach(p => {
+    const r = roleBloku(p);
+    if (!r || p.sel === '*' || p.sel === 'body') return;
+    web.querySelectorAll(p.sel).forEach(el => { if (!znacky.has(el)) znacky.set(el, r); });
+  });
+  const role = el => {
+    const r = znacky.get(el);
+    if (!r) return '';
+    if (r === 'obal') return ' <span class="role-par"><span class="role role-obal">obal</span></span>';
+    return ' <span class="role-par">' + (r !== 'rodic' ? '<span class="role role-dite">dítě</span>' : '') + (r !== 'dite' ? '<span class="role role-rodic">rodič</span>' : '') + '</span>';
+  };
+  // otevřené pruhy: ty, ve kterých se v misi pracuje
+  const BLOKY = ['HEADER', 'SECTION', 'FOOTER'];
+  const blokOd = el => { while (el && !BLOKY.includes(el.tagName)) el = el.parentElement; return el; };
+  const otevrene = new Set();
+  sledovane().duchy.forEach(id => { const el = web.querySelector(`[data-t="${id}"]`); if (el) otevrene.add(blokOd(el)); });
+  znacky.forEach((r, el) => otevrene.add(blokOd(el)));
+  const jm = el => el.tagName.toLowerCase();
+  const tag = el => `<span class="sel">&lt;${jm(el)}</span>` + [...el.attributes].filter(a => a.name !== 'data-t').map(a => ` <span class="ha">${a.name}=</span><span class="hv">"${esc(a.value)}"</span>`).join('') + '<span class="sel">&gt;</span>';
+  const konec = el => `<span class="sel">&lt;/${jm(el)}&gt;</span>`;
+  const radek = (d, obsah, prvek = 'div') => `<${prvek} class="hl" style="--d:${d}">${obsah}</${prvek}>`;
+  const PRAZDNE = ['IMG', 'INPUT'];
+  const vnitrek = (el, d) => {
+    if (PRAZDNE.includes(el.tagName)) return radek(d, tag(el) + role(el));
+    if (!el.children.length) return radek(d, tag(el) + `<wbr><span class="htext">${esc(el.textContent.trim())}</span><wbr>` + konec(el) + role(el));
+    return radek(d, tag(el) + role(el)) + [...el.children].map(c => kus(c, d + 1)).join('') + radek(d, konec(el));
+  };
+  const kus = (el, d) => {
+    if (!BLOKY.includes(el.tagName)) return vnitrek(el, d);
+    const deti = [...el.children].map(c => kus(c, d + 1)).join('');
+    return `<details class="sbaleny hblok"${otevrene.has(el) ? ' open' : ''}><summary>${radek(d, tag(el) + role(el) + `<span class="tecky"> … ${konec(el)}</span>`, 'span')}</summary>${deti}${radek(d, konec(el))}</details>`;
+  };
+  const meta = [radek(1, '<span class="sel">&lt;meta</span> <span class="ha">charset=</span><span class="hv">"utf-8"</span><span class="sel">&gt;</span>'),
+    radek(1, '<span class="sel">&lt;title&gt;</span><span class="htext">ŠUM – studentský festival</span><span class="sel">&lt;/title&gt;</span>'),
+    radek(1, '<span class="sel">&lt;link</span> <span class="ha">rel=</span><span class="hv">"stylesheet"</span> <span class="ha">href=</span><span class="hv">"styl.css"</span><span class="sel">&gt;</span>')].join('');
+  return '<p class="ed-popis">Celý index.html. Otevřené jsou pruhy, na kterých pracuješ. Ostatní otevřeš kliknutím.</p><div class="soubor-html">'
+    + radek(0, '<span class="sel">&lt;!DOCTYPE html&gt;</span>')
+    + radek(0, '<span class="sel">&lt;html</span> <span class="ha">lang=</span><span class="hv">"cs"</span><span class="sel">&gt;</span>')
+    + `<details class="sbaleny hblok"><summary>${radek(0, '<span class="sel">&lt;head&gt;</span><span class="tecky"> … <span class="sel">&lt;/head&gt;</span></span>', 'span')}</summary>${meta}${radek(0, '<span class="sel">&lt;/head&gt;</span>')}</details>`
+    + radek(0, '<span class="sel">&lt;body&gt;</span>')
+    + [...web.children].map(c => kus(c, 1)).join('')
+    + radek(0, '<span class="sel">&lt;/body&gt;</span>') + radek(0, '<span class="sel">&lt;/html&gt;</span>') + '</div>';
+}
+/* lišta mise: kde jsem a co mám teď dělat */
+const CO_TED = {
+  tipni: 'Hlasuj v anketě, co se stane. Špatný tip nevadí.',
+  zkus: 'Klikej na hodnoty a sleduj náhled.',
+  oprav: 'Napiš pravidlo do zvýrazněného místa, ať prvky dojedou na čárkované obrysy.',
+  hotovo: 'Mise je hotová. Pokračuj tlačítkem v chatu.'
+};
+function renderKroky() {
+  let faze, nazev, kroky, co;
+  if (jeFinale()) {
+    faze = stav.fKonec ? 'hotovo' : 'finale';
+    nazev = '<span class="ml-cislo">Finále</span> Den festivalu';
+    const n = FINALE.pruhy.length;
+    kroky = stav.fKonec ? `<li><span class="krok hotovy"><span class="krok-c" aria-hidden="true">✓</span>Všech ${n} pruhů sedí</span></li>`
+      : `<li><span class="krok" aria-current="step"><span class="krok-c" aria-hidden="true">${stav.pruh + 1}</span>Pruh ${stav.pruh + 1} ze ${n} · ${esc(FINALE.pruhy[stav.pruh].nazev)}</span></li>`;
+    co = stav.fKonec ? 'Web je hotový. Výsledek najdeš v chatu.' : 'Piš do zvýrazněných bloků.';
+  } else {
+    const m = mise();
+    faze = stav.hotovo ? 'hotovo' : stav.krok;
+    nazev = `<span class="ml-cislo">Mise ${dve(m.id)}</span> ${esc(m.nazev)}`;
+    const poradi = ['tipni', 'zkus', 'oprav'];
+    kroky = [['tipni', 'Tipni si'], ['zkus', 'Zkus'], ['oprav', 'Oprav']].map(([id, t], i) => {
+      const hotovy = stav.hotovo || poradi.indexOf(stav.krok) > i;
+      const ted = !stav.hotovo && stav.krok === id;
+      return `<li><button type="button" class="krok${hotovy ? ' hotovy' : ''}" data-krok="${id}"${ted ? ' aria-current="step"' : ''}${id !== 'tipni' && stav.tip == null ? ' disabled' : ''}><span class="krok-c" aria-hidden="true">${hotovy ? '✓' : i + 1}</span>${t}</button></li>`;
+    }).join('<li class="krok-sipka" aria-hidden="true"></li>');
+    co = CO_TED[faze];
+  }
+  $('#mise-lista').innerHTML = `<p class="ml-nazev">${nazev}</p><ol class="kroky" id="kroky" aria-label="Kroky mise">${kroky}</ol><p class="ml-co">${fmt(co)}</p>`;
+  $('.hra-mrizka').dataset.faze = faze;
+  $('#tl-prace').textContent = faze === 'tipni' ? 'Anketa' : faze === 'zkus' ? 'Zkus' : 'Kód';
+}
+
+/* ---------- lišta, mapa, pásky ---------- */
+function kapitolaHotova(i) { return KAPITOLY[i].mise.every(id => postup.hvezdy[id]); }
+function renderLista() {
+  const m = mise();
+  $('#odpocet').textContent = jeFinale() ? 'Den festivalu' : `Do festivalu ${dny(m.den)}`;
+  $('#pasky').innerHTML = KAPITOLY.map((k, i) => { const mam = kapitolaHotova(i); return `<span class="paska${mam ? ' mam' : ''}" style="${mam ? `background:${k.barva}` : ''}" role="img" aria-label="Páska ${k.nazev}: ${mam ? 'získaná' : 'zatím ne'}"></span>`; }).join('') +
+    `<span class="paska paska-crew${postup.finale ? ' mam' : ''}" style="${postup.finale ? 'background:#161616' : ''}" role="img" aria-label="Páska crew: ${postup.finale ? 'získaná' : 'zatím ne'}">${postup.finale ? 'CREW' : ''}</span>`;
+  const polozky = MISE.map((x, i) => {
+    const h = postup.hvezdy[x.id] || 0;
+    const k = KAPITOLY[kapitolaMise(x.id)];
+    const styl = h ? `background:${k.barva};color:${k.barva === '#1F5FD1' || k.barva === '#161616' ? '#FFFFFF' : '#161616'}` : '';
+    return `<li><button type="button" data-i="${i}" style="${styl}"${i === stav.mi ? ' aria-current="step"' : ''} aria-label="Mise ${x.id}: ${x.nazev}${h ? `, ${h} ze 3 hvězd` : ''}" title="${x.nazev}">${dve(x.id)}</button></li>${[5, 8, 11].includes(x.id) ? '<li class="oddel" aria-hidden="true"></li>' : ''}`;
+  }).join('');
+  $('#mapa').innerHTML = polozky + `<li class="oddel" aria-hidden="true"></li><li><button type="button" data-i="15" style="${postup.finale ? 'background:#161616;color:#FF4FA3' : ''}"${jeFinale() ? ' aria-current="step"' : ''} aria-label="Finále: Den festivalu" title="Den festivalu">F</button></li>`;
+  $('#tahak-pocet').textContent = Object.keys(postup.hvezdy).length;
+  $('#sirka').hidden = !jeFinale() && mise().id < 8;
+  $('#napoveda').hidden = jeFinale() ? stav.fKonec : (stav.krok !== 'oprav' || stav.hotovo);
+  $('#zkontrolovat').hidden = !jeFinale() || stav.fKonec;
+  const nb = $('#napoveda');
+  const cena = '<span class="dlouhy"> (−1 hvězda)</span>';
+  if (jeFinale()) { nb.textContent = stav.fNapovedy >= 3 ? 'Víc nápověd není' : stav.fNapovedy === 2 ? 'Ukaž řešení' : 'Nápověda'; nb.disabled = stav.fNapovedy >= 3; }
+  else { nb.innerHTML = stav.napovedy >= 3 ? 'Víc nápověd není' : (stav.napovedy === 2 ? 'Ukaž řešení' : 'Nápověda') + cena; nb.disabled = stav.napovedy >= 3; }
+  nb.setAttribute('aria-label', nb.textContent.replace(' (', ', ').replace(')', ''));
+  const akt = $('#mapa [aria-current="step"]'), ol = $('#mapa');
+  if (akt && ol.scrollWidth > ol.clientWidth) ol.scrollLeft += akt.getBoundingClientRect().left - ol.getBoundingClientRect().left - (ol.clientWidth - akt.offsetWidth) / 2;
+}
+function nastavSirku(s) {
+  stav.sirka = s;
+  document.querySelectorAll('#sirka button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.sirka === s)));
+}
+
+/* ---------- kontrola při psaní ---------- */
+let casovac = null;
+function zkontrolujBloky() {
+  const bloky = editBloky();
+  const texty = jeFinale() ? bloky.map(p => stav.ftexty[p.sel] || '') : stav.texty;
+  const rozbory = texty.map(t => rozbor(t || ''));
+  const chyba = rozbory.map(r => r.chyba).find(Boolean) || null;
+  let past = null;
+  rozbory.forEach((r, i) => {
+    if (past) return;
+    const p = bloky[i];
+    if (!p) return;
+    if (p.dite && r.decls.some(x => RODICOVSKE.includes(x.prop))) { past = 'Tahle vlastnost řídí děti, ale dostat ji musí rodič.'; return; }
+    const rodicovske = r.decls.some(x => RODICOVSKE.includes(x.prop) && x.prop !== 'gap');
+    const maFlex = p.zamceno.some(x => /^display:\s*flex/.test(x)) || r.decls.some(x => x.prop === 'display' && x.val.includes('flex'));
+    if (rodicovske && !maFlex) past = 'Nic se neděje: rodič ještě nemá `display: flex`.';
+  });
+  if (!past && !jeFinale() && mise().past) past = mise().past(rozbory.map(r => r.decls));
+  const prazdne = texty.every(t => !t || !t.trim());
+  return { chyba, past, prazdne };
+}
+function poZmene() {
+  const v = prekresli();
+  const jeOprav = jeFinale() ? !stav.fKonec : stav.krok === 'oprav' && !stav.hotovo;
+  if (!jeOprav) return;
+  const k = zkontrolujBloky();
+  if (v.vsePc && v.vseMob && !k.chyba && !k.prazdne) { jeFinale() ? pruhHotov() : uspech(); return; }
+  clearTimeout(casovac);
+  casovac = setTimeout(() => {
+    if (k.prazdne) { rekni(jeFinale() ? 'Piš do zvýrazněných bloků.' : 'Náhled se mění, jak píšeš.'); return; }
+    if (k.chyba) { rekni(k.chyba, 'chyba'); return; }
+    if (k.past) { rekni(k.past, 'chyba'); return; }
+    if (v.vsePc && !v.vseMob) { rekni(stav.sirka === 'pc' ? 'Na počítači to sedí. Přepni na Mobil.' : 'Na počítači to sedí, na mobilu ještě ne.'); return; }
+    if (!v.vsePc && v.vseMob && v.mob) { rekni(stav.sirka === 'mobil' ? 'Na mobilu to sedí. Přepni na Počítač.' : 'Na mobilu to sedí, na počítači ještě ne.'); return; }
+    const sl = sledovane();
+    const akt = stav.sirka === 'pc' || !v.mob ? v.pc : v.mob;
+    const n = sl.duchy.filter(id => akt.ok[id]).length;
+    rekni(`Sedí ${n} z ${sl.duchy.length}. Pokračuj, nebo si řekni o nápovědu.`);
+  }, 700);
+}
+function uspech() {
+  const m = mise();
+  clearTimeout(casovac);
+  stav.hotovo = true;
+  const hv = hvezdyTed();
+  const kap = kapitolaMise(m.id);
+  const kapitolaPred = kapitolaHotova(kap);
+  postup.hvezdy[m.id] = Math.max(postup.hvezdy[m.id] || 0, hv);
+  uloz();
+  const novaPaska = !kapitolaPred && kapitolaHotova(kap);
+  renderLista();
+  renderChat();
+  renderEditor();
+  nastavPanel('chat');
+  posunChat();
+  setTimeout(() => otevriOkno(oknoUspech(m, hv, novaPaska ? kap : -1), z => { z.querySelector('#o-dalsi').addEventListener('click', dalsi); }), 450);
+}
+function pruhHotov() {
+  clearTimeout(casovac);
+  if (!stav.fHotove.includes(stav.pruh)) stav.fHotove.push(stav.pruh);
+  if (stav.pruh < FINALE.pruhy.length - 1) {
+    stav.pruh++;
+    stav.fNapovedy = 0;
+    rekni('Piš do zvýrazněných bloků.');
+    renderEditor();
+    renderChat();
+    renderLista();
+    prekresli();
+    kubaVKodu(`${FINALE.pruhy[stav.pruh - 1].nazev} sedí. Další pruh: ${FINALE.pruhy[stav.pruh].nazev.toLowerCase()}.`, 'ok');
+    const ta = $('#ta0'); if (ta) ta.focus();
+  } else {
+    stav.fKonec = true;
+    postup.finale = true;
+    uloz();
+    renderEditor();
+    renderChat();
+    renderLista();
+    prekresli();
+    nastavPanel('chat');
+    posunChat();
+    setTimeout(oknoFinale, 450);
+  }
+}
+function dalsi() {
+  zavriOkno(false);
+  nastavMisi(stav.mi + 1);
+}
+
+/* ---------- okna ---------- */
+let predchoziFokus = null;
+function otevriOkno(html, poOtevreni, siroke) {
+  predchoziFokus = document.activeElement;
+  const misto = $('#okno-misto');
+  misto.innerHTML = `<div class="zaves"><div class="okno${siroke ? ' siroke' : ''}" role="dialog" aria-modal="true" aria-labelledby="okno-nadpis">${html}</div></div>`;
+  const zaves = misto.firstElementChild;
+  zaves.addEventListener('click', e => { if (e.target === zaves || e.target.closest('[data-zavri]')) zavriOkno(); });
+  zaves.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { zavriOkno(); return; }
+    if (e.key === 'Tab') {
+      const f = [...zaves.querySelectorAll('button, input, summary')];
+      if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  if (poOtevreni) poOtevreni(zaves);
+  const cil = zaves.querySelector('.tl-hlavni') || zaves.querySelector('button');
+  if (cil) cil.focus();
+}
+function zavriOkno(vratFokus = true) {
+  const misto = $('#okno-misto');
+  if (!misto.firstElementChild) return;
+  misto.innerHTML = '';
+  if (vratFokus && predchoziFokus && predchoziFokus.isConnected) predchoziFokus.focus();
+}
+const ROLE = { rodic: 'pravidlo pro rodiče', dite: 'pravidlo pro dítě', oboje: 'dítě i rodič zároveň', obal: 'obal' };
+function kartaHtml(m) {
+  const k = m.karta;
+  return `<div class="karta"><div class="karta-hlava"><code>${esc(k.vlastnost)}</code><span class="odznak ${k.role}">${ROLE[k.role]}</span></div><p class="preklad">${fmt(k.preklad)}</p><pre>${esc(k.kod)}</pre><p><b>Kde to potkáš:</b> ${fmt(k.kde)}</p><p class="doma"><b>Na svém webu:</b> ${fmt(k.doma)}</p></div>`;
+}
+function oknoUspech(m, hv, kap) {
+  const posledni = stav.mi === 14;
+  return `<h2 id="okno-nadpis">Mise ${dve(m.id)} hotová</h2>
+<div class="hv-velke" role="img" aria-label="${hv} ze 3 hvězd">${hvezdyHtml(hv)}</div>
+<p>Do taháku ti přibyla karta:</p>
+${kartaHtml(m)}
+${kap >= 0 ? `<p class="kapitola-hotova"><b>Kapitola ${esc(KAPITOLY[kap].nazev)} je hotová.</b> Dostáváš ${KAPITOLY[kap].paska} pásku.</p>` : ''}
+<div class="okno-tlacitka"><button type="button" class="tl-vedlejsi" data-zavri>Zůstat tady</button><button type="button" class="tl-hlavni tl-dal" id="o-dalsi">${posledni ? 'Do finále' : 'Další den'}</button></div>`;
+}
+function otevriTahak() {
+  const hotove = MISE.filter(m => postup.hvezdy[m.id]);
+  otevriOkno(`<h2 id="okno-nadpis">Taháček</h2>
+<p>${hotove.length ? `Karty za splněné mise. Hvězdy: ${celkemHvezd()} ze ${MISE.length * 3}.` : 'Zatím tu nic není. Kartu dostaneš za každou splněnou misi.'}</p>
+<div class="tahak-seznam">${hotove.map(kartaHtml).join('')}</div>
+<div class="okno-tlacitka">${hotove.length ? '<button type="button" class="tl-vedlejsi" id="tisk">Vytisknout tahák</button>' : ''}<button type="button" class="tl-hlavni" data-zavri>Zavřít</button></div>`, z => {
+    const t = z.querySelector('#tisk');
+    if (t) t.addEventListener('click', () => window.print());
+  });
+}
+function oknoZnovu() {
+  const co = jeFinale() ? 'finále' : 'tuhle misi';
+  otevriOkno(`<h2 id="okno-nadpis">Začít znovu</h2>
+<p>Začni znovu jen ${co}, nebo celou hru od úvodu.</p>
+<p>Celá hra od úvodu smaže hvězdy i karty v taháku.</p>
+<div class="okno-tlacitka"><button type="button" class="tl-vedlejsi" data-zavri>Zpět</button><button type="button" class="tl-vedlejsi" id="o-cela-hra">Celou hru</button><button type="button" class="tl-hlavni" id="o-mise-znovu">Jen ${co}</button></div>`, z => {
+    z.querySelector('#o-mise-znovu').addEventListener('click', () => { zavriOkno(false); nastavMisi(stav.mi); });
+    z.querySelector('#o-cela-hra').addEventListener('click', () => {
+      postup = { hvezdy: {}, start: false, jmeno: '', finale: false }; uloz(); zavriOkno(false);
+      $('#hra').hidden = true; $('#start').hidden = false; renderStart(); vyskaNahledu(); window.scrollTo(0, 0);
+      $('#start-hrat').focus({ preventScroll: true });
+    });
+  });
+}
+function vysledneCss() {
+  return pravidlaFinale().map(p => {
+    const vlastni = p.edit ? (stav.ftexty[p.sel] || '').split('\n').map(x => x.trim()).filter(Boolean) : [];
+    return `${p.sel} {\n${[...p.pred, ...vlastni, ...p.po].map(x => '  ' + x).join('\n')}\n}`;
+  }).join('\n');
+}
+function oknoFinale() {
+  const css = vysledneCss();
+  otevriOkno(`<h2 id="okno-nadpis">Brány jsou otevřené</h2>
+<p>Web festivalu drží. Dostáváš poslední pásku.</p>
+<span class="crew" role="img" aria-label="Páska crew">CREW</span>
+<div class="pole"><label for="jmeno"><b>Tvoje jméno</b></label><input id="jmeno" type="text" autocomplete="name" value="${esc(postup.jmeno || '')}"></div>
+<p><b>Hvězdy:</b> ${celkemHvezd()} ze ${MISE.length * 3}</p>
+<p><b>Tvůj styl.css</b> · zkopíruj si ho do vlastního projektu.</p>
+<pre class="vysledne-css" id="vysledne-css" tabindex="0">${esc(css)}</pre>
+<p>Udělej snímek obrazovky s tímhle oknem a odevzdej ho.</p>
+<div class="okno-tlacitka"><button type="button" class="tl-vedlejsi" id="kopirovat">Zkopírovat CSS</button><button type="button" class="tl-hlavni" data-zavri>Zavřít</button></div>`, z => {
+    z.querySelector('#jmeno').addEventListener('input', e => { postup.jmeno = e.target.value; uloz(); });
+    z.querySelector('#kopirovat').addEventListener('click', e => {
+      const tl = e.currentTarget;
+      const hotovo = () => { tl.textContent = 'Zkopírováno'; };
+      const zaloha = () => { const r = document.createRange(); r.selectNodeContents(z.querySelector('#vysledne-css')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); tl.textContent = 'Označeno, zkopíruj Ctrl+C'; };
+      try { navigator.clipboard.writeText(css).then(hotovo, zaloha); } catch (err) { zaloha(); }
+    });
+  }, true);
+}
+function oknoJakSeHraje() {
+  otevriOkno(`<h2 id="okno-nadpis">Jak se hraje</h2>
+<p>Každý den ti tým v chatu pošle úkol. Mise má tři kroky:</p>
+<ol><li><b>Tipni si:</b> hlasuj, co se stane. Špatný tip nevadí.</li><li><b>Zkus:</b> klikej na hodnoty a sleduj náhled.</li><li><b>Oprav:</b> napiš pravidlo do styl.css, ať prvky dojedou na čárkované obrysy.</li></ol>
+<p>Když nevíš, pomůže Kuba. Nápověda stojí hvězdu.</p>
+<p>Za každou kapitolu dostaneš festivalovou pásku.</p>
+<div class="okno-tlacitka"><button type="button" class="tl-hlavni" data-zavri>Rozumím</button></div>`);
+}
+
+/* ---------- přepnutí mise ---------- */
+function nastavMisi(i) {
+  stav.mi = i;
+  stav.krok = jeFinale() ? 'oprav' : 'tipni';
+  stav.tip = null; stav.napovedy = 0; stav.hotovo = false;
+  stav.zkus = jeFinale() ? [] : mise().zkus.map(() => null);
+  stav.texty = jeFinale() ? [] : pravidlaMise(mise().id).filter(p => p.edit).map(() => '');
+  stav.pruh = 0; stav.ftexty = {}; stav.fObrysy = {}; stav.fNapovedy = 0; stav.fHotove = []; stav.fKonec = false;
+  stav.live = { t: jeFinale() ? 'Piš do zvýrazněných bloků.' : 'Náhled se mění, jak píšeš.', typ: '' };
+  clearTimeout(casovac);
+  if (jeFinale() || mise().id < 8) nastavSirku('pc');
+  posledniPosun = '';
+  chatNahoru = true;
+  nastavPanel(jeFinale() ? 'chat' : 'prace');
+  renderLista();
+  renderChat();
+  renderPrace();
+  renderEditor();
+  prekresli();
+  window.scrollTo(0, 0);
+}
+function zmenKrok(k) {
+  stav.krok = k;
+  nastavPanel('prace');
+  renderChat();
+  renderPrace();
+  renderEditor();
+  renderLista();
+  poZmene();
+  ukazPraci();
+  if (k === 'oprav') { const ta = $('#ta0'); if (ta) ta.focus({ preventScroll: UZKE.matches }); }
+}
+
+/* ---------- úvodní obrazovka ---------- */
+function renderStart() {
+  const m = MISE[0];
+  $('#start-chat').innerHTML = m.uvod.map(z => z.sys ? sysHtml(z.sys) : zpravaHtml(z.kdo, z.t)).join('') + '<div class="akce"><button type="button" class="tl-hlavni tl-dal" id="start-hrat">Otevřít web festivalu</button><button type="button" class="tl-vedlejsi" id="start-jak">Jak se hraje</button></div>';
+  const slova = ['teď', 'lineup', 'merch', 'novinky'];
+  $('#start-pasky').innerHTML = KAPITOLY.map((k, i) => i === 0
+    ? `<div class="cesta-paska" style="border:2px solid #161616;background:${k.barva};color:#161616;box-shadow:4px 4px 0 #161616"><div><b>${esc(k.nazev)}</b><span>${esc(k.dny)} · ${slova[i]}</span></div><i style="background:#F3EEE4;border:2px solid #161616"></i></div>`
+    : `<div class="cesta-paska"><div><b>${esc(k.nazev)}</b><span>${esc(k.dny)} · ${slova[i]}</span></div><i style="background:${k.barva}"></i></div>`).join('') + '<div class="cesta-paska" style="background:#161616;color:#F3EEE4;border:2px solid #161616"><div><b>Finále · den 0</b><span>brány v 16:00 · páska crew</span></div></div>';
+  $('#start-hrat').addEventListener('click', () => { postup.start = true; uloz(); $('#start').hidden = true; $('#hra').hidden = false; spustHru(); });
+  $('#start-jak').addEventListener('click', oknoJakSeHraje);
+}
+function spustHru() {
+  const prvni = MISE.findIndex(m => !postup.hvezdy[m.id]);
+  nastavMisi(prvni < 0 ? 15 : prvni);
+}
+
+/* ---------- události ---------- */
+$('#mapa').addEventListener('click', e => { const t = e.target.closest('button[data-i]'); if (t) nastavMisi(+t.dataset.i); });
+$('#tahak-btn').addEventListener('click', otevriTahak);
+$('#znovu-btn').addEventListener('click', oknoZnovu);
+$('#tezsi').addEventListener('change', () => prekresli());
+$('#osy').addEventListener('change', () => { legenda(); prekresli(); });
+$('#sirka').addEventListener('click', e => { const t = e.target.closest('button[data-sirka]'); if (!t) return; nastavSirku(t.dataset.sirka); poZmene(); });
+$('#mise-lista').addEventListener('click', e => {
+  const t = e.target.closest('button[data-krok]');
+  if (!t || t.disabled || jeFinale()) return;
+  zmenKrok(t.dataset.krok);
+});
+$('#napoveda').addEventListener('click', () => {
+  if (jeFinale()) stav.fNapovedy = Math.min(3, stav.fNapovedy + 1);
+  else stav.napovedy = Math.min(3, stav.napovedy + 1);
+  renderChat();
+  renderLista();
+  if (UZKE.matches) { nastavPanel('chat'); posunChat(); return; }
+  const nb = $('#napoveda'); if (!nb.disabled) nb.focus();
+});
+$('#zkontrolovat').addEventListener('click', () => {
+  const v = prekresli();
+  const k = zkontrolujBloky();
+  if (v.vsePc && v.vseMob && !k.chyba && !k.prazdne) { pruhHotov(); return; }
+  if (!$('#tezsi').checked) stav.fObrysy[stav.pruh] = true;
+  prekresli();
+  rekni(k.chyba || ($('#tezsi').checked ? 'Ještě to nesedí. V těžší verzi obrysy neukazuju.' : 'Ještě to nesedí. Čárkované obrysy ukazují, kam mají prvky dojet.'), k.chyba ? 'chyba' : '');
+});
+const naKlik = e => {
+  const volba = e.target.closest('.volba');
+  if (volba && !volba.disabled) {
+    stav.tip = +volba.dataset.volba;
+    renderPrace(); renderKroky();
+    const t = $('#na-zkus'); if (t) t.focus({ preventScroll: UZKE.matches });
+    posunNa($('#prace .po-tipu'), $('#prace').lastElementChild);
+    return;
+  }
+  const cip = e.target.closest('.cip');
+  if (cip && !cip.disabled) {
+    const r = +cip.dataset.r, v = +cip.dataset.v;
+    stav.zkus[r] = stav.zkus[r] === v ? null : v;
+    renderPrace();
+    const zpet = document.querySelector(`.cip[data-r="${r}"][data-v="${v}"]`); if (zpet) zpet.focus({ preventScroll: true });
+    prekresli();
+    return;
+  }
+  if (e.target.closest('#na-zkus')) { zmenKrok('zkus'); return; }
+  if (e.target.closest('#na-oprav')) { zmenKrok('oprav'); return; }
+  if (e.target.closest('#k-dalsi')) { dalsi(); return; }
+  if (e.target.closest('#k-vysledek')) { oknoFinale(); return; }
+};
+$('#chat').addEventListener('click', naKlik);
+$('#prace').addEventListener('click', naKlik);
+document.querySelector('.zalozky').addEventListener('click', e => {
+  const t = e.target.closest('.zalozka'); if (!t) return;
+  const html = t.dataset.pohled === 'html';
+  document.querySelectorAll('.zalozka').forEach(x => x.setAttribute('aria-pressed', String(x === t)));
+  $('#editor').hidden = html;
+  $('#html-view').hidden = !html;
+});
+// ťuknutí na ovládání náhledu nesmí vzít fokus editoru, jinak se rozložení posune dřív, než se tlačítko stiskne
+$('.ovladani').addEventListener('mousedown', e => { if (e.target.closest('button, label')) e.preventDefault(); });
+document.querySelector('.prepinac-panelu').addEventListener('click', e => {
+  const t = e.target.closest('button[data-panel]'); if (!t) return;
+  nastavPanel(t.dataset.panel);
+  if (t.dataset.panel === 'chat') posunChat(); else ukazPraci();
+});
+let rafId = 0;
+const naplanuj = () => { cancelAnimationFrame(rafId); rafId = requestAnimationFrame(() => { if (!$('#hra').hidden) { prekresli(); vyskaNahledu(); } }); };
+if ('ResizeObserver' in window) new ResizeObserver(naplanuj).observe($('.nahled'));
+else window.addEventListener('resize', naplanuj);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(naplanuj);
+
+/* ---------- start ---------- */
+legenda();
+renderStart();
+if (postup.start) { $('#hra').hidden = false; spustHru(); }
+else $('#start').hidden = false;
+})();
+</script>
+</body>
+</html>

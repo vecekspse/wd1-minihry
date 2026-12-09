@@ -1,0 +1,217 @@
+{
+ "-": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</p>\n<h2>Naši psi</h3>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</strong></em> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "End tag “p” seen, but there were open elements."
+   ],
+   [
+    9,
+    "Unclosed element “strong”."
+   ],
+   [
+    10,
+    "Element “h2” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    10,
+    "End tag “h3” seen, but there were open elements."
+   ],
+   [
+    11,
+    "Element “h3” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    12,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    13,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    13,
+    "End tag “strong” violates nesting rules."
+   ],
+   [
+    13,
+    "No “em” element in scope but a “em” end tag seen."
+   ],
+   [
+    14,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    15,
+    "End tag for  “body” seen, but there were unclosed elements."
+   ]
+  ]
+ },
+ "0": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h3>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</strong></em> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    10,
+    "End tag “h3” seen, but there were open elements."
+   ],
+   [
+    13,
+    "End tag “strong” violates nesting rules."
+   ],
+   [
+    13,
+    "No “em” element in scope but a “em” end tag seen."
+   ]
+  ]
+ },
+ "1": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</strong></em> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "End tag “p” seen, but there were open elements."
+   ],
+   [
+    9,
+    "Unclosed element “strong”."
+   ],
+   [
+    10,
+    "Element “h2” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    11,
+    "Element “h3” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    12,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    13,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    13,
+    "End tag “strong” violates nesting rules."
+   ],
+   [
+    13,
+    "No “em” element in scope but a “em” end tag seen."
+   ],
+   [
+    14,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    15,
+    "End tag for  “body” seen, but there were unclosed elements."
+   ]
+  ]
+ },
+ "2": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</p>\n<h2>Naši psi</h3>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "End tag “p” seen, but there were open elements."
+   ],
+   [
+    9,
+    "Unclosed element “strong”."
+   ],
+   [
+    10,
+    "Element “h2” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    10,
+    "End tag “h3” seen, but there were open elements."
+   ],
+   [
+    11,
+    "Element “h3” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    12,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    13,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    14,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    15,
+    "End tag for  “body” seen, but there were unclosed elements."
+   ]
+  ]
+ },
+ "01": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</strong></em> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    13,
+    "End tag “strong” violates nesting rules."
+   ],
+   [
+    13,
+    "No “em” element in scope but a “em” end tag seen."
+   ]
+  ]
+ },
+ "02": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h3>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    10,
+    "End tag “h3” seen, but there were open elements."
+   ]
+  ]
+ },
+ "12": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "End tag “p” seen, but there were open elements."
+   ],
+   [
+    9,
+    "Unclosed element “strong”."
+   ],
+   [
+    10,
+    "Element “h2” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    11,
+    "Element “h3” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    12,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    13,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    14,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    15,
+    "End tag for  “body” seen, but there were unclosed elements."
+   ]
+  ]
+ },
+ "012": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": []
+ }
+}

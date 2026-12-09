@@ -1,0 +1,10 @@
+# snímky z testů, testy je vytvoří znovu
+*/testy/snimky/
+
+# kopie pro FTP, sestaví ji sestav_dist.sh
+_dist/
+
+# značky Windows u stažených souborů
+*:Zone.Identifier
+
+__pycache__/

@@ -1,0 +1,430 @@
+{
+ "reseni_uzivatele": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot</strong> <em>nikdy</em> nekrmte.</p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé</strong> <em>procházky</em> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": []
+ },
+ "bez_koncoveho_p": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.",
+  "hlasky": []
+ },
+ "bez_p_uprostred": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": []
+ },
+ "lomitko_chybi_strong": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.<strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "End tag “p” seen, but there were open elements."
+   ],
+   [
+    9,
+    "Unclosed element “strong”."
+   ],
+   [
+    9,
+    "Unclosed element “strong”."
+   ],
+   [
+    10,
+    "Element “h2” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    11,
+    "Element “h3” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    12,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    13,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    14,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    15,
+    "End tag for  “body” seen, but there were unclosed elements."
+   ]
+  ]
+ },
+ "lomitko_chybi_em": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy<em> nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "End tag “strong” violates nesting rules."
+   ],
+   [
+    10,
+    "Element “h2” not allowed as child of element “em” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    11,
+    "Element “h3” not allowed as child of element “em” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    12,
+    "Element “p” not allowed as child of element “em” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    13,
+    "Element “p” not allowed as child of element “em” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    14,
+    "Element “p” not allowed as child of element “em” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    15,
+    "End tag for  “body” seen, but there were unclosed elements."
+   ],
+   [
+    9,
+    "Unclosed element “em”."
+   ],
+   [
+    9,
+    "Unclosed element “em”."
+   ]
+  ]
+ },
+ "strong_za_p": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</p></strong>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "End tag “p” seen, but there were open elements."
+   ],
+   [
+    9,
+    "Unclosed element “strong”."
+   ],
+   [
+    9,
+    "No “strong” element in scope but a “strong” end tag seen."
+   ]
+  ]
+ },
+ "navic_zav_strong": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "Stray end tag “strong”."
+   ]
+  ]
+ },
+ "navic_zav_em": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong></em> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    13,
+    "Stray end tag “em”."
+   ]
+  ]
+ },
+ "navic_zav_p": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p></p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    12,
+    "No “p” element in scope but a “p” end tag seen."
+   ]
+  ]
+ },
+ "navic_zav_span": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    11,
+    "Stray end tag “span”."
+   ]
+  ]
+ },
+ "bez_zav_span": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    11,
+    "End tag “h3” seen, but there were open elements."
+   ],
+   [
+    11,
+    "Unclosed element “span”."
+   ]
+  ]
+ },
+ "bez_zav_em": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "End tag “strong” violates nesting rules."
+   ],
+   [
+    10,
+    "Element “h2” not allowed as child of element “em” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    11,
+    "Element “h3” not allowed as child of element “em” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    12,
+    "Element “p” not allowed as child of element “em” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    13,
+    "Element “p” not allowed as child of element “em” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    14,
+    "Element “p” not allowed as child of element “em” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    15,
+    "End tag for  “body” seen, but there were unclosed elements."
+   ],
+   [
+    9,
+    "Unclosed element “em”."
+   ]
+  ]
+ },
+ "bez_zav_h2": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    11,
+    "Heading cannot be a child of another heading."
+   ]
+  ]
+ },
+ "bez_zav_h1": {
+  "telo": "<h1>Útulek Pelech\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "Element “p” not allowed as child of element “h1” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    10,
+    "Heading cannot be a child of another heading."
+   ]
+  ]
+ },
+ "bez_lomitka_h2": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi<h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    10,
+    "Heading cannot be a child of another heading."
+   ],
+   [
+    11,
+    "Heading cannot be a child of another heading."
+   ]
+  ]
+ },
+ "bez_spicate": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong</p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "A slash was not immediately followed by “>”."
+   ],
+   [
+    9,
+    "End tag had attributes."
+   ],
+   [
+    9,
+    "Stray end tag “strong<”."
+   ],
+   [
+    10,
+    "End tag “p” implied, but there were open elements."
+   ],
+   [
+    9,
+    "Unclosed element “strong”."
+   ],
+   [
+    10,
+    "End tag “h2” seen, but there were open elements."
+   ],
+   [
+    11,
+    "Element “h3” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    12,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    13,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    14,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    15,
+    "End tag for  “body” seen, but there were unclosed elements."
+   ]
+  ]
+ },
+ "mezera_v_znacce": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.< /strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "Bad character “ ” after “<”. Probable cause: Unescaped “<”. Try escaping it as “&lt;”."
+   ],
+   [
+    9,
+    "End tag “p” seen, but there were open elements."
+   ],
+   [
+    9,
+    "Unclosed element “strong”."
+   ],
+   [
+    10,
+    "Element “h2” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    11,
+    "Element “h3” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    12,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    13,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    14,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    15,
+    "End tag for  “body” seen, but there were unclosed elements."
+   ]
+  ]
+ },
+ "samozaviraci": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.<strong/></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "Self-closing syntax (“/>”) used on a non-void HTML element. Ignoring the slash and treating as a start tag."
+   ],
+   [
+    9,
+    "End tag “p” seen, but there were open elements."
+   ],
+   [
+    9,
+    "Unclosed element “strong”."
+   ],
+   [
+    9,
+    "Unclosed element “strong”."
+   ],
+   [
+    10,
+    "Element “h2” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    11,
+    "Element “h3” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    12,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    13,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    14,
+    "Element “p” not allowed as child of element “strong” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    15,
+    "End tag for  “body” seen, but there were unclosed elements."
+   ]
+  ]
+ },
+ "velka_pismena": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<H2>Naši psi</H2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": []
+ },
+ "h3_misto_h2": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h3>Naši psi</h3>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    10,
+    "The heading “h3” (with computed level 3) follows the heading “h1” (with computed level 1), skipping 1 heading level."
+   ]
+  ]
+ },
+ "preklep_znacky": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strog>Psy přes plot <em>nikdy</em> nekrmte.</strog></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "Element “strog” not allowed as child of element “p” in this context. (Suppressing further errors from this subtree.)"
+   ],
+   [
+    9,
+    "The “strog” element is a completely-unknown element that is not allowed anywhere in any HTML content."
+   ]
+  ]
+ },
+ "preklep_atributu": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span clas=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    11,
+    "Attribute “clas” not allowed on element “span” at this point."
+   ]
+  ]
+ },
+ "bez_uvozovky": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek>Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    16,
+    "End of file reached when inside an attribute value. Ignoring tag."
+   ],
+   [
+    16,
+    "End of file seen and there were open elements."
+   ],
+   [
+    11,
+    "Unclosed element “h3”."
+   ]
+  ]
+ },
+ "bez_otv_strong": {
+  "telo": "<h1>Útulek Pelech</h1>\n<p>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>\n<h2>Naši psi</h2>\n<h3>Bruno <span class=\"stitek\">Rezervace</span></h3>\n<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.</p>\n<p>Hledá klidný domov se zahradou.</p>",
+  "hlasky": [
+   [
+    9,
+    "Stray end tag “strong”."
+   ]
+  ]
+ }
+}

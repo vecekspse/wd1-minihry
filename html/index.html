@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Útulek Pelech – hra o HTML značkách</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --papir:#F3EEE4; --papir-2:#F1EDE6; --cerna:#161616; --sedy:#474747; --sedy-2:#5A5A5A; --linka:#D6CFC3;
+  --akcent:#FFA62B; --akcent-svetly:#FFD08A; --modra:#1F5FD1; --zelena:#00A95C; --ok:#0F7A43; --ok-svetla:#E3F6EC; --chyba:#B42318; --chyba-svetla:#FDE8E6;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --disp:'Bricolage Grotesque','IBM Plex Sans',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:var(--sticky,0px)}
+body{font-family:var(--sans);font-size:15px;line-height:1.45;color:var(--cerna);background-color:var(--papir);background-image:radial-gradient(rgba(22,22,22,.09) 1px,transparent 1.3px);background-size:7px 7px;min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+code,pre,.mono{font-family:var(--mono)}
+code{font-size:.92em}
+.disp{font-family:var(--disp)}
+:focus-visible{outline:3px solid var(--modra);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+/* úvodní obrazovka */
+.start{max-width:1180px;margin:0 auto;padding:24px 28px 40px;display:flex;flex-direction:column;gap:24px}
+.start-hlavni{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.plakat-velky{flex:1 1 380px;max-width:500px;position:relative;background-color:var(--akcent);background-image:radial-gradient(rgba(22,22,22,.16) 1.2px,transparent 1.5px);background-size:8px 8px;border:2px solid var(--cerna);padding:32px 32px 36px;transform:rotate(-1deg);display:flex;flex-direction:column;gap:10px}
+.plakat-velky p{margin:0}
+.paska-lepici{position:absolute;width:96px;height:28px;background:rgba(255,226,140,.85)}
+.cesta{display:flex;flex-direction:column;gap:12px}
+.cesta-pasky{display:flex;flex-wrap:wrap;gap:14px}
+.cesta-paska{flex:1 1 200px;min-height:64px;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:10px;border:2px dashed #8A8378;color:#4A463F;background:var(--papir)}
+.cesta-paska b{display:block}
+.cesta-paska span{font-size:13px}
+.cesta-paska i{flex:none;width:22px;height:22px;border-radius:4px;margin-left:auto}
+
+/* horní lišta */
+.lista{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:18px 28px 6px}
+.znacka{margin:0;font-family:var(--disp);font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.znacka span{background:var(--akcent);padding:0 10px;border-radius:4px}
+.podtitul{margin:0;font-weight:600;font-size:14px;color:var(--sedy)}
+.lista-prava{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.odpocet{display:inline-block;transform:rotate(-3deg);background:var(--cerna);color:var(--papir);padding:6px 14px;font-weight:800;font-size:18px;font-family:var(--disp)}
+.pasky{display:flex;gap:4px}
+.tezsi{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+.tezsi input{width:18px;height:18px;accent-color:var(--modra)}
+.tl-tahak{min-height:40px;padding:6px 14px;border-radius:10px;border:2px solid var(--cerna);background:#FFFFFF;font-weight:700;display:flex;align-items:center;gap:8px}
+.tl-tahak span{background:var(--cerna);color:#FFFFFF;border-radius:999px;padding:0 8px;font-size:13px}
+.tl-znovu{min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid #A39B8E;background:transparent;font-weight:700;font-size:14px}
+.tl-znovu:hover{border-color:var(--cerna)}
+.mapa{padding:6px 28px 0;max-width:1840px;margin:0 auto}
+.mapa ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.mapa button{width:40px;height:40px;border-radius:8px;border:1.5px solid #A39B8E;background:transparent;color:#5A5A5A;font-weight:600;font-size:14px;font-family:var(--mono)}
+.mapa button:hover{border-color:var(--cerna);color:var(--cerna)}
+.mapa button[aria-current="step"]{border:2px solid var(--cerna);color:var(--cerna);font-weight:800;box-shadow:0 0 0 3px var(--papir),0 0 0 5px var(--cerna)}
+.mapa .oddel{width:10px}
+.lista-hry{max-width:1840px;margin:0 auto}
+.mise-lista{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;max-width:1840px;margin:0 auto;padding:18px 28px 2px}
+.ml-nazev{margin:0;font-family:var(--disp);font-weight:800;font-size:24px;line-height:1.1}
+.ml-cislo{background:var(--cerna);color:var(--papir);padding:0 8px;border-radius:4px}
+.kroky{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:6px}
+.krok-sipka{width:18px;height:2px;background:#A39B8E}
+.krok{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 6px;border-radius:999px;border:1.5px solid #A39B8E;background:transparent;color:#5A5A5A;font-size:15px;font-weight:600}
+.krok-c{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;font-size:13px;font-weight:800}
+.krok.hotovy{color:var(--cerna);border-color:var(--cerna)}
+.krok.hotovy .krok-c{background:var(--zelena);border-color:var(--zelena);color:var(--cerna)}
+.krok[aria-current="step"]{background:var(--akcent);color:var(--cerna);border:2px solid var(--cerna);font-weight:800;box-shadow:3px 3px 0 var(--cerna)}
+.krok[aria-current="step"] .krok-c{background:var(--cerna);color:#FFFFFF;border-color:var(--cerna)}
+.krok:disabled{cursor:default;opacity:.7}
+.ml-co{margin:0;flex:1 1 280px;font-size:16px;font-weight:600;color:var(--cerna)}
+
+/* rozložení hry */
+.hra-mrizka{display:grid;grid-template-columns:minmax(270px,340px) minmax(320px,380px) minmax(0,1fr);gap:20px;padding:16px 28px 40px;max-width:1840px;margin:0 auto;align-items:start}
+.panel{min-width:0}
+.chat{background:#FFFFFF;border:2px solid var(--cerna);border-radius:14px;display:flex;flex-direction:column}
+.chat-hlava{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:14px 16px 10px;border-bottom:1px solid var(--linka)}
+.chat-hlava p{margin:0}
+.chat-info{font-size:13px;color:var(--sedy-2)}
+.chat-zpravy{padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px;max-height:640px;overflow-y:auto}
+.sys{align-self:center;margin:0;font-size:13px;color:var(--sedy-2);background:var(--papir-2);border-radius:999px;padding:2px 12px}
+.zprava{display:flex;gap:10px;align-items:flex-start}
+.avatar{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.zprava-telo{display:flex;flex-direction:column;gap:3px;min-width:0}
+.zprava-kdo{margin:0;font-size:13px;font-weight:600}
+.bublina{margin:0;align-self:flex-start;background:var(--papir-2);border-radius:4px 12px 12px 12px;padding:8px 10px}
+.bublina pre{margin:6px 0 0;white-space:pre-wrap;background:#FFFFFF;border-radius:6px;padding:6px 8px;font-size:13px}
+.bublina.chyba{background:var(--chyba-svetla);border:1px solid var(--chyba)}
+.bublina.ok{background:var(--ok-svetla);border:1px solid var(--ok)}
+.ukol{background:var(--akcent);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.ukol p{margin:0}
+.ukol-nazev{font-family:var(--disp);font-weight:800;font-size:18px;line-height:1.2}
+.karta-chat{border:2px solid var(--cerna);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.karta-chat.aktivni{border:3px solid var(--akcent);padding:13px}
+.karta-chat > p{margin:0}
+.karta-popis{font-size:13px;font-weight:600;color:var(--sedy-2)}
+.otazka{font-weight:700;font-size:16px}
+.volba{display:flex;align-items:center;gap:12px;text-align:left;padding:10px;border-radius:10px;border:2px solid var(--linka);background:#FFFFFF;min-height:48px}
+.volba:hover:not(:disabled){border-color:var(--cerna)}
+.volba:disabled{cursor:default}
+.volba.spravne{border-color:var(--ok);background:var(--ok-svetla)}
+.volba.muj{border:3px solid var(--cerna)}
+.volba-pismeno{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--cerna);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.volba-text{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.volba-text b{font-weight:600}
+.volba-text .mono{font-size:13.5px;font-weight:600}
+.volba-hlasy{font-size:13px;color:#3A3A3A}
+.stitky{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.stitek{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid var(--cerna)}
+.stitek.spr{background:var(--zelena);border-color:var(--zelena)}
+.radek{display:flex;flex-direction:column;gap:6px}
+.radek-popis{margin:0;font-size:13.5px;color:var(--sedy)}
+.cipy{display:flex;flex-wrap:wrap;gap:6px}
+.cip{min-height:40px;padding:6px 12px;border-radius:8px;border:2px solid var(--cerna);background:#FFFFFF;font-family:var(--mono);font-size:13.5px}
+.cip[aria-pressed="true"]{background:var(--cerna);color:#FFFFFF}
+.cip:disabled{cursor:default;opacity:.75}
+.cip-pozn{margin:0;font-size:13.5px;color:var(--sedy);min-height:1.45em}
+.akce{display:flex;flex-wrap:wrap;gap:8px}
+.tl-hlavni{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid var(--cerna);background:var(--akcent);color:var(--cerna);font-weight:800;font-size:16px;box-shadow:4px 4px 0 var(--cerna)}
+.tl-hlavni:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--cerna)}
+.tl-hlavni:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--cerna)}
+.tl-dal::after{content:" →"}
+.chat-zpravy > .akce .tl-hlavni,.prace-obsah > .akce .tl-hlavni{flex:1}
+.tl-vedlejsi{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--cerna);background:#FFFFFF;font-weight:700}
+.tl-vedlejsi:disabled{color:#8A8378;border-color:#8A8378;cursor:not-allowed}
+
+/* pracovní panel: v kroku Tipni si anketa, v kroku Zkus čipy; celý kód je vidět až v kroku Oprav */
+.prace{background:#FFFFFF;border:2px solid var(--cerna);border-radius:14px}
+.prace-obsah{padding:16px;display:flex;flex-direction:column;gap:12px}
+.prace .karta-chat,.prace .karta-chat.aktivni{border:0;padding:0}
+.prace .otazka{font-size:17px}
+.zkus-kod{margin:0;background:var(--cerna);color:#CFCFCF;border-radius:8px;padding:10px 12px;font:13.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.jen-uzke{display:none}
+.hra-mrizka[data-faze="tipni"] > .editor,.hra-mrizka[data-faze="zkus"] > .editor{display:none}
+.hra-mrizka:not([data-faze="tipni"]):not([data-faze="zkus"]) > .prace{display:none}
+
+/* editor */
+.editor{background:var(--cerna);color:#EDEDED;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;transition:opacity .2s}
+/* hierarchie: panel, ve kterém se právě pracuje, má oranžový stín; zamčený editor ustoupí */
+.hra-mrizka[data-faze="tipni"] > .prace,.hra-mrizka[data-faze="zkus"] > .prace,.hra-mrizka[data-faze="hotovo"] > .chat,
+.hra-mrizka[data-faze="oprav"] > .editor,.hra-mrizka[data-faze="kolo"] > .editor,.hra-mrizka[data-faze="finale"] > .editor{box-shadow:6px 6px 0 var(--akcent)}
+.zalozky{display:flex;gap:6px}
+.zalozka{min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid #4A4A4A;background:transparent;color:#EDEDED;font-family:var(--mono);font-size:13.5px}
+.zalozka[aria-pressed="true"]{border-color:var(--akcent);background:var(--akcent);color:var(--cerna);font-weight:600}
+.ed-popis{margin:0;font-size:13px;color:#BDBDBD}
+
+/* náhled */
+.nahled{display:flex;flex-direction:column;gap:12px;min-width:0}
+.prohlizec{width:100%;margin:0 auto;background:#FFFFFF;border:2px solid var(--cerna);border-radius:12px;box-shadow:6px 6px 0 var(--cerna);overflow:hidden}
+.prohlizec-lista{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;height:38px;padding:0 12px;background:#E9E3D8;border-bottom:2px solid var(--cerna)}
+.semafor{display:flex;gap:7px}
+.semafor i{display:block;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.semafor i:nth-child(1){background:#FF5F57}
+.semafor i:nth-child(2){background:#FEBC2E}
+.semafor i:nth-child(3){background:#28C840}
+.adresa{justify-self:center;width:100%;max-width:340px;height:24px;display:flex;align-items:center;justify-content:center;background:#FFFFFF;border-radius:6px;font:13px var(--sans);color:var(--sedy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ram{position:relative;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;max-height:min(70vh,760px);min-height:160px;background:#FFFFFF}
+.scena{position:absolute;top:0;left:0;transform-origin:0 0}
+.scena.mobil{box-shadow:0 0 0 2px var(--linka)}
+#web-host{display:block}
+.vrstva{position:absolute;inset:0;pointer-events:none}
+.testy{position:fixed;left:-30000px;top:0;visibility:hidden;pointer-events:none}
+.testy > div{display:block}
+.duch{position:absolute;border:3px dashed var(--cerna);border-radius:4px;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.duch.sedi{border-style:solid;border-color:var(--ok);background:rgba(15,122,67,.10);box-shadow:none}
+.duch.sedi::after{content:"";position:absolute;top:-15px;right:-15px;width:30px;height:30px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/17px no-repeat}
+.ovladani{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.stav{font-weight:700;font-size:15px;background:#FFFFFF;border:2px solid var(--cerna);border-radius:999px;padding:4px 14px}
+.stav.vse{background:var(--ok-svetla);border-color:var(--ok);color:var(--ok)}
+.sirka{display:flex;border:2px solid var(--cerna);border-radius:10px;overflow:hidden}
+.sirka button{min-height:40px;padding:4px 12px;border:0;background:#FFFFFF;font-weight:600;font-size:14px}
+.sirka button[aria-pressed="true"]{background:var(--cerna);color:#FFFFFF}
+.prepinac{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+.prepinac input{width:20px;height:20px;accent-color:var(--modra);cursor:pointer}
+.ovladani-prava{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.legenda{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--sedy)}
+.legenda li{display:flex;align-items:center;gap:6px}
+.lg{display:inline-block;width:20px;height:14px;border-radius:3px}
+.lg-cil{border:2px dashed var(--cerna)}
+.lg-sedi{border:2px solid var(--ok);background:var(--ok-svetla)}
+
+/* okna */
+.zaves{position:fixed;inset:0;z-index:50;background:rgba(22,22,22,.6);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.okno{background:#FFFFFF;border:2px solid var(--cerna);border-radius:16px;box-shadow:6px 6px 0 var(--cerna);width:100%;max-width:520px;padding:24px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 32px);overflow-y:auto}
+.okno.siroke{max-width:760px}
+.okno h2{margin:0;font-family:var(--disp);font-weight:800;font-size:28px;line-height:1.1}
+.okno p{margin:0}
+.okno ol,.okno ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.hv-velke{display:flex;gap:6px;color:#C98A00}
+.hv-velke svg{width:34px;height:34px}
+.karta{border:2px solid var(--cerna);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.karta-hlava{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.karta-hlava code{font-size:16px;font-weight:600}
+.odznak{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--cerna)}
+.preklad{font-size:17px;font-weight:700}
+.karta pre{margin:0;background:var(--cerna);color:#EDEDED;border-radius:8px;padding:10px 12px;font-size:13.5px;white-space:pre-wrap}
+.doma{background:var(--papir);border-radius:8px;padding:8px 10px}
+.kapitola-hotova{background:var(--ok-svetla);border:2px solid var(--ok);border-radius:12px;padding:12px 14px}
+.tahak-seznam{display:flex;flex-direction:column;gap:12px}
+.okno-tlacitka{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#FFFFFF}#start,#hra,.testy{display:none!important}.zaves{position:static;background:none;padding:0;display:block}.okno{box-shadow:none;border:0;max-width:none;max-height:none;overflow:visible;padding:0}.okno-tlacitka{display:none}.karta{break-inside:avoid}.karta pre{background:#FFFFFF;color:#161616;border:1px solid #161616}}
+
+/* ---------- tahle hra ---------- */
+.disp.obri{margin:20px 0 8px;font-size:64px;font-weight:800;line-height:.95;letter-spacing:-.03em;text-shadow:4px 4px 0 #FFFFFF}
+.znamka{display:block;width:18px;height:22px;border-radius:50% 50% 45% 45%;border:2px dashed #8A8378}
+.znamka.mam{border:2px solid var(--cerna)}
+.mapa button:disabled{opacity:.35;cursor:default;border-style:dashed}
+.zalozka-nazev{font:600 13.5px var(--mono);background:var(--akcent);color:var(--cerna);border-radius:8px;padding:6px 12px}
+.mini{flex:none;display:flex;flex-direction:column;gap:5px;width:96px;height:58px;border:2px solid var(--modra);border-radius:6px;padding:6px;background:#FFFFFF;overflow:hidden}
+.mini b{font:600 10px/1 var(--mono)}
+.mr{display:block;flex:none;background:#9A948A;border-radius:2px}
+.mh{display:flex;align-items:center;gap:4px;margin:-6px -6px 0;padding:6px;background:#14505C}
+.mh.bez{background:transparent;margin:0;padding:0}
+.mh.bez .mr{background:#9A948A}
+.radek-popis{font-weight:600}
+/* editor */
+.soubor{font-family:var(--mono);font-size:13.5px;line-height:21px;display:flex;flex-direction:column;min-width:0}
+.sel{color:var(--akcent-svetly)}
+.ha{color:#BDBDBD}
+.hv{color:#FFFFFF}
+.zl{display:flex;color:#CFCFCF;white-space:pre-wrap;overflow-wrap:anywhere}
+.cislovany .cislo,.cisla{flex:none;width:3ch;margin-right:10px;text-align:right;color:#8F8F8F;user-select:none}
+.sbaleny summary{cursor:pointer;color:#9A9A9A;min-height:28px}
+.sbaleny summary:hover{background:#262626}
+.blok-edit{margin:6px -18px;padding:8px 18px;background:rgba(255,166,43,.16);border-left:4px solid var(--akcent);display:flex;flex-direction:column;gap:4px}
+.cislovany .blok-edit{padding-left:14px}
+.blok-hlava{display:flex;align-items:center;gap:8px;font:600 12.5px var(--sans);color:#EDEDED}
+.sem{font-weight:700;background:var(--akcent);color:var(--cerna);border-radius:999px;padding:1px 8px}
+.pole-kodu{display:flex;min-width:0}
+.cisla{margin:0;padding:7px 0;font:13.5px/21px var(--mono)}
+#editor{display:flex;flex-direction:column;gap:12px}
+.zl>span:last-child{min-width:0;padding-left:2ch;text-indent:-2ch}
+.blok-edit textarea{flex:1;min-width:0;display:block;resize:none;overflow:hidden;background:#262626;color:#FFFFFF;border:1px solid var(--akcent);border-radius:6px;padding:6px 8px;font:13.5px/21px var(--mono);white-space:pre-wrap;overflow-wrap:break-word}
+.blok-edit textarea:disabled{opacity:.5;cursor:not-allowed}
+.naseptavac,.znaky{display:flex;flex-wrap:wrap;gap:6px}
+.naseptavac:empty{display:none}
+.naseptavac button,.znaky button{min-height:32px;min-width:44px;padding:2px 10px;border-radius:6px;border:1px solid var(--akcent);background:transparent;color:#FFFFFF;font:600 14px var(--mono)}
+.znaky{display:none;margin:4px 0}
+.filip-v-kodu{display:block;margin:8px 0 4px;padding:8px 10px;border-radius:8px;background:#2A2A2A;color:#EDEDED;font:14px/1.45 var(--sans)}
+.filip-v-kodu.chyba{background:#4A1F1C;box-shadow:inset 0 0 0 1px #F97066}
+.filip-v-kodu code{color:var(--akcent-svetly)}
+/* náhled */
+.scena{transition:none}
+.ram{background:#FFFBF3}
+.ram.textovy{height:auto!important;min-height:240px;background:#FFFFFF}
+@media (min-width:900px){.ram{max-height:max(240px,min(calc(100vh - 420px),760px))}}
+@media (min-width:1181px){.hra-mrizka.s-kolem{grid-template-columns:minmax(250px,300px) minmax(380px,540px) minmax(0,1fr)}}
+.pohled-text{padding:14px 18px;font-size:14px}
+.ctecka-uvod{margin:0 0 10px;font-weight:700}
+#ctecka section{margin-bottom:10px}
+#ctecka h3{margin:0 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--sedy-2)}
+#ctecka ul{margin:0;padding:0;list-style:none}
+#ctecka .nic{margin:0;color:var(--chyba);font-weight:600}
+.hlasky{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.hlasky button{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;border:1px solid var(--chyba);border-left-width:6px;background:var(--chyba-svetla)}
+.hlasky li:first-child button{border-width:2px 2px 2px 6px}
+.hl-radek{font-weight:700;font-size:13px}
+.hl-en{font-family:var(--mono);font-size:13px}
+.hl-cs{font-size:13.5px;color:var(--sedy)}
+.bez-chyb{margin:0;padding:12px;border-radius:8px;border:2px solid var(--ok);background:var(--ok-svetla);font-family:var(--mono);font-size:13px}
+.bez-chyb span{display:block;margin-top:4px;font:700 15px var(--sans);color:var(--ok)}
+.stare{margin:0 0 8px;font-weight:700;color:var(--chyba)}
+.hlaska-odkaz{margin:0;padding:6px 12px;border-top:2px solid var(--cerna);background:#E9E3D8;font-size:13px;font-weight:600}
+.hlaska-odkaz:empty{display:none}
+.o-znacka{position:absolute;border:1.5px solid var(--modra);border-radius:3px}
+.o-znacka span{position:absolute;top:-1px;right:-1px;padding:0 5px;border-radius:0 3px 0 6px;background:var(--modra);color:#FFFFFF;font:600 11px/15px var(--mono)}
+.lg-znacka{border:2px solid var(--modra)}
+.sirka button+button{border-left:1px solid var(--linka)}
+.odznak{background:#FFFFFF}
+.pas{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:0 6px}
+.mt{font:500 10px/1.25 var(--sans);color:#161616}
+.mp{background:#FFC857;border-radius:6px;padding:0 4px;font-size:8px}
+.ob{flex:1;border:2px solid #9A948A;border-radius:4px;display:flex;align-items:center;justify-content:center;padding:2px}
+.ob.prazdny{border-style:dashed}
+.ob.chyba{border-color:#B42318;color:#B42318;font-weight:700}
+.dvoj{display:flex;gap:4px;align-items:center;flex:1}
+.mt-tab{border-collapse:collapse;font:600 9px var(--sans);width:100%}
+.mt-tab th{background:#F8EBD2;border:1px solid #9A948A;font-weight:700}
+.mt-tab td{border:1px solid #9A948A;font-weight:400}
+.kar{display:block;flex:1;border:1.5px solid #9A948A;border-radius:3px;background:#FFFFFF}
+.hlasky li.varovani button{border-color:#B7791F;background:#FFF4D6}
+.hlasky li.varovani .hl-radek{color:#7A4B00}
+.znamka.zlata{background:#E0B000;border:2px solid var(--cerna)}
+.zlata{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;width:180px;height:44px;border-radius:10px;background:#E0B000;color:var(--cerna);font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:.2em;border:2px solid var(--cerna);box-shadow:4px 4px 0 var(--cerna)}
+a.tl-vedlejsi{display:inline-flex;align-items:center;text-decoration:none;color:var(--cerna)}
+.vysledne-kod{margin:0;background:var(--cerna);color:#EDEDED;border-radius:8px;padding:12px;font-size:12.5px;max-height:240px;overflow:auto;white-space:pre}
+.pole{display:flex;flex-direction:column;gap:4px}
+.pole input{min-height:44px;border:2px solid var(--cerna);border-radius:8px;padding:8px 10px}
+.pruhy{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pruhy li{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;border:2px solid var(--linka);font-size:14px}
+.pruhy li.ted{border-color:var(--cerna);font-weight:700}
+.pruhy li.hotovo{background:var(--ok-svetla);border-color:var(--ok)}
+.tahak-mini{border:2px solid var(--cerna);border-radius:12px;padding:10px 14px}
+.tahak-mini summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.tahak-mini ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+/* ---------- tablet a mobil: až na konci, aby měly přednost ---------- */
+.prepinac-panelu{display:none}
+.kratky{display:none}
+#hra,#start{overflow-x:clip}
+@media (min-width:1181px){.nahled{position:sticky;top:12px}}
+/* tablet: panel Chat / Kód vlevo, náhled vpravo */
+@media (max-width:1180px){
+  .hra-mrizka{grid-template-columns:minmax(300px,420px) minmax(0,1fr);grid-template-areas:"prepinac nahled" "panel nahled";grid-template-rows:auto 1fr;padding:12px 20px 40px}
+  .mise-lista{padding:14px 20px 2px}
+  .hra-mrizka > .chat,.hra-mrizka > .prace,.hra-mrizka > .editor{grid-area:panel}
+  .hra-mrizka.panel-chat > .prace,.hra-mrizka.panel-chat > .editor,.hra-mrizka.panel-prace > .chat{display:none}
+  .jen-uzke{display:block}
+  html{scroll-padding-bottom:16px}
+  .nahled{grid-area:nahled;position:sticky;top:12px}
+  .prepinac-panelu{grid-area:prepinac;position:sticky;top:12px;z-index:6;display:flex;gap:4px;padding:4px;border:2px solid var(--cerna);border-radius:12px;background:#FFFFFF}
+  .prepinac-panelu button{flex:1;min-height:44px;border:0;border-radius:8px;background:transparent;font-weight:700;font-size:15px}
+  .prepinac-panelu button[aria-pressed="true"]{background:var(--cerna);color:#FFFFFF}
+  .chat-zpravy{max-height:none;overflow:visible}
+}
+/* mobil a tablet na výšku: náhled nahoře, přepínač dole */
+@media (max-width:899px){
+  .hra-mrizka{grid-template-columns:minmax(0,1fr);grid-template-areas:"nahled" "panel";gap:12px;padding:0 12px 96px}
+  .nahled{top:0;z-index:5;margin:0 -12px;padding:10px 12px 8px;background:var(--papir);border-bottom:2px solid var(--cerna);gap:8px}
+  .prohlizec{box-shadow:4px 4px 0 var(--cerna);border-radius:10px}
+  .prohlizec-lista{height:28px;grid-template-columns:48px minmax(0,1fr) 48px;padding:0 8px}
+  .semafor{gap:5px}
+  .semafor i{width:9px;height:9px}
+  .adresa{height:18px;font-size:12px}
+  .ram{max-height:34vh}
+  .legenda{display:none}
+  .hra-mrizka:has(.blok-edit textarea:focus) .ram{max-height:20vh}
+  .hra-mrizka:has(.blok-edit textarea:focus) .prepinac,.hra-mrizka:has(.blok-edit textarea:focus) .legenda{display:none}
+  .stav{font-size:13.5px;padding:2px 10px}
+  .sirka button{padding:4px 10px;font-size:13.5px}
+  .ovladani-prava .tl-vedlejsi{padding:6px 12px;font-size:14px}
+  .hra-mrizka:has(.blok-edit textarea:focus) .ovladani-prava{margin-left:auto}
+  .ovladani{gap:8px}
+  .ovladani-prava{margin-left:0}
+  .sirka button,.tl-vedlejsi{min-height:40px}
+  .prepinac-panelu{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;border:0;border-top:2px solid var(--cerna);border-radius:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--cerna)}
+  .prepinac-panelu button{color:#FFFFFF}
+  .prepinac-panelu button[aria-pressed="true"]{background:var(--akcent);color:var(--cerna)}
+  html{scroll-padding-bottom:80px}
+  .lista{padding:12px 12px 4px;gap:8px}
+  .mise-lista{padding:10px 12px 8px;gap:8px 12px}
+  .ml-nazev{font-size:19px;flex-basis:100%}
+  .krok{font-size:14px;padding:3px 10px 3px 4px;gap:6px;min-height:36px}
+  .krok-c{width:22px;height:22px;font-size:12px}
+  .krok-sipka{width:8px}
+  .ml-co{font-size:14px;flex-basis:100%}
+  .pasky{gap:3px}
+  .tl-tahak{padding:4px 8px;font-size:13.5px;gap:6px}
+  .tl-znovu{order:0;width:40px;padding:0;font-size:18px}
+  .znovu-text{display:none}
+  .pasky,.tezsi,.tl-tahak{order:1}
+  .tezsi{font-size:13.5px;gap:4px}
+  .lista-prava{display:contents}
+  .znacka{font-size:24px}
+  .podtitul{display:none}
+  .odpocet{margin-left:auto;font-size:15px;padding:4px 10px}
+  .tl-tahak{margin-left:auto}
+  .dlouhy{display:none}
+  .kratky{display:inline}
+  .mapa{padding:6px 0 0}
+  .mapa ol{flex-wrap:nowrap;overflow-x:auto;padding:2px 12px 6px;scrollbar-width:none}
+  .mapa ol::-webkit-scrollbar{display:none}
+  .mapa li{flex:none}
+  .start{padding:16px 12px 32px;gap:20px}
+  .plakat-velky{padding:24px 20px 28px}
+  .okno{padding:18px}
+  .okno h2{font-size:24px}
+}
+@media (max-width:1180px){
+  .znaky{display:flex}
+}
+@media (max-width:899px){
+  .disp.obri{font-size:clamp(40px,12vw,64px)}
+  .ram.textovy{min-height:0;max-height:34vh}
+  .hra-mrizka.s-kolem .ram{max-height:24vh}
+}
+@media (pointer:coarse){
+  .znaky{display:flex}
+  .naseptavac button,.znaky button{min-height:44px}
+  .krok{min-height:40px}
+  .blok-edit textarea{font-size:16px}
+  .cisla,.cislovany .blok-edit textarea{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<div id="start" class="start" hidden>
+  <header class="lista" style="padding:0">
+    <p class="znacka">Útulek <span>Pelech</span></p>
+    <span class="odpocet" style="margin-left:auto">Do otevřených dveří 15 dní</span>
+  </header>
+  <div class="start-hlavni">
+    <section class="plakat-velky" aria-label="Plakát útulku">
+      <span class="paska-lepici" aria-hidden="true" style="top:-14px;left:40px;transform:rotate(-7deg)"></span>
+      <span class="paska-lepici" aria-hidden="true" style="top:-12px;right:40px;transform:rotate(6deg)"></span>
+      <p style="font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase">Psí útulek</p>
+      <p class="disp obri">Den otevřených dveří</p>
+      <p style="font-size:18px;font-weight:600">Bruno, Líza a Ben hledají domov.</p>
+      <p style="margin-top:18px;align-self:flex-start;background:#161616;color:var(--akcent);font-weight:700;padding:6px 12px">Web zatím nikdo nepřečte</p>
+    </section>
+    <section class="chat" style="flex:1 1 360px;max-width:480px" aria-label="Skupinový chat útulku">
+      <div class="chat-hlava"><p><b>Pelech tým</b></p><p class="chat-info">5 lidí</p></div>
+      <div class="chat-zpravy" id="start-chat"></div>
+    </section>
+  </div>
+  <section class="cesta" aria-label="Cesta ke dni otevřených dveří">
+    <p class="disp" style="margin:0;font-size:22px;font-weight:800">Za každou kapitolu jedna psí známka na obojek</p>
+    <div class="cesta-pasky" id="start-znamky"></div>
+  </section>
+</div>
+
+<div id="hra" hidden>
+  <header class="lista lista-hry">
+    <p class="znacka">Útulek <span>Pelech</span></p>
+    <p class="podtitul">Psí útulek. Web děláš ty.</p>
+    <div class="lista-prava">
+      <span class="odpocet" id="odpocet"></span>
+      <div class="pasky" id="znamky"></div>
+      <label class="tezsi"><input type="checkbox" id="tezsi"> <span class="dlouhy">Těžší verze bez obrysů</span><span class="kratky">Bez obrysů</span></label>
+      <button type="button" class="tl-tahak" id="tahak-btn">Taháček <span id="tahak-pocet">0</span></button>
+      <button type="button" class="tl-znovu" id="znovu-btn" aria-label="Začít znovu" title="Začít znovu"><span aria-hidden="true">↺</span><span class="znovu-text" aria-hidden="true"> Začít znovu</span></button>
+    </div>
+  </header>
+  <nav class="mapa" aria-label="Mapa misí"><ol id="mapa"></ol></nav>
+  <section class="mise-lista" id="mise-lista" aria-label="Kde právě jsi" aria-live="polite"></section>
+  <main class="hra-mrizka panel-prace" data-faze="tipni">
+    <div class="prepinac-panelu" role="group" aria-label="Co zobrazit">
+      <button type="button" data-panel="chat" aria-pressed="false">Chat</button>
+      <button type="button" data-panel="prace" aria-pressed="true" id="tl-prace">Anketa</button>
+    </div>
+    <section class="panel chat" aria-label="Skupinový chat útulku">
+      <div class="chat-hlava"><p><b>Pelech tým</b></p><p class="chat-info" id="chat-info"></p></div>
+      <div class="chat-zpravy" id="chat"></div>
+    </section>
+    <section class="panel prace" id="prace-panel" aria-label="Anketa">
+      <div class="prace-obsah" id="prace"></div>
+    </section>
+    <section class="panel editor" aria-label="Editor">
+      <div class="zalozky"><span class="zalozka-nazev">index.html</span></div>
+      <div id="editor"></div>
+    </section>
+    <section class="nahled" aria-label="Náhled webu útulku">
+      <div class="prohlizec" id="prohlizec">
+        <div class="prohlizec-lista" aria-hidden="true"><span class="semafor"><i></i><i></i><i></i></span><span class="adresa">index.html</span></div>
+        <div class="ram" id="ram">
+          <div class="scena" id="scena"><div id="web-host"></div><div class="vrstva" id="vrstva"></div></div>
+          <div id="ctecka" class="pohled-text" hidden></div>
+          <div id="validator" class="pohled-text" hidden></div>
+        </div>
+        <p class="hlaska-odkaz" id="hlaska-odkaz" role="status"></p>
+      </div>
+      <div class="ovladani">
+        <span class="stav" id="stav" aria-live="polite"></span>
+        <div class="sirka" id="pohledy" role="group" aria-label="Pohled na stránku">
+          <button type="button" data-pohled="stranka" aria-pressed="true">Stránka</button>
+          <button type="button" data-pohled="ctecka" aria-pressed="false">Čtečka</button>
+          <button type="button" data-pohled="validator" aria-pressed="false">Validátor</button>
+        </div>
+        <label class="prepinac" id="znacky-prepinac"><input type="checkbox" id="znacky"> Ukaž značky</label>
+        <div class="ovladani-prava">
+          <button type="button" class="tl-vedlejsi" id="zkontrolovat" hidden>Zkontrolovat pruh</button>
+          <button type="button" class="tl-vedlejsi" id="napoveda">Nápověda</button>
+          <button type="button" class="tl-hlavni tl-dal" id="zvalidovat" hidden>Zvalidovat</button>
+        </div>
+      </div>
+      <ul class="legenda" id="legenda"></ul>
+    </section>
+  </main>
+</div>
+
+<div class="testy" aria-hidden="true"><div id="t-cil"></div></div>
+<div id="okno-misto"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   OBSAH (data). Engine pod ním neobsahuje text žádné konkrétní mise.
+   ===================================================================== */
+
+const LIDE = {
+  H: { jmeno: 'Hanka', od: 'Hanky', role: 'vede útulek', barva: '#FFA62B', text: '#161616' },
+  D: { jmeno: 'Dan', od: 'Dana', role: 'venčí a fotí', barva: '#1F5FD1', text: '#FFFFFF' },
+  E: { jmeno: 'Eliška', od: 'Elišky', role: 'grafika', barva: '#00A95C', text: '#161616' },
+  F: { jmeno: 'Filip', od: 'Filipa', role: 'dřív dělal weby', barva: '#161616', text: '#FFFFFF' }
+};
+const VYSVETLUJE = 'F';
+
+/* pořadí hraní; čísla jsou mise, K1–K3 kola validátoru */
+const KAPITOLY = [
+  { nazev: 'Text', polozky: [1, 2, 3, 4, 5, 'K1'], barva: '#00A95C', pismo: '#161616', znamka: 'zelenou' },
+  { nazev: 'Obsah', polozky: [6, 7, 8, 9, 10, 'K2'], barva: '#1F5FD1', pismo: '#FFFFFF', znamka: 'modrou' },
+  { nazev: 'Stavba stránky', polozky: [11, 12, 13, 14, 15, 'K3'], barva: '#14505C', pismo: '#FFFFFF', znamka: 'petrolejovou' }
+];
+
+/* řádky souboru před <body> a za <\/body>; žák je nikdy needituje */
+const SOUBOR_PRED = ['<!DOCTYPE html>', '<html lang="cs">', '<head>', '  <meta charset="utf-8">', '  <title>Útulek Pelech</title>', '<\/head>', '<body>'];
+const SOUBOR_PO = ['<\/body>', '</html>'];
+
+/* vzhled webu útulku (Eliščin styl); žák ho nevidí */
+const STYL_WEBU = `
+:host{--tmava:#14505C;--doplnkova:#FFC857;--pozadi:#FFFBF3;--plocha:#F8EBD2;--linka-webu:#D9C39A}
+*{box-sizing:border-box;margin:0;padding:0}
+.web{font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.5;color:#23201B;background:var(--pozadi);padding:20px 24px}
+h1,h2,h3,h4,h5,h6{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15}
+h1{font-size:40px;color:var(--tmava);margin-bottom:12px}
+h2{font-size:28px;margin:18px 0 10px}
+h3{font-size:20px;margin:12px 0 6px}
+h4{font-size:18px;margin:10px 0 6px}
+h5{font-size:16px;margin:10px 0 6px}
+h6{font-size:14px;margin:10px 0 6px}
+p{margin-bottom:14px}
+a{color:var(--tmava)}
+a:not([href]){text-decoration:none;color:inherit}
+.stitek{display:inline-block;font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:700;background:var(--doplnkova);color:#23201B;border-radius:999px;padding:0 10px;margin-left:8px;vertical-align:middle}
+img{display:block;width:320px;max-width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+ul,ol{padding-left:24px;margin-bottom:14px}
+table{border-collapse:collapse;margin-bottom:14px}
+th,td{border:1px solid var(--linka-webu);padding:6px 14px;text-align:left}
+th{background:var(--plocha)}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:800}
+header{display:flex;align-items:center;gap:12px 24px;background:var(--tmava);color:#FFFFFF;margin:-20px -24px 20px;padding:18px 24px}
+header a{color:#FFFFFF}
+header .logo{text-decoration:none}
+header .container{display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:12px 24px}
+header nav{margin-left:auto}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{display:block;padding:6px 14px;border-radius:999px;background:var(--doplnkova);color:#23201B;font-weight:700;text-decoration:none}
+header nav a{color:#23201B}
+main{margin:0 -24px}
+main > section{padding:28px 24px}
+main > section:nth-of-type(even){background:var(--plocha)}
+section h2:first-child,.container > h2:first-child{margin-top:0}
+.container{max-width:480px;margin:0 auto}
+article{border:2px solid var(--linka-webu);border-radius:12px;padding:16px;margin-bottom:16px;background:#FFFFFF}
+article h3{margin-top:0}
+footer{background:var(--tmava);color:#FFFFFF;margin:0 -24px -20px;padding:24px}
+footer a{color:#FFFFFF;margin-right:16px}
+footer p{margin-bottom:8px}
+`;
+
+/* fotky psů jsou obrázky přímo ve hře; v HTML žáka zůstávají skutečné cesty */
+const psiSvg = (telo, hlava, ucho, tlama) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='320' height='200' viewBox='0 0 320 200'><rect width='320' height='200' fill='#F8EBD2'/><rect y='160' width='320' height='40' fill='#D9C39A'/><ellipse cx='160' cy='140' rx='62' ry='46' fill='${telo}'/><circle cx='160' cy='80' r='46' fill='${hlava}'/><ellipse cx='112' cy='70' rx='17' ry='34' fill='${ucho}' transform='rotate(20 112 70)'/><ellipse cx='208' cy='70' rx='17' ry='34' fill='${ucho}' transform='rotate(-20 208 70)'/><circle cx='143' cy='74' r='6' fill='#161616'/><circle cx='177' cy='74' r='6' fill='#161616'/><ellipse cx='160' cy='99' rx='22' ry='16' fill='${tlama}'/><ellipse cx='160' cy='92' rx='9' ry='6' fill='#161616'/><\/svg>`);
+const OBRAZKY = {
+  'obrazky/bruno.jpg': psiSvg('#8A5A36', '#A06C42', '#6E4427', '#E9CDB0'),
+  'obrazky/liza.jpg': psiSvg('#2B2B2B', '#2B2B2B', '#161616', '#FFFFFF'),
+  'obrazky/ben.jpg': psiSvg('#8C969C', '#A3ADB3', '#6C767C', '#E5E9EB')
+};
+
+/* obrázky v anketách */
+const r = (w, h, extra) => `<i class="mr" style="width:${w};height:${h || '5px'};${extra || ''}"></i>`;
+const mini = (vnitrek, st) => `<span class="mini" aria-hidden="true" style="${st || ''}">${vnitrek}</span>`;
+const T = '#161616';
+const pasy = (...p) => p.map(([bg, vnitrek]) => `<span class="pas" style="background:${bg}">${vnitrek}</span>`).join('');
+const PICS = {
+  m1a: mini(r('80%', '14px', `background:${T}`) + r('90%') + r('70%')),
+  m1b: mini('<b>&lt;h1&gt;</b>' + r('60%') + r('90%')),
+  m1c: mini(r('50%', '5px', 'margin:0 auto') + r('90%') + r('70%')),
+  m2a: mini(r('70%', '11px', `background:${T}`) + r('45%', '7px', `background:${T}`) + r('90%')),
+  m2b: mini(r('45%', '7px', `background:${T}`) + r('70%', '11px', `background:${T}`) + r('90%')),
+  m2c: mini(r('60%', '9px', `background:${T}`) + r('60%', '9px', `background:${T}`) + r('90%')),
+  m3a: mini(r('60%') + r('78%') + r('52%'), 'gap:9px'),
+  m3b: mini(r('100%') + r('100%') + r('35%'), 'gap:3px'),
+  m3c: mini(''),
+  m4a: mini('<span class="mt"><b>důležité</b><br><i>zdůrazněné</i></span>'),
+  m4b: mini('<span class="mt"><span style="font-size:15px">velké</span><br><span style="font-size:8px">malé</span></span>'),
+  m4c: mini('<span class="mt">důležité<br>zdůrazněné</span>'),
+  m5a: mini('<span class="mt"><b>Bruno</b> <span class="mp">Rez.</span></span>'),
+  m5b: mini('<span class="mt"><b>Bruno</b><br>Rezervace</span>'),
+  m5c: mini('<span class="mt"><b>Bruno</b></span>'),
+  m6a: mini('<span class="ob prazdny"></span>'),
+  m6b: mini('<span class="ob mt">Hnědý pes</span>'),
+  m6c: mini('<span class="ob chyba">✕</span>'),
+  m7a: mini('<span class="mt"><u style="color:#1F5FD1">Jak adoptovat</u><br><small>→ adopce.html</small></span>'),
+  m7b: mini('<span class="mt">Jak adoptovat<br>adopce.html</span>'),
+  m7c: mini('<span class="dvoj"><span class="ob"></span><span class="mt">→</span><span class="ob"></span></span>'),
+  m8a: mini('<span class="mt">• boty<br>• občanku<br>• pláštěnku</span>'),
+  m8b: mini('<span class="mt">boty, občanku,<br>pláštěnku</span>'),
+  m8c: mini('<span class="mt"><b style="font-size:12px">boty<br>občanku<br>pláštěnku</b></span>'),
+  m9a: mini('<span class="mt">1. vyber<br>2. přijď<br>3. vyplň</span>'),
+  m9b: mini('<span class="mt">• vyber<br>• přijď<br>• vyplň</span>'),
+  m9c: mini('<span class="mt">vyber &nbsp;přijď &nbsp;vyplň</span>'),
+  m10a: mini('<table class="mt-tab"><tr><th>Den</th><th>Čas</th></tr><tr><td>st</td><td>14</td></tr></table>'),
+  m10b: mini('<table class="mt-tab"><tr><th colspan="2">Den a čas</th></tr><tr><td>st</td><td>14</td></tr></table>'),
+  m10c: mini('<table class="mt-tab"><tr><td>Den</td><td>Čas</td></tr><tr><td>st</td><td>14</td></tr></table>'),
+  m11a: mini('<span class="mh">' + r('22%', '8px', 'background:#fff') + r('12%', '4px', 'background:#fff') + r('12%', '4px', 'background:#fff') + r('12%', '4px', 'background:#fff') + '</span>' + r('60%', '10px') + r('90%')),
+  m11b: mini(r('70%', '14px', `background:${T}`) + r('90%') + r('70%')),
+  m11c: mini('<span class="mh bez">' + r('22%', '8px') + r('12%', '4px') + r('12%', '4px') + r('12%', '4px') + '</span>' + r('60%', '10px') + r('90%')),
+  m12a: mini(pasy(['#FFFBF3', r('70%')], ['#F8EBD2', r('70%')], ['#FFFBF3', r('70%')]), 'padding:0;gap:0'),
+  m12b: mini(r('28%', '100%') + r('28%', '100%') + r('28%', '100%'), 'flex-direction:row;gap:5px'),
+  m12c: mini(pasy(['#FFFBF3', r('70%') + r('70%') + r('70%')]), 'padding:0;gap:0'),
+  m13a: mini(pasy(['#FFFBF3', r('50%', '5px', 'margin:0 auto') + r('50%', '5px', 'margin:0 auto') + r('50%', '5px', 'margin:0 auto')]), 'padding:0;gap:0'),
+  m13b: mini(pasy(['#FFFBF3', '<span class="ob" style="flex:1;margin:4px"></span>']), 'padding:0;gap:0'),
+  m13c: mini(pasy(['#FFFBF3', '']), 'padding:0;gap:0'),
+  m14a: mini('<span class="kar"></span><span class="kar"></span><span class="kar"></span>', 'gap:3px'),
+  m14b: mini('<span class="kar sl"></span><span class="kar sl"></span><span class="kar sl"></span>', 'flex-direction:row;gap:4px'),
+  m14c: mini(r('90%') + r('70%') + r('90%') + r('70%')),
+  m15a: mini(pasy(['#FFFBF3', r('70%') + r('50%')], ['#14505C', r('40%', '5px', 'background:#fff')]), 'padding:0;gap:0'),
+  m15b: mini(pasy(['#14505C', r('40%', '5px', 'background:#fff')], ['#FFFBF3', r('70%') + r('50%')]), 'padding:0;gap:0'),
+  m15c: mini(r('70%') + r('50%') + r('40%'))
+};
+
+const radky = (...x) => x.flat(Infinity).join('\n');
+const odsad = (x, n) => [].concat(x).map(s => '  '.repeat(n) + s);
+
+/* ---------- kousky stránky útulku (jednou napsané, v misích jen skládané) ---------- */
+const H1 = '<h1>Útulek Pelech</h1>';
+const VAROVANI_RAW = '<p>Psy přes plot nikdy nekrmte.</p>';
+const VAROVANI = '<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</strong></p>';
+const ODKAZ_RAW = '<p>Jak adoptovat</p>';
+const ODKAZ = '<p><a href="adopce.html">Jak adoptovat</a></p>';
+const PSI_H2 = '<h2>Naši psi</h2>';
+const BRUNO_RAW = ['Bruno je pětiletý kříženec.', 'Miluje dlouhé procházky a piškoty.', 'Hledá klidný domov se zahradou.'];
+const BRUNO_P = BRUNO_RAW.map(x => `<p>${x}</p>`);
+const BRUNO_H3 = '<h3>Bruno <span class="stitek">Rezervace</span></h3>';
+const BRUNO_IMG = '<img src="obrazky/bruno.jpg" alt="Hnědý pes Bruno">';
+/* zvýraznění, které přibude v kole K1, už na webu zůstává */
+const PROCHAZKY = 'Miluje <strong>dlouhé <em>procházky</em></strong> a piškoty.';
+const BRUNO_P_PO_K1 = [BRUNO_P[0], `<p>${PROCHAZKY}</p>`, BRUNO_P[2]];
+const BRUNO = [BRUNO_H3, BRUNO_IMG, ...BRUNO_P_PO_K1];
+const LIZA = ['<h3>Líza</h3>', '<img src="obrazky/liza.jpg" alt="Černobílá fenka Líza">', '<p>Líza je tříletá fenka a ráda se učí nové věci.</p>'];
+const BEN = ['<h3>Ben</h3>', '<img src="obrazky/ben.jpg" alt="Šedý pes Ben">', '<p>Ben je starší pes a nejraději leží u nohou.</p>'];
+const VEN_H2 = '<h2>S sebou na venčení</h2>';
+const VEN_RAW = ['pevné boty', 'občanku', 'pláštěnku'];
+const UL = ['<ul>', ...VEN_RAW.map(x => `  <li>${x}</li>`), '</ul>'];
+const ADO_H2 = '<h2>Jak probíhá adopce</h2>';
+const ADO_RAW = ['Vyber si psa.', 'Přijď ho venčit.', 'Vyplň žádost.', 'Odvez si ho domů.'];
+const OL = ['<ol>', ...ADO_RAW.map(x => `  <li>${x}</li>`), '</ol>'];
+const DOBA_H2 = '<h2>Otevírací doba</h2>';
+const DOBA_RAW = ['Den', 'Čas', 'středa', '14–17', 'sobota', '9–12'];
+const TABULKA = ['<table>', '  <tr><th>Den</th><th>Čas</th></tr>', '  <tr><td>středa</td><td>14–17</td></tr>', '  <tr><td>sobota</td><td>9–12</td></tr>', '</table>'];
+const LOGO = '<a class="logo" href="index.html">Pelech</a>';
+const LINKY = ['<a href="psi.html">Naši psi</a>', '<a href="venceni.html">Venčení</a>', '<a href="adopce.html">Adopce</a>'];
+const HLAVICKA_PLOCHA = ['<header>', ...odsad([LOGO, '<nav>', ...odsad(LINKY, 1), '</nav>'], 1), '</header>'];
+const HLAVICKA_K = ['<header>', '  <div class="container">', ...odsad([LOGO, '<nav>', ...odsad(LINKY, 1), '</nav>'], 2), '  </div>', '</header>'];
+const KONTAKT_P = '<p>Útulek Pelech · Psí 12 · Pardubice</p>';
+const KONTAKT_A = ['<a href="kontakt.html">Napiš nám</a>', '<a href="kde-to-je.html">Kde to je</a>'];
+const PATICKA_K = ['<footer>', '  <div class="container">', ...odsad([KONTAKT_P, ...KONTAKT_A], 2), '  </div>', '</footer>'];
+const clanek = x => ['<article>', ...odsad(x, 1), '</article>'];
+const PSI_ART = [PSI_H2, ...clanek(BRUNO), ...clanek(LIZA), ...clanek(BEN)];
+const UVOD = [H1, VAROVANI, ODKAZ];
+const PSI = [PSI_H2, ...BRUNO, ...LIZA, ...BEN];
+const VENCENI = [VEN_H2, ...UL, ADO_H2, ...OL];
+const DOBA = [DOBA_H2, ...TABULKA];
+const sekceK = x => ['  <section>', '    <div class="container">', ...odsad(x, 3), '    </div>', '  </section>'];
+const sekceBez = x => ['  <section>', ...odsad(x, 2), '  </section>'];
+const ZBYTEK_PLOCHA = [...UVOD, ...PSI, ...VENCENI, ...DOBA];
+const HLASY = (h, d, e) => ({ H: h, D: d, E: e });
+
+/* Kód mise je seznam částí: { zamek } je zamčený, { sbalit } zamčený a sbalený, { pis } žák upravuje (start = výchozí obsah, reseni = vzor). */
+const MISE = {
+  1: {
+    id: 1, den: 15, nazev: 'Hlavní nadpis', kdo: 'H',
+    uvod: [{ sys: 'Hanka tě přidala do skupiny' }, { kdo: 'H', t: 'Ahoj, vítej v Pelechu. Prý umíš s počítačem.' }, { kdo: 'D', t: 'Web máme. Teda, něco jako web.' }, { kdo: 'E', t: 'Vzhled mám hotový. Objeví se, až budou v kódu správné značky.' }, { kdo: 'F', t: 'Se značkami pomůžu. Weby jsem dělal, než jsem začal vozit granule.' }],
+    zprava: 'Web je jedna šmouha textu a nikdo nepozná, kde je nadpis.',
+    ukol: 'Udělej z názvu útulku hlavní nadpis.',
+    anketa: {
+      otazka: 'Co udělají značky `<h1>` a `</h1>` kolem názvu útulku?',
+      volby: [{ t: 'Z názvu bude velký nadpis na vlastním řádku', pic: 'm1a' }, { t: 'Na stránce se ukáže `<h1>`', pic: 'm1b' }, { t: 'Název se posune doprostřed', pic: 'm1c' }],
+      ok: 0, hlasy: HLASY(0, 1, 0),
+      vysvetleni: 'Áčko. `<h1>` je otevírací značka, `</h1>` zavírací a mezi nimi je hlavní nadpis.'
+    },
+    zkus: {
+      radky: [
+        { popis: 'Před názvem', volby: [{ t: 'nic', pozn: 'Bez značky je to obyčejný text.' }, { t: '<h1>', pozn: 'Otevírací značka: tady nadpis začíná.' }] },
+        { popis: 'Za názvem', volby: [{ t: 'nic', pozn: 'Bez zavírací značky nadpis neskončí.' }, { t: '</h1>', pozn: 'Zavírací značka: tady nadpis končí.' }] }
+      ],
+      sloty: v => ({ a: (v[0] ? '<h1>' : '') + 'Útulek Pelech' + (v[1] ? '</h1>' : '') })
+    },
+    kod: [
+      { pis: 'a', popis: 'název útulku', start: 'Útulek Pelech', reseni: H1 },
+      { zamek: radky('Naši psi', 'Bruno', BRUNO_RAW) }
+    ],
+    cile: ['body > h1'],
+    napoveda: ['h1'],
+    napovedy: ['Která značka říká: tohle je hlavní nadpis?', 'Značka se jmenuje `h1`. Jedna patří před název, druhá s lomítkem za něj.', H1],
+    past: (t, doc) => /(^|[^<\/])\bh1\b(?!>)/.test(t) && !/</.test(t) ? 'Název značky patří do špičatých závorek: `<h1>`.'
+      : (t.match(/<h1>/g) || []).length > 1 && !/<\/h1>/.test(t) ? 'Zavírací značka má lomítko: `</h1>`.'
+      : /<h[2-6]\b/.test(t) ? 'Hlavní nadpis stránky je `h1`.'
+      : /<(title|head)\b/.test(t) ? 'Nadpis na stránce je `h1`.'
+      : null,
+    karta: { znacka: '<h1>', role: 'párová značka', preklad: 'hlavní nadpis stránky', kod: H1, kde: 'Název na začátku skoro každé stránky. Na stránce bývá jen jeden.', doma: 'Založ `index.html` a dej na něj jeden `h1` se svým jménem.' },
+    reakce: { kdo: 'H', t: 'Konečně je vidět, jak se jmenujeme.' }
+  },
+
+  2: {
+    id: 2, den: 14, nazev: 'Podnadpisy', kdo: 'E',
+    zprava: 'Pod nadpisem se všechno slévá. Potřebuju podnadpisy.',
+    ukol: 'Udělej z „Naši psi“ nadpis druhé úrovně a z „Bruno“ třetí.',
+    anketa: {
+      otazka: 'Co udělá číslo ve značce, když místo `<h2>` napíšeš `<h3>`?',
+      volby: [{ t: 'Nadpis bude nižší úrovně a menší', pic: 'm2a' }, { t: 'Nadpis bude větší', pic: 'm2b' }, { t: 'Nic, číslo je jen na ozdobu', pic: 'm2c' }],
+      ok: 0, hlasy: HLASY(1, 0, 0),
+      vysvetleni: 'Áčko. Číslo je úroveň nadpisu: `h1` je nejvyšší a `h6` nejnižší.'
+    },
+    zkus: {
+      radky: ['Kolem „Naši psi“', 'Kolem „Bruno“'].map(popis => ({ popis, volby: [{ t: 'nic', pozn: 'Bez značky je to obyčejný text.' }, ...[1, 2, 3, 4, 5, 6].map(u => ({ t: `<h${u}>`, pozn: ['Nejvyšší úroveň, nadpis celé stránky.', 'Druhá úroveň.', 'Třetí úroveň, o stupeň níž než druhá.', 'Čtvrtá úroveň, menší nadpis.', 'Pátá úroveň.', 'Šestá úroveň, nejnižší.'][u - 1] }))] })),
+      sloty: v => { const z = (t, i) => i ? `<h${i}>${t}</h${i}>` : t; return { a: z('Naši psi', v[0]) + '\n' + z('Bruno', v[1]) }; }
+    },
+    kod: [
+      { zamek: H1 },
+      { pis: 'a', popis: 'dva nadpisy', start: 'Naši psi\nBruno', reseni: '<h2>Naši psi</h2>\n<h3>Bruno</h3>' },
+      { zamek: radky(BRUNO_RAW) }
+    ],
+    cile: ['body > h2', 'body > h3'],
+    napoveda: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+    napovedy: ['Obě slova jsou nadpisy, ale „Bruno“ patří pod „Naši psi“. Čím se liší úroveň?', 'Značky se jmenují `h2` a `h3`.', '<h2>Naši psi</h2>\n<h3>Bruno</h3>'],
+    past: (t, doc) => {
+      const h = [...doc.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(x => x.tagName !== 'H1' || x.textContent.trim() !== 'Útulek Pelech');
+      const psi = h.find(x => /Naši psi/.test(x.textContent)), br = h.find(x => x.textContent.trim() === 'Bruno');
+      if (doc.querySelectorAll('h1').length > 1) return 'Hlavní nadpis `h1` už na stránce je. Další nadpisy jsou `h2` a `h3`.';
+      if (!psi || !br) return null;
+      const a = +psi.tagName[1], b = +br.tagName[1];
+      if (a === b) return '„Bruno“ patří pod „Naši psi“, takže je o úroveň níž.';
+      if (a > b) return '„Naši psi“ jsou výš než „Bruno“, takže mají menší číslo.';
+      if (a !== 2 || b !== 3) return 'Úrovně se nepřeskakují. Po `h1` přijde `h2` a po něm `h3`.';
+      return null;
+    },
+    karta: { znacka: '<h2> až <h6>', role: 'párové značky', preklad: 'nadpisy nižších úrovní', kod: '<h2>Naši psi</h2>\n<h3>Bruno</h3>', kde: 'Kategorie a podkategorie v článcích a e-shopech.', doma: 'Rozděl svou stránku na části s `h2` a podčásti s `h3`. Úrovně nepřeskakuj.' },
+    reakce: { kdo: 'E', t: 'Konečně je vidět, co patří pod co.' }
+  },
+
+  3: {
+    id: 3, den: 13, nazev: 'Odstavce', kdo: 'D',
+    zprava: 'Napsal jsem o Brunovi tři odstavce. Na webu je z toho jeden špalek.',
+    ukol: 'Udělej z textu o Brunovi tři odstavce.',
+    anketa: {
+      otazka: 'V kódu je každá věta na vlastním řádku. Co ukáže prohlížeč?',
+      volby: [{ t: 'Tři řádky pod sebou', pic: 'm3a' }, { t: 'Jeden souvislý blok textu', pic: 'm3b' }, { t: 'Nic', pic: 'm3c' }],
+      ok: 1, hlasy: HLASY(0, 0, 1),
+      vysvetleni: 'Béčko. Enter prohlížeč nevidí, nový odstavec udělá až `<p>`.'
+    },
+    zkus: {
+      radky: [{ popis: 'Kolem první věty', volby: [{ t: 'nic', pozn: 'Věta se slévá s ostatními.' }, { t: '<p> </p>', pozn: 'První věta je samostatný odstavec.' }] }],
+      sloty: v => ({ a: radky(v[0] ? BRUNO_P[0] : BRUNO_RAW[0], BRUNO_RAW.slice(1)) })
+    },
+    kod: [
+      { zamek: radky(H1, PSI_H2, '<h3>Bruno</h3>') },
+      { pis: 'a', popis: 'text o Brunovi', start: radky(BRUNO_RAW), reseni: radky(BRUNO_P) }
+    ],
+    cile: ['body > p'],
+    napoveda: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p'],
+    napovedy: ['Která značka říká: tohle je odstavec?', 'Značka se jmenuje `p`. Každá věta dostane svůj pár.', radky(BRUNO_P)],
+    past: (t, doc) => /<br\b/.test(t) ? '`br` jen zalomí řádek. Odstavec udělá `p`.'
+      : (t.match(/<\/p>/g) || []).length === 1 && [...doc.querySelectorAll('p')].some(p => /pětiletý[\s\S]*zahradou/.test(p.textContent)) ? 'Jsou to tři odstavce, každý má vlastní `<p>` a `</p>`.'
+      : null,
+    karta: { znacka: '<p>', role: 'párová značka', preklad: 'odstavec', kod: '<p>Bruno je pětiletý kříženec.</p>\n<p>Miluje dlouhé procházky.</p>', kde: 'Každý delší text: články, popisy, recenze.', doma: 'Rozděl text o sobě do odstavců.' },
+    reakce: { kdo: 'D', t: 'Tři odstavce, přesně jak jsem psal.' }
+  },
+
+  4: {
+    id: 4, den: 12, nazev: 'Důležité a zdůrazněné', kdo: 'H',
+    uvod: [{ kdo: 'H', t: 'Upozornění jsem přidala na web.' }],
+    zprava: 'Lidi krmí psy přes plot. Zákaz nesmí nikdo přehlédnout a slovo „nikdy“ chci s důrazem.',
+    ukol: 'Dej celou větu do `strong` a slovo „nikdy“ do `em`.',
+    anketa: {
+      otazka: 'Jaký je rozdíl mezi `<strong>` a `<em>`?',
+      volby: [{ t: '`strong` je důležité, `em` zdůrazněné', pic: 'm4a' }, { t: '`strong` je větší písmo, `em` menší', pic: 'm4b' }, { t: 'Žádný, je to totéž', pic: 'm4c' }],
+      ok: 0, hlasy: HLASY(0, 2, 0),
+      vysvetleni: 'Áčko. `strong` je důležité, `em` zdůrazňuje slovo, jako když ho řekneš hlasem.'
+    },
+    zkus: {
+      radky: [
+        { popis: 'Kolem celé věty', volby: [{ t: 'nic', pozn: 'Věta vypadá jako ostatní text.' }, { t: '<strong>', pozn: 'Celá věta je důležitá, vypadá tučně.' }] },
+        { popis: 'Kolem slova „nikdy“', volby: [{ t: 'nic', pozn: 'Slovo se neliší od ostatních.' }, { t: '<em>', pozn: 'Slovo je zdůrazněné, vypadá kurzívou.' }, { t: '<strong>', pozn: 'Slovo je důležité, vypadá tučně.' }] }
+      ],
+      sloty: v => { const slovo = ['nikdy', '<em>nikdy</em>', '<strong>nikdy</strong>'][v[1]]; const veta = `Psy přes plot ${slovo} nekrmte.`; return { a: `<p>${v[0] ? `<strong>${veta}</strong>` : veta}</p>` }; }
+    },
+    kod: [
+      { zamek: H1 },
+      { pis: 'a', popis: 'upozornění', start: VAROVANI_RAW, reseni: VAROVANI },
+      { zamek: radky(PSI_H2, '<h3>Bruno</h3>', BRUNO_P) }
+    ],
+    cile: ['p > strong', 'p > strong > em'],
+    napoveda: ['p', 'strong', 'em'],
+    napovedy: ['Jedna značka je pro důležité, druhá pro zdůraznění hlasem. `em` patří dovnitř `strong`.', 'Použij `strong` kolem věty a `em` jen kolem slova „nikdy“.', VAROVANI],
+    past: (t, doc) => /<(b|i)>/.test(t) ? 'Důležité je `strong`, zdůrazněné `em`. Značky `b` a `i` jen mění vzhled.'
+      : doc.querySelector('strong em') === null && doc.querySelector('em strong') ? 'Celá věta je důležitá (`strong`), jen „nikdy“ je zdůrazněné (`em`).'
+      : doc.querySelector('em') && !doc.querySelector('strong') ? 'Celá věta je důležitá. To je `strong`.'
+      : null,
+    karta: { znacka: '<strong> a <em>', role: 'párové značky', preklad: 'důležité a zdůrazněné', kod: '<p><strong>Psy nekrmte.</strong> Je to <em>opravdu</em> důležité.</p>', kde: 'Varování, pravidla a důležité věty v textu.', doma: 'Označ ve svém textu nejdůležitější větu přes `strong`.' },
+    reakce: { kdo: 'H', t: 'Tohle už nikdo nepřehlédne.' }
+  },
+
+  5: {
+    id: 5, den: 11, nazev: 'Štítek', kdo: 'D',
+    zprava: 'Připsal jsem Brunovi rezervaci, jenže si toho nikdo nevšimne.',
+    ukol: 'Udělej ze slova „Rezervace“ štítek.',
+    anketa: {
+      otazka: 'Slovo „Rezervace“ dostane `<span class="stitek">`. Co se stane?',
+      volby: [{ t: 'Rezervace svítí jako štítek', pic: 'm5a' }, { t: 'Rezervace skočí na nový řádek', pic: 'm5b' }, { t: 'Rezervace zmizí', pic: 'm5c' }],
+      ok: 0, hlasy: HLASY(0, 0, 2),
+      vysvetleni: 'Áčko. `span` je obal bez významu a `class` je jmenovka, podle které Eliščin styl pozná, co má vyzdobit.'
+    },
+    zkus: {
+      radky: [{ popis: 'Kolem slova „Rezervace“', volby: [{ t: 'nic', pozn: 'Slovo vypadá jako ostatní text.' }, { t: '<span>', pozn: 'Obal bez jmenovky: Eliščin styl neví, co s ním.' }, { t: '<span class="stitek">', pozn: 'Jmenovka `stitek`: Eliščin styl z něj udělá štítek.' }] }],
+      sloty: v => ({ a: '<h3>Bruno ' + ['Rezervace', '<span>Rezervace</span>', '<span class="stitek">Rezervace</span>'][v[0]] + '</h3>' })
+    },
+    kod: [
+      { zamek: radky(H1, VAROVANI, PSI_H2) },
+      { pis: 'a', popis: 'nadpis Bruno', start: '<h3>Bruno Rezervace</h3>', reseni: BRUNO_H3 },
+      { zamek: radky(BRUNO_P) }
+    ],
+    cile: ['span'],
+    napoveda: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'strong', 'em', 'span'],
+    napovedy: ['Slovo potřebuje obal bez významu a jmenovku pro Eliščin styl.', 'Použij `span` a atribut `class` s hodnotou `stitek`.', BRUNO_H3],
+    past: (t, doc) => /\bid=/.test(t) ? 'Jmenovka se píše jako `class`.'
+      : doc.querySelector('span:not([class])') ? 'Bez `class` Eliščin styl nepozná, který `span` je štítek.'
+      : doc.querySelector('span[class]:not(.stitek)') ? 'Eliščin styl zná jmenovku `stitek`.'
+      : null,
+    karta: { znacka: '<span class="…">', role: 'párová značka s atributem', preklad: 'obal bez významu pro kus textu', kod: BRUNO_H3, kde: 'Štítky „novinka“, ceny a zvýrazněná slova.', doma: 'Najdi ve svém textu slovo, které má vypadat jinak, a dej mu `span` s vlastní `class`.' },
+    reakce: { kdo: 'D', t: 'Teď je rezervace vidět i z dálky.' }
+  },
+
+  6: {
+    id: 6, den: 10, nazev: 'Fotka', kdo: 'D',
+    zprava: 'Nafotil jsem Bruna. Na webu po něm není ani chlup.',
+    ukol: 'Vlož fotku `obrazky/bruno.jpg` a dej jí popis.',
+    anketa: {
+      otazka: 'Fotka se nenačte, protože má špatnou cestu. Co ukáže prohlížeč, když má `alt="Hnědý pes Bruno"`?',
+      volby: [{ t: 'Prázdné místo', pic: 'm6a' }, { t: 'Text z `alt`', pic: 'm6b' }, { t: 'Hlášení o chybě', pic: 'm6c' }],
+      ok: 1, hlasy: HLASY(0, 1, 1),
+      vysvetleni: 'Béčko. `alt` popisuje fotku pro čtečku a ukáže se, když se fotka nenačte.'
+    },
+    zkus: {
+      radky: [
+        { popis: 'Atribut `src` (cesta k souboru)', volby: [{ t: 'chybí', pozn: 'Bez cesty není co ukázat.' }, { t: 'obrazky/bruno.jpg', pozn: 'Správná cesta: fotka se ukáže.' }, { t: 'obrazky/brno.jpg', pozn: 'Překlep v cestě: soubor neexistuje, fotka se nenačte.' }] },
+        { popis: 'Atribut `alt` (popis fotky)', volby: [{ t: 'chybí', pozn: 'Bez popisu čtečka o fotce nic neřekne.' }, { t: 'Hnědý pes Bruno', pozn: 'Popis fotky pro čtečku i pro případ, že se nenačte.' }] }
+      ],
+      sloty: v => ({ a: '<img' + ['', ' src="obrazky/bruno.jpg"', ' src="obrazky/brno.jpg"'][v[0]] + (v[1] ? ' alt="Hnědý pes Bruno"' : '') + '>' })
+    },
+    kod: [
+      { zamek: radky(H1, VAROVANI, PSI_H2, BRUNO_H3) },
+      { pis: 'a', popis: 'fotka pod nadpisem', start: '', reseni: BRUNO_IMG },
+      { zamek: radky(BRUNO_P_PO_K1) }
+    ],
+    cile: ['img'],
+    napoveda: ['h1', 'h2', 'h3', 'p', 'strong', 'em', 'span', 'img'],
+    napovedy: ['Fotka potřebuje značku, cestu k souboru a popis.', 'Značka se jmenuje `img`, atributy `src` a `alt`. Zavírací značku nemá.', BRUNO_IMG],
+    past: (t, doc) => /\bhref=/.test(t) ? 'Obrázek má `src`, `href` je pro odkaz.'
+      : doc.querySelector('img') && doc.querySelector('img').getAttribute('src') !== 'obrazky/bruno.jpg' ? 'Cesta k souboru má být `obrazky/bruno.jpg`.'
+      : doc.querySelector('img') && !(doc.querySelector('img').getAttribute('alt') || '').trim() ? 'Bez `alt` fotku čtečka nepřečte. Dopiš popis.'
+      : null,
+    karta: { znacka: '<img>', role: 'prázdná značka', preklad: 'obrázek', kod: BRUNO_IMG, kde: 'Každá fotka na webu.', doma: 'Dej na svůj web fotku a vždy jí napiš `alt`.' },
+    reakce: { kdo: 'D', t: 'Bruno vypadá na fotce líp než já.' }
+  },
+
+  7: {
+    id: 7, den: 9, nazev: 'Odkaz', kdo: 'E',
+    uvod: [{ kdo: 'E', t: 'Na web jsem přidala text „Jak adoptovat“.' }],
+    zprava: 'Lidi se ptají na adopci. Stránku o ní máme, jen se na ni nedá kliknout.',
+    ukol: 'Udělej z textu „Jak adoptovat“ odkaz na `adopce.html`.',
+    anketa: {
+      otazka: 'Co udělá `href="adopce.html"` v odkazu?',
+      volby: [{ t: 'Řekne, kam odkaz vede', pic: 'm7a' }, { t: 'Napíše adresu do textu', pic: 'm7b' }, { t: 'Otevře stránku hned po načtení', pic: 'm7c' }],
+      ok: 0, hlasy: HLASY(2, 0, 0),
+      vysvetleni: 'Áčko. `href` je adresa odkazu a bez ní `a` není odkaz.'
+    },
+    zkus: {
+      radky: [{ popis: 'Kolem textu „Jak adoptovat“', volby: [{ t: 'nic', pozn: 'Obyčejný text, nedá se kliknout.' }, { t: '<a>', pozn: 'Bez adresy to ještě není odkaz.' }, { t: '<a href="adopce.html">', pozn: 'Odkaz s adresou: dá se kliknout.' }] }],
+      sloty: v => ({ a: '<p>' + ['Jak adoptovat', '<a>Jak adoptovat</a>', '<a href="adopce.html">Jak adoptovat</a>'][v[0]] + '</p>' })
+    },
+    kod: [
+      { zamek: radky(H1, VAROVANI) },
+      { pis: 'a', popis: 'text „Jak adoptovat“', start: ODKAZ_RAW, reseni: ODKAZ },
+      { zamek: radky(PSI_H2, BRUNO) }
+    ],
+    cile: ['a'],
+    napoveda: ['h1', 'h2', 'h3', 'p', 'strong', 'em', 'span', 'img', 'a'],
+    napovedy: ['Odkaz má značku a adresu, kam vede.', 'Značka se jmenuje `a` a adresa je v atributu `href`.', ODKAZ],
+    past: (t, doc) => /\bsrc=/.test(t) ? 'Odkaz má `href`, `src` je pro obrázek.'
+      : doc.querySelector('a:not([href])') ? 'Odkaz bez `href` nikam nevede. Dopiš adresu.'
+      : doc.querySelector('a[href]') && doc.querySelector('a').getAttribute('href') !== 'adopce.html' ? 'Odkaz má vést na `adopce.html`.'
+      : null,
+    karta: { znacka: '<a href="…">', role: 'párová značka s atributem', preklad: 'odkaz', kod: '<a href="adopce.html">Jak adoptovat</a>', kde: 'Menu, odkazy v textu, patička.', doma: 'Propoj své stránky: dej na každou odkaz na ostatní.' },
+    reakce: { kdo: 'E', t: 'Klikla jsem na to. Funguje.' }
+  },
+
+  8: {
+    id: 8, den: 8, nazev: 'Seznam', kdo: 'H',
+    uvod: [{ kdo: 'H', t: 'Pod psy jsem připsala, co s sebou na venčení.' }],
+    zprava: 'Lidi chodí venčit v sandálech a bez občanky. Udělej z toho přehledný seznam.',
+    ukol: 'Udělej z věcí s sebou seznam s odrážkami.',
+    anketa: {
+      otazka: 'Co udělají `<ul>` a `<li>` kolem tří řádků?',
+      volby: [{ t: 'Tři odrážky pod sebou', pic: 'm8a' }, { t: 'Jeden řádek oddělený čárkami', pic: 'm8b' }, { t: 'Tři nadpisy', pic: 'm8c' }],
+      ok: 0, hlasy: HLASY(0, 0, 0),
+      vysvetleni: 'Áčko. `li` je jedna položka a `ul` je celý seznam s odrážkami.'
+    },
+    zkus: {
+      radky: [
+        { popis: 'Kolem každé věci', volby: [{ t: 'nic', pozn: 'Věci se slijí do jednoho řádku.' }, { t: '<li>', pozn: 'Každá věc je jedna položka seznamu.' }] },
+        { popis: 'Kolem všech tří', volby: [{ t: 'nic', pozn: 'Položky nemají obal.' }, { t: '<ul>', pozn: 'Obal seznamu s odrážkami.' }] }
+      ],
+      sloty: v => { const p = VEN_RAW.map(x => v[0] ? `<li>${x}</li>` : x); return { a: v[1] ? radky('<ul>', p, '</ul>') : radky(p) }; }
+    },
+    kod: [
+      { sbalit: 'hotová část stránky', zamek: radky(UVOD, PSI_H2, BRUNO) },
+      { zamek: VEN_H2 },
+      { pis: 'a', popis: 'věci s sebou', start: radky(VEN_RAW), reseni: radky(UL) }
+    ],
+    cile: ['ul', 'ul > li'],
+    napoveda: ['h1', 'h2', 'h3', 'p', 'strong', 'em', 'span', 'img', 'a', 'ul', 'li'],
+    napovedy: ['Každá věc je jedna položka a všechny dohromady jsou seznam.', 'Potřebuješ `ul` kolem všeho a `li` kolem každé věci.', radky(UL)],
+    past: (t, doc) => /<ol\b/.test(t) ? 'Pořadí tu nezáleží, stačí odrážky: `ul`.'
+      : doc.querySelector('ul') && [...doc.querySelector('ul').childNodes].some(u => u.nodeType === 3 && u.textContent.trim()) ? 'Každá položka seznamu patří do `li`.'
+      : !doc.querySelector('ul') && doc.querySelector('li') ? 'Položky `li` potřebují obal `ul`.'
+      : null,
+    karta: { znacka: '<ul> a <li>', role: 'párové značky', preklad: 'seznam s odrážkami', kod: '<ul>\n  <li>pevné boty</li>\n  <li>občanku</li>\n</ul>', kde: 'Výbava, ingredience, nabídka.', doma: 'Přepiš svoje koníčky do seznamu.' },
+    reakce: { kdo: 'H', t: 'Aspoň nikdo nezapomene občanku.' }
+  },
+
+  9: {
+    id: 9, den: 7, nazev: 'Číslovaný seznam', kdo: 'E',
+    uvod: [{ kdo: 'E', t: 'Pod seznam jsem připsala čtyři kroky adopce.' }],
+    zprava: 'Adopce má čtyři kroky a lidi je dělají na přeskáčku.',
+    ukol: 'Udělej z kroků adopce číslovaný seznam.',
+    anketa: {
+      otazka: 'Co udělá `<ol>` místo `<ul>`?',
+      volby: [{ t: 'Místo odrážek přidá čísla', pic: 'm9a' }, { t: 'Nic, vypadá to stejně', pic: 'm9b' }, { t: 'Položky se seřadí vedle sebe', pic: 'm9c' }],
+      ok: 0, hlasy: HLASY(0, 1, 0),
+      vysvetleni: 'Áčko. `ol` je číslovaný seznam a čísla doplní prohlížeč sám.'
+    },
+    zkus: {
+      radky: [
+        { popis: 'Kolem každého kroku', volby: [{ t: 'nic', pozn: 'Kroky se slijí do jednoho řádku.' }, { t: '<li>', pozn: 'Každý krok je jedna položka.' }] },
+        { popis: 'Kolem všech kroků', volby: [{ t: 'nic', pozn: 'Položky nemají obal.' }, { t: '<ul>', pozn: 'Seznam s odrážkami: kroky nemají čísla.' }, { t: '<ol>', pozn: 'Číslovaný seznam: čísla doplní prohlížeč.' }] }
+      ],
+      sloty: v => { const p = ADO_RAW.map(x => v[0] ? `<li>${x}</li>` : x); const z = [null, 'ul', 'ol'][v[1]]; return { a: z ? radky(`<${z}>`, p, `</${z}>`) : radky(p) }; }
+    },
+    kod: [
+      { sbalit: 'hotová část stránky', zamek: radky(UVOD, PSI_H2, BRUNO, VEN_H2, UL) },
+      { zamek: ADO_H2 },
+      { pis: 'a', popis: 'kroky adopce', start: radky(ADO_RAW), reseni: radky(OL) }
+    ],
+    cile: ['ol', 'ol > li'],
+    napoveda: ['h1', 'h2', 'h3', 'p', 'strong', 'em', 'span', 'img', 'a', 'ul', 'ol', 'li'],
+    napovedy: ['Kroky mají pořadí. Který seznam ho ukáže?', 'Potřebuješ `ol` kolem všeho a `li` kolem každého kroku.', radky(OL)],
+    past: (t, doc) => /<li>\s*\d/.test(t) ? 'Čísla doplní `ol` sám. Ta svoje smaž.'
+      : [...doc.querySelectorAll('ul')].some(u => /Vyber/.test(u.textContent)) ? 'Číslované kroky jsou `ol`, `ul` dělá odrážky.'
+      : null,
+    karta: { znacka: '<ol>', role: 'párová značka', preklad: 'číslovaný seznam', kod: '<ol>\n  <li>Vyber si psa.</li>\n  <li>Přijď ho venčit.</li>\n</ol>', kde: 'Návody, recepty a žebříčky.', doma: 'Máš na webu postup? Dej ho do `ol`.' },
+    reakce: { kdo: 'E', t: 'Konečně nikdo nezačne od kroku tři.' }
+  },
+
+  10: {
+    id: 10, den: 6, nazev: 'Tabulka', kdo: 'H',
+    uvod: [{ kdo: 'H', t: 'Dole jsem připsala otevírací dobu.' }],
+    zprava: 'Otevírací doba v jedné větě nikomu nic neříká. Chci tabulku.',
+    ukol: 'Udělej z otevírací doby tabulku s hlavičkou.',
+    anketa: {
+      otazka: 'Co udělá `<th>` místo `<td>` v buňce tabulky?',
+      volby: [{ t: 'Buňka bude tučná jako záhlaví', pic: 'm10a' }, { t: 'Buňka se spojí s další', pic: 'm10b' }, { t: 'Nic, vypadá to stejně', pic: 'm10c' }],
+      ok: 0, hlasy: HLASY(0, 0, 2),
+      vysvetleni: 'Áčko. `th` je buňka záhlaví, `td` obyčejná buňka a `tr` celý řádek.'
+    },
+    zkus: {
+      radky: [
+        { popis: 'Kolem všeho', volby: [{ t: 'nic', pozn: 'Bez obalu to není tabulka.' }, { t: '<table>', pozn: 'Obal tabulky.' }] },
+        { popis: 'Kolem každé dvojice buněk', volby: [{ t: 'nic', pozn: 'Buňky nemají řádky, prohlížeč je rozhází.' }, { t: '<tr>', pozn: 'Každý řádek tabulky je `tr`.' }] },
+        { popis: 'Buňky prvního řádku', volby: [{ t: '<td>', pozn: 'Obyčejné buňky.' }, { t: '<th>', pozn: 'Buňky záhlaví jsou tučné a zvýrazněné.' }] }
+      ],
+      sloty: v => {
+        const bunky = (a, b, t) => `<${t}>${a}</${t}><${t}>${b}</${t}>`;
+        const r3 = [bunky('Den', 'Čas', v[2] ? 'th' : 'td'), bunky('středa', '14–17', 'td'), bunky('sobota', '9–12', 'td')].map(x => v[1] ? `<tr>${x}</tr>` : x);
+        return { a: v[0] ? radky('<table>', r3, '</table>') : radky(r3) };
+      }
+    },
+    kod: [
+      { sbalit: 'hotová část stránky', zamek: radky(UVOD, PSI_H2, BRUNO, VEN_H2, UL, ADO_H2, OL) },
+      { zamek: DOBA_H2 },
+      { pis: 'a', popis: 'otevírací doba', start: radky(DOBA_RAW), reseni: radky(TABULKA) }
+    ],
+    cile: ['table', 'tr', 'th'],
+    napoveda: ['h1', 'h2', 'h3', 'p', 'strong', 'em', 'span', 'img', 'a', 'ul', 'ol', 'li', 'table', 'tr', 'th', 'td'],
+    napovedy: ['Tabulka má obal, řádky a v nich buňky. První řádek jsou nadpisy sloupců.', 'Potřebuješ `table`, `tr`, `th` a `td`.', radky(TABULKA)],
+    past: (t, doc) => /<t[dh]\b/.test(t) && !/<tr\b/.test(t) ? 'Každá buňka patří do řádku `tr`.'
+      : doc.querySelector('table tr') && !doc.querySelector('table th') && doc.querySelector('table td') ? 'Nadpisy sloupců jsou `th`, ostatní buňky `td`.'
+      : null,
+    karta: { znacka: '<table>', role: 'párové značky', preklad: 'tabulka: řádky `tr` a buňky `th` a `td`', kod: '<table>\n  <tr><th>Den</th><th>Čas</th></tr>\n  <tr><td>středa</td><td>14–17</td></tr>\n</table>', kde: 'Rozvrh, ceník a výsledky.', doma: 'Dej do tabulky svůj rozvrh nebo ceník.' },
+    reakce: { kdo: 'H', t: 'Teď nikdo nepřijde v neděli.' }
+  },
+
+  11: {
+    id: 11, den: 5, nazev: 'Horní pruh a menu', kdo: 'E',
+    uvod: [{ kdo: 'E', t: 'Nahoru jsem přidala logo a tři odkazy.' }],
+    zprava: 'Horní pruh s menu mám nakreslený. Web ale neví, co do něj patří.',
+    ukol: 'Logo i odkazy dej do `header` a samotné odkazy navíc do `nav`.',
+    anketa: {
+      otazka: 'Co se stane, když logo a odkazy obalíš značkou `<header>`?',
+      volby: [{ t: 'Vznikne z nich tmavý horní pruh', pic: 'm11a' }, { t: 'Z loga bude velký nadpis', pic: 'm11b' }, { t: 'Na stránce se nic nezmění', pic: 'm11c' }],
+      ok: 0, hlasy: HLASY(0, 2, 0),
+      vysvetleni: 'Áčko. `header` říká „tohle je horní pruh“ a Eliščin styl ho podle toho obarví.'
+    },
+    zkus: {
+      radky: [
+        { popis: 'Kolem loga i odkazů', volby: [{ t: 'nic', pozn: 'Logo a odkazy jsou obyčejný text.' }, { t: '<header>', pozn: 'Z loga a odkazů je horní pruh stránky.' }] },
+        { popis: 'Jen kolem odkazů', volby: [{ t: 'nic', pozn: 'Odkazy netvoří menu.' }, { t: '<nav>', pozn: 'Odkazy tvoří menu.' }] }
+      ],
+      sloty: v => ({ a: v[0] ? '<header>' : '', b: v[1] ? '<nav>' : '', c: radky(v[1] ? '</nav>' : [], v[0] ? '</header>' : []) })
+    },
+    kod: [
+      { pis: 'a', popis: 'před logem', start: '', reseni: '<header>' },
+      { zamek: '  ' + LOGO },
+      { pis: 'b', popis: 'mezi logem a odkazy', start: '', reseni: '<nav>' },
+      { zamek: radky(odsad(LINKY, 1)) },
+      { pis: 'c', popis: 'za odkazy', start: '', reseni: radky('</nav>', '</header>') },
+      { sbalit: 'zbytek stránky', zamek: radky(ZBYTEK_PLOCHA) }
+    ],
+    cile: ['body > header', 'header > nav'],
+    napoveda: [],
+    napovedy: ['Ve zprávě jsou dvě věci: horní pruh a menu. Která značka je uvnitř které?', 'Potřebuješ `header` kolem všeho a uvnitř `nav` jen kolem odkazů.', radky('před logem:', '<header>', '', 'mezi logem a odkazy:', '<nav>', '', 'za odkazy:', '</nav>', '</header>')],
+    past: (t, doc) => /<head>/.test(t) ? '`head` je hlavička souboru, ne stránky. Horní pruh je `header`.'
+      : /<(ul|li)\b/.test(t) ? 'V menu jsou odkazy přímo v `nav`, bez seznamu.'
+      : doc.querySelector('nav .logo') ? '`nav` je jen pro menu. Logo do něj nepatří.'
+      : doc.querySelector('nav') && doc.querySelector('header') && !doc.querySelector('header nav') ? '`nav` patří dovnitř `header`.'
+      : null,
+    karta: { znacka: '<header> a <nav>', role: 'párové značky', preklad: 'horní pruh a menu', kod: '<header>\n  <a class="logo" href="index.html">Pelech</a>\n  <nav>\n    <a href="adopce.html">Adopce</a>\n  </nav>\n</header>', kde: 'Vršek skoro každého webu.', doma: 'Dej na každou svou stránku `header` s `nav` a odkazy na ostatní stránky.' },
+    reakce: { kdo: 'E', t: 'To je ono. Přesně takhle jsem to kreslila.' }
+  },
+
+  12: {
+    id: 12, den: 4, nazev: 'Hlavní obsah a části', kdo: 'H',
+    zprava: 'Web je jedna dlouhá nudle. Odděl úvod, psy, venčení a otevírací dobu.',
+    ukol: 'Dej obsah do `main` a rozděl ho na čtyři `section`.',
+    anketa: {
+      otazka: 'Co udělá `<section>` kolem každé části stránky?',
+      volby: [{ t: 'Každá část bude samostatný pruh', pic: 'm12a' }, { t: 'Části se seřadí vedle sebe', pic: 'm12b' }, { t: 'Nic se nezmění', pic: 'm12c' }],
+      ok: 0, hlasy: HLASY(0, 2, 0),
+      vysvetleni: 'Áčko. `section` je část stránky a všechny patří do jednoho `main`.'
+    },
+    zkus: {
+      radky: [
+        { popis: 'Kolem celého obsahu', volby: [{ t: 'nic', pozn: 'Obsah nemá hlavní obal.' }, { t: '<main>', pozn: 'Hlavní obsah stránky. Smí být jen jeden.' }] },
+        { popis: 'Kolem každé části', volby: [{ t: 'nic', pozn: 'Části splývají.' }, { t: '<div>', pozn: 'Obal bez významu: na stránce se nic nezmění.' }, { t: '<section>', pozn: 'Každá část je samostatný pruh.' }] }
+      ],
+      sloty: v => {
+        const o = [null, '<div>', '<section>'][v[1]], z = [null, '</div>', '</section>'][v[1]];
+        const mezi = radky(z || [], o || []);
+        return { a: radky(v[0] ? '<main>' : [], o || []), b: mezi, c: mezi, d: mezi, e: radky(z || [], v[0] ? '</main>' : []) };
+      }
+    },
+    kod: [
+      { sbalit: 'hlavička', zamek: radky(HLAVICKA_PLOCHA) },
+      { pis: 'a', popis: 'před úvodem', start: '', reseni: radky('<main>', '  <section>') },
+      { sbalit: 'úvod', zamek: radky(odsad(UVOD, 2)) },
+      { pis: 'b', popis: 'mezi úvodem a psy', start: '', reseni: radky('  </section>', '  <section>') },
+      { sbalit: 'psi', zamek: radky(odsad(PSI, 2)) },
+      { pis: 'c', popis: 'mezi psy a venčením', start: '', reseni: radky('  </section>', '  <section>') },
+      { sbalit: 'venčení a adopce', zamek: radky(odsad(VENCENI, 2)) },
+      { pis: 'd', popis: 'mezi adopcí a otevírací dobou', start: '', reseni: radky('  </section>', '  <section>') },
+      { sbalit: 'otevírací doba', zamek: radky(odsad(DOBA, 2)) },
+      { pis: 'e', popis: 'za otevírací dobou', start: '', reseni: radky('  </section>', '</main>') }
+    ],
+    cile: ['main', 'main > section'],
+    napoveda: [],
+    napovedy: ['Nahoře začíná `main` a první `section`. Mezi částmi se jedna zavře a druhá otevře.', 'Potřebuješ `main` jednou kolem všeho a `section` kolem každé ze čtyř částí.', null],
+    past: (t, doc) => doc.querySelectorAll('main').length > 1 ? 'Na stránce smí být jen jeden `main`.'
+      : /<div\b/.test(t) && !/<section\b/.test(t) ? 'Obal bez významu je `div`. Část stránky je `section`.'
+      : null,
+    karta: { znacka: '<main> a <section>', role: 'párové značky', preklad: 'hlavní obsah a část stránky', kod: '<main>\n  <section>\n    <h2>Naši psi</h2>\n  </section>\n</main>', kde: 'Každý web: `main` je jen jeden, částí bývá víc.', doma: 'Dej obsah své stránky do `main` a rozděl ho na `section`, každou s nadpisem.' },
+    reakce: { kdo: 'H', t: 'Konečně to vypadá jako stránka, ne jako nudle.' }
+  },
+
+  13: {
+    id: 13, den: 3, nazev: 'Obal obsahu', kdo: 'E',
+    zprava: 'Na velkém monitoru utíká text od kraje ke kraji.',
+    ukol: 'Dej obsah hlavičky a každé části do `div class="container"`.',
+    anketa: {
+      otazka: 'Co udělá `<div class="container">` kolem obsahu?',
+      volby: [{ t: 'Obsah se zúží a postaví doprostřed', pic: 'm13a' }, { t: 'Obsah dostane rámeček', pic: 'm13b' }, { t: 'Obsah zmizí', pic: 'm13c' }],
+      ok: 0, hlasy: HLASY(0, 0, 0),
+      vysvetleni: 'Áčko. `div` je obal bez významu a `class="container"` mu podle Eliščina stylu dá šířku i střed.'
+    },
+    zkus: {
+      radky: [{ popis: 'Obal obsahu v hlavičce a ve všech částech', volby: [{ t: 'nic', pozn: 'Text jde od kraje ke kraji.' }, { t: '<div>', pozn: 'Obal bez jmenovky: na stránce se nic nezmění.' }, { t: '<div class="container">', pozn: 'Obsah se zúží a postaví doprostřed.' }] }],
+      sloty: v => { const o = [null, '    <div>', '    <div class="container">'][v[0]], z = [null, '    </div>', '    </div>'][v[0]]; const ho = o && o.slice(2), hz = z && z.slice(2); return { a1: ho || '', a2: hz || '', b1: o || '', b2: z || '', c1: o || '', c2: z || '', d1: o || '', d2: z || '', e1: o || '', e2: z || '' }; }
+    },
+    kod: [
+      { zamek: '<header>' },
+      { pis: 'a1', popis: 'v hlavičce nahoře', start: '', reseni: '  <div class="container">' },
+      { sbalit: 'logo a menu', zamek: radky(odsad([LOGO, '<nav>', ...odsad(LINKY, 1), '</nav>'], 2)) },
+      { pis: 'a2', popis: 'v hlavičce dole', start: '', reseni: '  </div>' },
+      { zamek: radky('</header>', '<main>') },
+      ...[['b', 'úvod', UVOD], ['c', 'psi', PSI], ['d', 'venčení a adopce', VENCENI], ['e', 'otevírací doba', DOBA]].flatMap(([k, nazev, obsah], i) => [
+        { zamek: '  <section>' },
+        { pis: k + '1', popis: `v části „${nazev}“ nahoře`, start: '', reseni: '    <div class="container">' },
+        { sbalit: nazev, zamek: radky(odsad(obsah, 3)) },
+        { pis: k + '2', popis: `v části „${nazev}“ dole`, start: '', reseni: '    </div>' },
+        { zamek: i < 3 ? '  </section>' : radky('  </section>', '</main>') }
+      ])
+    ],
+    cile: ['header > .container', 'section > .container'],
+    napoveda: [],
+    napovedy: ['Každý pruh potřebuje obal, který drží obsah uprostřed. Obal nemá žádný zvláštní význam.', 'Použij `div` s atributem `class="container"`. Patří dovnitř `header` a každé `section`.', null],
+    past: (t, doc) => /class="container"/i.test(t) && !/class="container"/.test(t) ? 'Jmenovka je `container`, malými písmeny.'
+      : doc.querySelector('div:not([class])') ? 'Bez `class="container"` Eliščin styl obal nepozná.'
+      : null,
+    karta: { znacka: '<div class="container">', role: 'párová značka s atributem', preklad: 'obal bez významu, který drží obsah uprostřed', kod: '<section>\n  <div class="container">\n    <h2>Naši psi</h2>\n  </div>\n</section>', kde: 'Skoro každý web. Bez něj se text na velkém monitoru rozleje do rohů.', doma: 'Dej do každého pruhu své stránky `div class="container"`.' },
+    reakce: { kdo: 'E', t: 'Teď se to dá číst i na velkém monitoru.' }
+  },
+
+  14: {
+    id: 14, den: 2, nazev: 'Samostatné karty', kdo: 'D',
+    zprava: 'Lidi si pletou, která fotka a jméno patří k sobě.',
+    ukol: 'Dej každého psa do vlastního `article`.',
+    anketa: {
+      otazka: 'Co udělá `<article>` kolem každého psa?',
+      volby: [{ t: 'Každý pes bude samostatná karta', pic: 'm14a' }, { t: 'Psi se seřadí vedle sebe', pic: 'm14b' }, { t: 'Nic se nezmění', pic: 'm14c' }],
+      ok: 0, hlasy: HLASY(0, 0, 1),
+      vysvetleni: 'Áčko. `article` je samostatný celek a Eliščin styl z něj udělá kartu.'
+    },
+    zkus: {
+      radky: [{ popis: 'Kolem každého psa', volby: [{ t: 'nic', pozn: 'Psi splývají.' }, { t: '<div>', pozn: 'Obal bez významu: na stránce se nic nezmění.' }, { t: '<section>', pozn: 'Část stránky uvnitř části: vzhled se nezmění.' }, { t: '<article>', pozn: 'Samostatný celek: z každého psa je karta.' }] }],
+      sloty: v => { const t = [null, 'div', 'section', 'article'][v[0]]; const o = t ? `      <${t}>` : '', z = t ? `      </${t}>` : ''; return { a1: o, a2: z, b1: o, b2: z, c1: o, c2: z }; }
+    },
+    kod: [
+      { sbalit: 'hlavička a úvod', zamek: radky(HLAVICKA_K, '<main>', sekceK(UVOD)) },
+      { zamek: radky('  <section>', '    <div class="container">', odsad(PSI_H2, 3)) },
+      { pis: 'a1', popis: 'před Brunem', start: '', reseni: '      <article>' },
+      { zamek: radky(odsad(BRUNO, 4)) },
+      { pis: 'a2', popis: 'za Brunem', start: '', reseni: '      </article>' },
+      { pis: 'b1', popis: 'před Lízou', start: '', reseni: '      <article>' },
+      { zamek: radky(odsad(LIZA, 4)) },
+      { pis: 'b2', popis: 'za Lízou', start: '', reseni: '      </article>' },
+      { pis: 'c1', popis: 'před Benem', start: '', reseni: '      <article>' },
+      { zamek: radky(odsad(BEN, 4)) },
+      { pis: 'c2', popis: 'za Benem', start: '', reseni: '      </article>' },
+      { zamek: radky('    </div>', '  </section>') },
+      { sbalit: 'venčení, adopce a otevírací doba', zamek: radky(sekceK(VENCENI), sekceK(DOBA), '</main>') }
+    ],
+    cile: ['article'],
+    napoveda: [],
+    napovedy: ['Každý pes má nadpis, fotku a text a mohl by stát i samostatně.', 'Použij `article`. Patří kolem celého psa, od nadpisu `h3` po poslední odstavec.', null],
+    past: (t, doc) => (t.match(/<\/article>/g) || []).length === 1 && doc.querySelectorAll('article').length === 1 && doc.querySelector('article').querySelectorAll('h3').length > 1 ? 'Každý pes má vlastní `article`, ne jeden společný.'
+      : null,
+    karta: { znacka: '<article>', role: 'párová značka', preklad: 'samostatný celek', kod: '<article>\n  <h3>Bruno</h3>\n  <img src="obrazky/bruno.jpg" alt="Hnědý pes Bruno">\n  <p>Bruno je pětiletý kříženec.</p>\n</article>', kde: 'Novinky, příspěvky a karty produktů.', doma: 'Dej každý svůj projekt na stránce Tvorba do vlastního `article`.' },
+    reakce: { kdo: 'D', t: 'Teď je vidět, kdo je kdo. Díky.' }
+  },
+
+  15: {
+    id: 15, den: 1, nazev: 'Patička', kdo: 'H',
+    uvod: [{ kdo: 'H', t: 'Dolů jsem připsala kontakt.' }],
+    zprava: 'Dole chybí kontakt. Bez něj se nám nikdo neozve.',
+    ukol: 'Dej kontakt a odkazy do `footer` s `div class="container"`.',
+    anketa: {
+      otazka: 'Co udělá `<footer>` kolem kontaktu?',
+      volby: [{ t: 'Z kontaktu bude tmavý pruh úplně dole', pic: 'm15a' }, { t: 'Kontakt se přesune nahoru', pic: 'm15b' }, { t: 'Nic se nezmění', pic: 'm15c' }],
+      ok: 0, hlasy: HLASY(0, 0, 2),
+      vysvetleni: 'Áčko. `footer` je patička stránky a obsah v ní drží `div class="container"` jako jinde.'
+    },
+    zkus: {
+      radky: [
+        { popis: 'Kolem kontaktu', volby: [{ t: 'nic', pozn: 'Kontakt je obyčejný text pod stránkou.' }, { t: '<div>', pozn: 'Obal bez významu: na stránce se nic nezmění.' }, { t: '<footer>', pozn: 'Z kontaktu je patička, tmavý pruh dole.' }] },
+        { popis: 'Uvnitř', volby: [{ t: 'nic', pozn: 'Obsah jde od kraje ke kraji.' }, { t: '<div class="container">', pozn: 'Obsah se zúží a postaví doprostřed.' }] }
+      ],
+      sloty: v => { const o = [null, '<div>', '<footer>'][v[0]], z = [null, '</div>', '</footer>'][v[0]]; return { a: radky(o || [], v[1] ? '  <div class="container">' : []), b: radky(v[1] ? '  </div>' : [], z || []) }; }
+    },
+    kod: [
+      { sbalit: 'hotová stránka', zamek: radky(HLAVICKA_K, '<main>', sekceK(UVOD), sekceK(PSI_ART), sekceK(VENCENI), sekceK(DOBA), '</main>') },
+      { pis: 'a', popis: 'před kontaktem', start: '', reseni: radky('<footer>', '  <div class="container">') },
+      { zamek: radky(KONTAKT_P, KONTAKT_A) },
+      { pis: 'b', popis: 'za kontaktem', start: '', reseni: radky('  </div>', '</footer>') }
+    ],
+    cile: ['footer', 'footer > .container'],
+    napoveda: [],
+    napovedy: ['Kontakt je pod stránkou. Která značka označuje patičku?', 'Použij `footer` a uvnitř `div class="container"`. Patří za `main`.', null],
+    past: (t, doc) => doc.querySelector('footer') && !doc.querySelector('footer .container') ? 'Uvnitř `footer` drží obsah `div class="container"`.'
+      : null,
+    karta: { znacka: '<footer>', role: 'párová značka', preklad: 'patička stránky', kod: '<footer>\n  <div class="container">\n    <p>Útulek Pelech</p>\n  </div>\n</footer>', kde: 'Spodek skoro každého webu.', doma: 'Dej na konec každé své stránky `footer` s kontaktem.' },
+    reakce: { kdo: 'H', t: 'Zítra otevíráme. Ještě poslední kontrola.' }
+  }
+};
+
+/* ---------- kola validátoru ---------- */
+const k1 = (a, b, c) => radky(H1, a, b, BRUNO_H3, BRUNO_P[0], c, BRUNO_P[2]);
+const K1_A = VAROVANI;
+const K1_B = PSI_H2;
+const K1_C = BRUNO_P_PO_K1[1];
+
+const K2_DOBRE = radky(UVOD, PSI_H2, BRUNO, LIZA, BEN, VEN_H2, UL, ADO_H2, OL, DOBA);
+const K2_CHYBNE = radky(UVOD, PSI_H2, BRUNO_H3, '<img src="obrazky/bruno.jpg">', BRUNO_P, '<h3>Líza</h3>', '<img scr="obrazky/liza.jpg" alt="Černobílá fenka Líza">', LIZA[2], BEN, VEN_H2, '<ul>', '  <li>pevné boty</li>', '  <p>občanku</p>', '  <li>pláštěnku</li>', '</ul>', ADO_H2, OL, DOBA);
+
+const K3_DOBRE = radky('<main>', sekceK(UVOD), sekceK(PSI_ART), sekceK(VENCENI), sekceK(DOBA), '</main>');
+const K3_CHYBNE = radky('<main>', sekceK(UVOD), sekceK(PSI_ART), sekceK(VENCENI).slice(0, -2), '    </div>', '    </div>', '  </section>', '</main>', '<main>', DOBA_H2, sekceK(TABULKA), '</main>');
+
+const KOLA = {
+  K1: {
+    id: 'K1', kolo: true, den: 11, nazev: 'Kontrola validátorem', kdo: 'D',
+    zprava: 'Něco jsem upravoval a půlka webu ztučněla. Zkus validátor.',
+    ukol: 'Opravuj chyby, dokud validátor něco hlásí.',
+    pouceni: 'Validátor zkontroluje, jestli je HTML napsané správně. Zmáčkni Zvalidovat a začni první hláškou.',
+    kod: [{ pis: 'a', popis: 'část souboru s chybami', start: k1('<p><strong>Psy přes plot <em>nikdy</em> nekrmte.</p>', '<h2>Naši psi</h3>', '<p>Miluje <strong>dlouhé <em>procházky</strong></em> a piškoty.</p>'), reseni: k1(K1_A, K1_B, K1_C) }],
+    napovedy: ['Přečti první hlášku a podívej se na řádek s jejím číslem. Jedna chyba často vyvolá spoustu dalších.', 'Hláška „Unclosed element“ znamená, že chybí zavírací značka. U dalších hlášek porovnej, v jakém pořadí se značky otevírají a zavírají.', radky(K1_A, K1_B, K1_C)],
+    karta: { znacka: 'Validátor', role: 'nástroj', preklad: 'zkontroluje, jestli je HTML napsané správně', kod: 'řádek 9\nUnclosed element “strong”.', kde: 'Na validator.w3.org. Chybějící `</p>`, `</li>`, `</td>` a `</tr>` nehlásí, protože je HTML dovoluje vynechat.', doma: 'Vlož svůj `index.html` na validator.w3.org a oprav první chybu.' },
+    reakce: { kdo: 'D', t: 'Nula chyb. Radši už na nic nesahám.' }
+  },
+  K2: {
+    id: 'K2', kolo: true, den: 6, nazev: 'Kontrola validátorem', kdo: 'D',
+    uvod: [{ kdo: 'D', t: 'Přidal jsem Lízu a Bena.' }],
+    zprava: 'Přidal jsem fotky a seznam. Vypadá to dobře, ale Eliška říká, že jsou tam chyby.',
+    ukol: 'Opravuj chyby, dokud validátor něco hlásí.',
+    pouceni: 'Validátor hlídá i atributy a to, co smí být v čem. Začni první hláškou.',
+    kod: [{ pis: 'a', popis: 'část souboru s chybami', start: K2_CHYBNE, reseni: K2_DOBRE }],
+    napovedy: ['Chyba nemusí být vidět. Fotky i seznam vypadají dobře, ale validátor je čte přesně.', 'Hlášky se týkají fotek (`img`) a seznamu (`ul`). U každé najdi řádek a porovnej ho s ostatními.', radky('řádek s Brunovou fotkou:', '<img src="obrazky/bruno.jpg" alt="Hnědý pes Bruno">', '', 'řádek s Lízinou fotkou:', '<img src="obrazky/liza.jpg" alt="Černobílá fenka Líza">', '', 'seznam:', '  <li>občanku</li>')],
+    karta: { znacka: 'alt a src', role: 'povinné atributy obrázku', preklad: 'obrázek bez cesty nebo bez popisu je chyba', kod: 'Element “img” is missing required attribute “src”.', kde: 'Validátor hlídá každý `img`. Na stránce to není vidět, ale čtečka bez `alt` o fotce neřekne nic.', doma: 'Zkontroluj každý `img` na svém webu: má `src` i `alt`?' },
+    reakce: { kdo: 'D', t: 'Ten překlep v `src` bych sám nenašel.' }
+  },
+  K3: {
+    id: 'K3', kolo: true, den: 1, nazev: 'Kontrola validátorem', kdo: 'H',
+    zprava: 'Zítra otevíráme a web má být bez chyb. Projeď ho validátorem.',
+    ukol: 'Opravuj chyby i varování, dokud validátor něco hlásí.',
+    pouceni: 'Tentokrát přibylo i varování. Přečti si, čím se liší od chyby.',
+    kod: [
+      { sbalit: 'hlavička', zamek: radky(HLAVICKA_K) },
+      { pis: 'a', popis: 'hlavní obsah stránky', start: K3_CHYBNE, reseni: K3_DOBRE }
+    ],
+    pata: PATICKA_K,
+    napovedy: ['Chyba web rozbíjí, varování jen upozorňuje, že je v kódu něco divné. Oprav obojí.', 'Na stránce smí být jen jeden `main`. Další hláška se týká `div` navíc a varování nadpisu, který stojí mimo svou část.', radky(K3_DOBRE)],
+    karta: { znacka: 'Chyba a varování', role: 'nástroj', preklad: 'chyba web rozbíjí, varování jen upozorňuje', kod: 'Section lacks heading.', kde: 'Validátor ukazuje oboje. Varování znamená, že kód funguje, ale něco je v něm podezřelé.', doma: 'Projeď validátorem všechny stránky svého webu.' },
+    reakce: { kdo: 'H', t: 'Web je čistý. Můžeme to pustit.' }
+  }
+};
+
+/* ---------- finále: web znovu po pruzích ---------- */
+const FINALE = {
+  id: 'F', finale: true, den: 0, nazev: 'Den otevřených dveří', kdo: 'D',
+  uvod: [{ sys: 'Den otevřených dveří' }, { kdo: 'D', t: 'Lidi, omylem jsem na web nahrál starý soubor. Zbyl jen holý text.' }, { kdo: 'H', t: 'Brány otvíráme v 16:00. Zvládneš to postavit znovu?' }, { kdo: 'F', t: 'Odkazy a obrázky jsou hotové. Jdi pruh po pruhu a dopiš značky.' }],
+  ukol: 'Postav web znovu, pruh po pruhu.',
+  konec: { kdo: 'H', t: 'Brány jsou otevřené a web drží. Díky, bez tebe bychom to nedali.' },
+  pruhy: [
+    {
+      nazev: 'Hlavička', zadani: 'Hlavička: `header`, v ní `div class="container"` s logem a `nav` s odkazy.',
+      start: [LOGO, ...LINKY], reseni: HLAVICKA_K,
+      cile: ['header', 'header > .container', 'header nav', 'header nav a'],
+      napovedy: ['Přesně jako v misích 11 a 13: `header`, v něm obal a v něm logo a menu.', 'Potřebuješ `header`, `div class="container"` a `nav` jen kolem odkazů.', null]
+    },
+    {
+      nazev: 'Úvod', zadani: 'Úvod: začátek `main`, první `section` a v ní `div class="container"`, nadpis a dva odstavce.',
+      start: ['Útulek Pelech', 'Psy přes plot nikdy nekrmte.', '<a href="adopce.html">Jak adoptovat</a>'], reseni: ['<main>', ...sekceK(UVOD)],
+      cile: ['main', 'main > section', 'main > section > .container', 'main h1', 'main strong', 'main em'],
+      napovedy: ['Nadpis je `h1`, upozornění je odstavec s `strong` a `em` jako v misi 4 a odkaz patří do odstavce.', 'Potřebuješ `main` (zavře se až v pruhu 5), `section`, `div class="container"`, `h1` a dva `p`.', null]
+    },
+    {
+      nazev: 'Psi', zadani: 'Psi: `section`, `div class="container"`, nadpis `h2` a Bruno v `article`.',
+      start: ['Naši psi', 'Bruno Rezervace', BRUNO_IMG, BRUNO_RAW[0], PROCHAZKY, BRUNO_RAW[2], ...odsad(clanek(LIZA), 3), ...odsad(clanek(BEN), 3)], reseni: sekceK(PSI_ART),
+      cile: ['main > section:last-child', 'main > section:last-child > .container', 'main > section:last-child h2', 'main > section:last-child article', 'main > section:last-child h3', 'main > section:last-child span'],
+      napovedy: ['Líza a Ben jsou hotoví. Bruno potřebuje to samé: `article`, `h3` se štítkem a tři odstavce.', 'Potřebuješ `section`, `div class="container"`, `h2`, `article`, `h3`, `span class="stitek"` a `p`.', null]
+    },
+    {
+      nazev: 'Venčení a adopce', zadani: 'Venčení a adopce: `section`, `div class="container"`, dva nadpisy `h2` a číslovaný seznam kroků.',
+      start: ['S sebou na venčení', ...UL, 'Jak probíhá adopce', ...ADO_RAW], reseni: sekceK(VENCENI),
+      cile: ['main > section:last-child', 'main > section:last-child > .container', 'main > section:last-child h2', 'main > section:last-child ol', 'main > section:last-child ol > li'],
+      napovedy: ['Seznam věcí s sebou je hotový. Zbývají nadpisy, číslovaný seznam kroků a obal.', 'Potřebuješ `section`, `div class="container"`, dvakrát `h2` a `ol` s `li`.', null]
+    },
+    {
+      nazev: 'Otevírací doba', zadani: 'Otevírací doba: `section`, `div class="container"`, nadpis `h2`, tabulka a konec `main`.',
+      start: ['Otevírací doba', ...DOBA_RAW.slice(0, 4), '<tr><td>sobota</td><td>9–12</td></tr>'], reseni: [...sekceK(DOBA), '</main>'],
+      cile: ['main > section:last-child', 'main > section:last-child > .container', 'main > section:last-child h2', 'main > section:last-child table', 'main > section:last-child th', 'main > section:last-child tr'],
+      napovedy: ['Řádek sobota je hotový. Tabulka potřebuje obal, záhlaví a první řádek a celý `main` se tu zavírá.', 'Potřebuješ `section`, `div class="container"`, `h2`, `table`, `tr`, `th`, `td` a na konci `</main>`.', null]
+    },
+    {
+      nazev: 'Patička', zadani: 'Patička: `footer`, v ní `div class="container"` a kontakt s odkazy.',
+      start: ['Útulek Pelech · Psí 12 · Pardubice', ...KONTAKT_A], reseni: PATICKA_K,
+      cile: ['footer', 'footer > .container', 'footer p'],
+      napovedy: ['Patička je za `main`. Kontakt má obal jako ostatní pruhy.', 'Potřebuješ `footer`, `div class="container"` a `p` kolem adresy.', null]
+    }
+  ]
+};
+
+/* =====================================================================
+   ENGINE
+   ===================================================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const cz = t => t.replace(/(?<=^|[\s(„])([vkszouaiVKSZOUAI]) /g, '$1 ').replace(/(\d) (?=px\b|dní|hvězd)/g, '$1 ');
+const fmt = t => cz(esc(t)).replace(/`([^`]+)`/g, (m, k) => '<code>' + k.replace(/ /g, ' ') + '</code>');
+
+const PORADI = KAPITOLY.flatMap(k => k.polozky);
+const polozka = id => id === 'F' ? FINALE : (MISE[id] || KOLA[id] || null);
+const HOTOVE_V_HRE = PORADI.filter(polozka).concat('F');
+const kapitolaPolozky = id => KAPITOLY.findIndex(k => k.polozky.includes(id));
+
+/* ---------- čtení HTML po značkách ---------- */
+const PRAZDNE = ['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'];
+const ZNAME = ['html', 'head', 'body', 'title', 'meta', 'link', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'a', 'strong', 'em', 'span', 'img', 'ul', 'ol', 'li', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'div', 'header', 'nav', 'main', 'section', 'article', 'aside', 'footer', 'br', 'hr', 'b', 'i', 'u', 'small', 'button', 'form', 'input', 'label'];
+const BLOKOVE = ['address', 'article', 'aside', 'div', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'main', 'nav', 'ol', 'p', 'section', 'table', 'ul'];
+const FORMATOVACI = ['a', 'b', 'em', 'i', 'small', 'strong', 'u'];
+const JEN_TEXT = ['b', 'em', 'i', 'small', 'span', 'strong', 'u', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
+const jeNadpis = n => /^h[1-6]$/.test(n);
+
+/* Čte značky po stejných pravidlech jako prohlížeč (jen to, co může vzniknout ve hře). */
+function rozeber(html) {
+  const ven = [];
+  const n = html.length;
+  let i = 0, radek = 1;
+  const posun = kam => { radek += html.slice(i, kam).split('\n').length - 1; i = kam; };
+  while (i < n) {
+    const z = html.slice(i, i + 4);
+    if (z === '<!--') { const k = html.indexOf('-->', i + 4); posun(k < 0 ? n : k + 3); continue; }
+    if (z.startsWith('<!')) { const k = html.indexOf('>', i); posun(k < 0 ? n : k + 1); continue; }
+    const m = /^<(\/?)([a-zA-Z][^\s\/>]*)/.exec(html.slice(i));
+    if (!m) {
+      let k = html.indexOf('<', i + 1);
+      if (k < 0) k = n;
+      const text = html.slice(i, k);
+      ven.push({ typ: 'text', text, radek });
+      posun(k);
+      continue;
+    }
+    const t = { typ: m[1] ? 'konec' : 'start', jmeno: m[2].toLowerCase(), atributy: [], radek, mensitko: false, mensitkoVNazvu: m[2].includes('<'), lomitko: false, samozav: false };
+    let j = i + m[0].length, konec = false;
+    const mezery = () => { while (j < n && /\s/.test(html[j])) j++; };
+    while (!konec) {
+      mezery();
+      if (j >= n) { t.eof = 'znacka'; break; }
+      if (html[j] === '>') { j++; konec = true; break; }
+      if (html[j] === '/') {
+        j++;
+        if (html[j] === '>') { j++; t.samozav = true; konec = true; } else t.lomitko = true;
+        continue;
+      }
+      const a = j;
+      j++;
+      while (j < n && !/[\s\/>=]/.test(html[j])) j++;
+      const jmeno = html.slice(a, j).toLowerCase();
+      if (jmeno.includes('<')) t.mensitko = true;
+      t.atributy.push(jmeno);
+      mezery();
+      if (html[j] !== '=') continue;
+      j++;
+      mezery();
+      if (html[j] === '"' || html[j] === "'") {
+        const k = html.indexOf(html[j], j + 1);
+        if (k < 0) { t.eof = 'uvozovka'; j = n; break; }
+        j = k + 1;
+      } else while (j < n && !/[\s>]/.test(html[j])) j++;
+    }
+    posun(j);
+    t.radekKonce = radek;
+    ven.push(t);
+  }
+  return ven;
+}
+
+const SPOLECNE_ATRIBUTY = ['class', 'id', 'style', 'title', 'lang', 'hidden', 'tabindex', 'dir', 'accesskey', 'draggable', 'translate', 'contenteditable', 'spellcheck', 'autofocus', 'role'];
+const ATRIBUTY = { a: ['href', 'target', 'rel', 'download', 'hreflang', 'type'], img: ['src', 'alt', 'width', 'height', 'loading', 'srcset', 'sizes'], th: ['colspan', 'rowspan', 'scope'], td: ['colspan', 'rowspan'], ol: ['start', 'reversed', 'type'], li: ['value'], input: ['type', 'name', 'value', 'placeholder'], button: ['type', 'name', 'value'], label: ['for'], form: ['action', 'method'], meta: ['charset', 'name', 'content'], html: ['lang'] };
+/* tyhle smějí zůstat neuzavřené */
+const SMI_ZUSTAT = ['p', 'li', 'td', 'th', 'tr', 'thead', 'tbody'];
+/* co smí být přímo uvnitř */
+const DETI = { ul: ['li'], ol: ['li'] };
+const CLENENI = ['section', 'article', 'aside', 'nav'];
+
+/* Kontrola jako u validátoru W3C (zjednodušená). Hlášky K1 jsou ověřené proti validator.w3.org, hlášky K2 a K3 zatím ne. */
+function validuj(html) {
+  const hlasky = [];
+  const zas = [];          // otevřené prvky
+  let formaty = [];        // formátovací značky, které prohlížeč otevírá znovu
+  let poTele = false, uroven = 0, pocetMain = 0;
+  const hlas = (radek, en, cs, typ) => hlasky.push({ radek, en, cs, typ: typ || 'error' });
+  const vrch = () => zas[zas.length - 1];
+  const potlaceno = () => zas.some(x => x.potlacit);
+  const posledni = test => { for (let i = zas.length - 1; i >= 0; i--) if (test(zas[i])) return i; return -1; };
+  const neuzavreny = x => { hlas(x.radek, `Unclosed element “${x.jmeno}”.`, `Značce \`<${x.jmeno}>\` chybí zavírací \`</${x.jmeno}>\`.`); x.nahlaseno = true; };
+  const zavreno = x => { if (x && x.jmeno === 'section' && !x.zahlavi && !x.potlacit) hlas(x.radek, 'Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections.', '`<section>` nemá nadpis. Dej do každé části `h2`.', 'warning'); };
+  const vyjmi = i => { zas.splice(i).reverse().forEach(zavreno); };
+  const vyjmiVrch = () => zavreno(zas.pop());
+  const otevritZnovu = () => formaty.forEach(x => { if (!zas.includes(x)) zas.push(x); });
+  const nadNim = i => zas.slice(i + 1).reverse().filter(x => !SMI_ZUSTAT.includes(x.jmeno));
+  const nahlasit = seznam => seznam.filter(x => !x.nahlaseno).forEach(neuzavreny);
+  const zavritPres = (i, radek, en, cs) => {
+    const pryc = nadNim(i);
+    if (pryc.length) { hlas(radek, en, cs); nahlasit(pryc); }
+    vyjmi(i);
+  };
+  const volna = n => hlas(t.radek, `Stray end tag “${n}”.`, `\`</${n}>\` nemá otevírací značku.`);
+  const mimoDosah = n => hlas(t.radek, `No “${n}” element in scope but a “${n}” end tag seen.`, `\`</${n}>\` už nemá co zavřít.`);
+  let t;
+  for (t of rozeber(html)) {
+    if (t.typ === 'text') {
+      if (poTele) continue;
+      if (t.text.startsWith('</')) hlas(t.radek, 'Garbage after “</”.', 'Za `</` patří hned název značky.');
+      else if (t.text.startsWith('<')) hlas(t.radek, `Bad character “${/\s/.test(t.text[1] || ' ') ? ' ' : t.text[1]}” after “<”. Probable cause: Unescaped “<”. Try escaping it as “&lt;”.`, 'Za `<` patří hned název značky.');
+      if (/\S/.test(t.text) && vrch() && DETI[vrch().jmeno] && !potlaceno()) hlas(t.radek + t.text.match(/^\s*/)[0].split('\n').length - 1, `Text not allowed in element “${vrch().jmeno}” in this context.`, `Text patří do \`<li>\`, ne přímo do \`<${vrch().jmeno}>\`.`);
+      otevritZnovu();
+      continue;
+    }
+    const n = t.jmeno;
+    if (t.eof) {
+      const kde = t.radekKonce;
+      if (t.eof === 'uvozovka') hlas(kde, 'End of file reached when inside an attribute value. Ignoring tag.', `Ve značce \`<${n}>\` chybí druhá uvozovka.`);
+      else hlas(kde, 'End of file reached inside a tag. Ignoring tag.', `Značce \`<${n}\` chybí \`>\`.`);
+      const otevrene = zas.filter(x => !SMI_ZUSTAT.includes(x.jmeno));
+      if (otevrene.length) { hlas(kde, 'End of file seen and there were open elements.', 'Stránka skončila a něco zůstalo otevřené.'); otevrene.reverse().forEach(neuzavreny); }
+      break;
+    }
+    if (t.mensitko) hlas(t.radek, 'Saw “<” when expecting an attribute name. Probable cause: Missing “>” immediately before.', 'Někde před tímhle `<` chybí `>`.');
+    if (t.lomitko) hlas(t.radek, 'A slash was not immediately followed by “>”.', 'Za lomítkem tady něco chybí.');
+    if (t.typ === 'start') {
+      if (n === 'html' || n === 'head' || n === 'body') continue;
+      const znamy = ZNAME.includes(n), blok = BLOKOVE.includes(n);
+      if (t.samozav && !PRAZDNE.includes(n)) hlas(t.radek, 'Self-closing syntax (“/>”) used on a non-void HTML element. Ignoring the slash and treating as a start tag.', `\`<${n}/>\` se nepíše. Zavírací značka je \`</${n}>\`.`);
+      if (blok) {
+        const ip = posledni(x => x.jmeno === 'p');
+        if (ip >= 0) zavritPres(ip, t.radek, 'End tag “p” implied, but there were open elements.', 'Odstavec skončil, ale uvnitř zůstalo něco otevřené.');
+      }
+      if (jeNadpis(n) && vrch() && jeNadpis(vrch().jmeno)) { hlas(t.radek, 'Heading cannot be a child of another heading.', 'Nadpis začíná dřív, než skončil ten předchozí.'); vyjmiVrch(); }
+      if (n === 'li' && vrch() && vrch().jmeno === 'li') vyjmiVrch();
+      if ((n === 'tr' || n === 'td' || n === 'th') && vrch() && (vrch().jmeno === n || (n === 'tr' && /^t[dh]$/.test(vrch().jmeno)))) vyjmiVrch();
+      if (!blok) otevritZnovu();
+      const rodic = vrch();
+      let potlacit = false;
+      const nepatri = (rodicJmeno, cs) => hlas(t.radek, `Element “${n}” not allowed as child of element “${rodicJmeno}” in this context. (Suppressing further errors from this subtree.)`, cs);
+      if (!znamy) {
+        if (!potlaceno()) nepatri(rodic ? rodic.jmeno : 'body', `\`<${n}>\` sem nepatří.`);
+        hlas(t.radek, `The “${n}” element is a completely-unknown element that is not allowed anywhere in any HTML content.`, `Značku \`<${n}>\` HTML nezná.`);
+        potlacit = true;
+      } else {
+        if (rodic && DETI[rodic.jmeno] && !DETI[rodic.jmeno].includes(n) && !potlaceno()) { nepatri(rodic.jmeno, `Do \`<${rodic.jmeno}>\` patří jen \`<li>\`, ne \`<${n}>\`.`); potlacit = true; }
+        else if (n === 'li' && !(rodic && DETI[rodic.jmeno]) && !potlaceno()) { nepatri(rodic ? rodic.jmeno : 'body', '`<li>` patří do `<ul>` nebo `<ol>`.'); potlacit = true; }
+        else if (rodic && blok && JEN_TEXT.includes(rodic.jmeno) && !potlaceno()) { nepatri(rodic.jmeno, `\`<${n}>\` nesmí být uvnitř \`<${rodic.jmeno}>\`. Nezůstalo výš něco neuzavřené?`); potlacit = true; }
+        if (n === 'main' && ++pocetMain > 1 && !potlaceno()) hlas(t.radek, 'A document must not include more than one visible “main” element.', 'Na stránce smí být jen jeden `<main>`.');
+        if (!potlaceno()) t.atributy.filter(a => !SPOLECNE_ATRIBUTY.includes(a) && !/^(data|aria)-/.test(a) && !(ATRIBUTY[n] || []).includes(a) && !a.includes('<'))
+          .forEach(a => hlas(t.radek, `Attribute “${a}” not allowed on element “${n}” at this point.`, `\`${a}\` značka \`<${n}>\` nezná. Zkontroluj pravopis.`));
+        if (n === 'img' && !potlaceno()) {
+          if (!t.atributy.includes('src')) hlas(t.radek, 'Element “img” is missing required attribute “src”.', 'Obrázku chybí `src`, cesta k souboru.');
+          if (!t.atributy.includes('alt')) hlas(t.radek, 'An “img” element must have an “alt” attribute, except under certain conditions. For details, consult guidance on providing text alternatives for images.', 'Obrázku chybí `alt`, popis fotky.');
+        }
+        if (jeNadpis(n)) {
+          const u = +n[1];
+          for (let k = zas.length - 1; k >= 0; k--) if (CLENENI.includes(zas[k].jmeno)) { zas[k].zahlavi = true; break; }
+          if (uroven && u > uroven + 1 && !potlaceno()) hlas(t.radek, `The heading “${n}” (with computed level ${u}) follows the heading “h${uroven}” (with computed level ${uroven}), skipping ${u - uroven - 1} heading level${u - uroven > 2 ? 's' : ''}.`, `Po \`<h${uroven}>\` patří \`<h${uroven + 1}>\`, úroveň se nepřeskakuje.`);
+          uroven = u;
+        }
+      }
+      if (!PRAZDNE.includes(n)) {
+        const x = { jmeno: n, radek: t.radek, potlacit };
+        zas.push(x);
+        if (FORMATOVACI.includes(n)) formaty.push(x);
+      }
+      continue;
+    }
+    /* zavírací značka */
+    if (t.atributy.length) hlas(t.radek, 'End tag had attributes.', 'Do zavírací značky patří jen název.');
+    if (n === 'body') {
+      const otevrene = zas.filter(x => !SMI_ZUSTAT.includes(x.jmeno));
+      if (otevrene.length) {
+        hlas(t.radek, 'End tag for  “body” seen, but there were unclosed elements.', 'Stránka končí, ale něco zůstalo otevřené.');
+        otevrene.reverse().filter(x => !x.nahlaseno).forEach(neuzavreny);
+      }
+      poTele = true;
+      continue;
+    }
+    if (n === 'html' || n === 'head') continue;
+    const x = FORMATOVACI.includes(n) ? formaty.filter(f => f.jmeno === n).pop() : null;
+    if (x) {
+      const i = zas.indexOf(x);
+      formaty = formaty.filter(f => f !== x);
+      if (i < 0) { mimoDosah(n); continue; }
+      if (i !== zas.length - 1) hlas(t.radek, `End tag “${n}” violates nesting rules.`, `\`</${n}>\` zavírá dřív, než se zavřelo \`<${vrch().jmeno}>\` uvnitř.`);
+      vyjmi(i);
+      continue;
+    }
+    const otevrene = `End tag “${n}” seen, but there were open elements.`;
+    if (jeNadpis(n)) {
+      const i = posledni(y => jeNadpis(y.jmeno));
+      if (i < 0) { volna(n); continue; }
+      if (zas[i].jmeno !== n || nadNim(i).length) {
+        hlas(t.radek, otevrene, zas[i].jmeno !== n ? `Nadpis začíná jako \`<${zas[i].jmeno}>\`, ale zavírá se \`</${n}>\`.` : `Přišlo \`</${n}>\`, ale uvnitř zůstalo něco otevřené.`);
+        nahlasit(nadNim(i));
+      }
+      vyjmi(i);
+      continue;
+    }
+    const i = posledni(y => y.jmeno === n);
+    if (i < 0 || (!BLOKOVE.includes(n) && zas.slice(i + 1).some(y => BLOKOVE.includes(y.jmeno)))) { if (n === 'p') mimoDosah(n); else volna(n); continue; }
+    zavritPres(i, t.radek, otevrene, `Přišlo \`</${n}>\`, ale uvnitř zůstalo něco otevřené.`);
+  }
+  vyjmi(0);
+  return hlasky;
+}
+
+function lev(a, c) {
+  const t = [];
+  for (let i = 0; i <= a.length; i++) t[i] = [i];
+  for (let j = 0; j <= c.length; j++) t[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= c.length; j++)
+      t[i][j] = Math.min(t[i - 1][j] + 1, t[i - 1][j - 1] + (a[i - 1] === c[j - 1] ? 0 : 1), t[i][j - 1] + 1);
+  return t[a.length][c.length];
+}
+const nejblizsi = x => {
+  let nej = null, vz = 3;
+  ZNAME.forEach(s => { const v = lev(x, s); if (v < vz) { vz = v; nej = s; } });
+  return nej;
+};
+
+/* Přísnější kontrola zápisu v misích: každá párová značka se musí zavřít. */
+function zapisChyba(html) {
+  const zas = [];
+  const t = rozeber(html);
+  for (let i = 0; i < t.length; i++) {
+    const x = t[i];
+    if (x.typ !== 'text' && (x.eof || x.mensitko || x.mensitkoVNazvu)) return `Značce \`<${x.jmeno.split('<')[0]}\` chybí \`>\` na konci.`;
+    if (x.typ === 'text') {
+      if (/<\s+\/?[a-zA-Z]/.test(x.text) || /<\/\s/.test(x.text)) return 'Mezi `<`, lomítko a název značky mezera nepatří.';
+      if (/[<>]/.test(x.text)) return 'Někde chybí nebo přebývá `<` nebo `>`.';
+      continue;
+    }
+    const n = x.jmeno;
+    if (x.typ === 'konec' && (n === 'body' || n === 'html')) break;
+    if (!ZNAME.includes(n)) { const tip = nejblizsi(n); return `Značku \`<${n}>\` HTML nezná.` + (tip ? ` Nemyslíš \`<${tip}>\`?` : ''); }
+    if (x.typ === 'start') { if (!PRAZDNE.includes(n)) zas.push(n); continue; }
+    if (PRAZDNE.includes(n)) return `\`${n}\` nemá obsah, proto se nezavírá.`;
+    if (zas[zas.length - 1] === n) { zas.pop(); continue; }
+    if (zas.includes(n)) {
+      const nezavreny = zas[zas.length - 1];
+      const vyjdeJesteZavreni = t.slice(i + 1).some(y => y.typ === 'konec' && y.jmeno === nezavreny);
+      return vyjdeJesteZavreni ? 'Značky se zavírají v opačném pořadí, než se otevřely.' : (nezavreny === 'p' ? 'Chybí `</p>`. Prohlížeč si ji domyslí, ale často jinam, než chceš.' : `Chybí zavírací \`</${nezavreny}>\`.`);
+    }
+    return `\`</${n}>\` nemá co zavřít. Zavírací značka patří až za otevírací.`;
+  }
+  const o = zas.filter(x => x !== 'html' && x !== 'body').pop();
+  if (!o) return null;
+  return o === 'p' ? 'Chybí `</p>`. Prohlížeč si ji domyslí, ale často jinam, než chceš.' : `Chybí zavírací \`</${o}>\`.`;
+}
+
+/* ---------- soubor, DOM a porovnání ---------- */
+function telo(m, sloty) {
+  return m.kod.map(c => c.pis ? sloty[c.pis] : c.zamek).filter(x => x !== '').join('\n');
+}
+const dokument = (m, sloty) => SOUBOR_PRED.concat(telo(m, sloty), m.pata || [], SOUBOR_PO).join('\n');
+const patickaRadky = m => (m.pata || []).concat(SOUBOR_PO).join('\n');
+const vychozi = m => Object.fromEntries(m.kod.filter(c => c.pis).map(c => [c.pis, c.start]));
+const vzor = m => Object.fromEntries(m.kod.filter(c => c.pis).map(c => [c.pis, c.reseni]));
+
+const NEBEZPECNE = 'script, style, link, meta, base, iframe, frame, object, embed, template, form, svg, math';
+function bezpecneBody(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.body.querySelectorAll(NEBEZPECNE).forEach(el => el.remove());
+  doc.body.querySelectorAll('*').forEach(el => {
+    [...el.attributes].forEach(a => {
+      if (!['class', 'href', 'src', 'alt', 'id', 'type'].includes(a.name)) el.removeAttribute(a.name);
+      else if (a.name === 'href' && /^\s*(javascript|data|vbscript):/i.test(a.value)) el.removeAttribute(a.name);
+    });
+  });
+  return doc.body;
+}
+const holy = s => s.replace(/\s+/g, '');
+function otisk(uzel) {
+  if (uzel.nodeType === 3) return uzel.textContent.replace(/[.,;:!?]/g, '').replace(/\s+/g, ' ').trim() || null;
+  if (uzel.nodeType !== 1) return null;
+  const attrs = [...uzel.attributes].map(a => a.name + '=' + (a.name === 'alt' && a.value.trim() ? '*' : a.value.trim())).sort();
+  return [uzel.tagName, attrs, [...uzel.childNodes].map(otisk).filter(x => x !== null)];
+}
+const stejneDom = (a, c) => JSON.stringify(otisk(a)) === JSON.stringify(otisk(c));
+function podpis(el) {
+  const cesta = [];
+  for (let e = el; e && e.tagName !== 'BODY' && !e.classList.contains('web'); e = e.parentElement) cesta.unshift(e.tagName);
+  return cesta.join('>') + '|' + holy(el.textContent);
+}
+/* Kolo validátoru: kde která značka přesně končí, je jedno. Nesmí ale zmizet text ani značka. */
+const OBSAHOVE = ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'P', 'LI', 'TH', 'TD', 'IMG'];
+const VNITRNI = ['STRONG', 'EM', 'SPAN', 'A', 'B', 'I', 'U', 'SMALL'];
+const STAVEBNI = ['MAIN', 'SECTION', 'ARTICLE', 'HEADER', 'NAV', 'FOOTER', 'UL', 'OL', 'TABLE', 'TR', 'DIV'];
+const popisZnacky = el => {
+  let s = el.tagName.toLowerCase();
+  if (el.getAttribute('class')) s += ` class="${el.getAttribute('class')}"`;
+  if (s.startsWith('img')) s += ` src="${el.getAttribute('src') || ''}"`;
+  if (s.startsWith('a') && el.tagName === 'A') s += ` href="${el.getAttribute('href') || ''}"`;
+  return s;
+};
+const bezTecek = s => holy(s).replace(/[.,;:!?]/g, '');
+function radkyZnacek(html) {
+  const ven = [];
+  let vTele = false;
+  rozeber(html).forEach(t => {
+    if (t.typ === 'text') return;
+    if (t.jmeno === 'body') { vTele = t.typ === 'start'; return; }
+    if (vTele && t.typ === 'start') ven.push(t.radek);
+  });
+  return ven;
+}
+const pocitej = (seznam) => { const m = {}; seznam.forEach(e => { const k = popisZnacky(e); m[k] = (m[k] || 0) + 1; }); return m; };
+const vnitrni = el => pocitej([...el.querySelectorAll('*')].filter(e => VNITRNI.includes(e.tagName) && holy(e.textContent)));
+const stavebni = body => pocitej([...body.querySelectorAll('*')].filter(e => STAVEBNI.includes(e.tagName)));
+function coChybi(m, body) {
+  const html = dokument(m, vzor(m));
+  const cilBody = bezpecneBody(html);
+  const cisla = radkyZnacek(html);
+  const radekPrvku = new Map([...cilBody.querySelectorAll('*')].filter(e => e.tagName !== 'TBODY').map((e, i) => [e, cisla[i]]));
+  const obsah = b => [...b.querySelectorAll('*')].filter(e => OBSAHOVE.includes(e.tagName));
+  const cil = obsah(cilBody), moje = obsah(body);
+  for (let i = 0; i < cil.length; i++) {
+    const c = cil[i], x = moje[i], kde = `Na řádku ${radekPrvku.get(c)}`;
+    if (!x || popisZnacky(x) !== popisZnacky(c)) return `${kde} má být \`<${popisZnacky(c)}>\`.`;
+    if (bezTecek(x.textContent) !== bezTecek(c.textContent)) return `${kde} nesedí text. Nic z něj nemaž ani nepřidávej.`;
+    if (x.tagName === 'IMG' && !(x.getAttribute('alt') || '').trim()) return `${kde} chybí popis fotky v \`alt\`.`;
+    const mam = vnitrni(x), chci = vnitrni(c);
+    for (const k of Object.keys(chci)) if ((mam[k] || 0) < chci[k]) {
+      const prvek = [...c.querySelectorAll('*')].find(e => popisZnacky(e) === k);
+      return `Na řádku ${radekPrvku.get(prvek)} chybí značka \`<${k}>\`.`;
+    }
+  }
+  if (moje.length > cil.length) return 'Na stránce přibylo něco navíc.';
+  const mamS = stavebni(body), chciS = stavebni(cilBody);
+  for (const k of Object.keys(chciS)) if ((mamS[k] || 0) < chciS[k]) return `Zmizela značka \`<${k}>\`.`;
+  return null;
+}
+
+/* ---------- stav a ukládání ---------- */
+const KLIC = 'utulek-pelech-v1';
+const prazdnyPostup = () => ({ hvezdy: {}, start: false });
+let postup = prazdnyPostup();
+try { const s = localStorage.getItem(KLIC); if (s) postup = Object.assign(postup, JSON.parse(s)); } catch (e) { /* bez ukládání */ }
+function uloz() { try { localStorage.setItem(KLIC, JSON.stringify(postup)); } catch (e) { /* bez ukládání */ } }
+
+const stav = { id: HOTOVE_V_HRE[0], krok: 'tipni', tip: null, zkus: [], sloty: {}, napovedy: 0, hotovo: false, pohled: 'stranka', live: { t: '', typ: '' }, hlasky: null, zastarale: false, pruh: 0, fHotove: [], fObrysy: {}, fNapovedyCelkem: 0, fKonec: false };
+const mise = () => polozka(stav.id);
+const jeKolo = () => !!mise().kolo;
+const LIVE_START = { mise: 'Náhled se mění, jak píšeš.', kolo: 'Zmáčkni Zvalidovat pod náhledem.' };
+
+/* ---------- pomocné texty ---------- */
+const dny = n => n === 1 ? '1 den' : (n >= 2 && n <= 4 ? `${n} dny` : `${n} dní`);
+const hlasu = n => n === 1 ? '1 hlas' : (n >= 2 && n <= 4 ? `${n} hlasy` : `${n} hlasů`);
+const chyb = n => n === 1 ? '1 chybu' : (n >= 2 && n <= 4 ? `${n} chyby` : `${n} chyb`);
+const PISMENA = ['A', 'B', 'C'];
+const dve = n => typeof n === 'number' ? String(n).padStart(2, '0') : n;
+const HV = plna => `<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="${plna ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><\/svg>`;
+const hvezdyHtml = n => [0, 1, 2].map(i => HV(i < n)).join('');
+const hvezdyTed = () => Math.max(1, 3 - stav.napovedy);
+const celkemHvezd = () => Object.values(postup.hvezdy).reduce((a, c) => a + c, 0);
+const varovani = n => `${n} varování`;
+const popisHlasek = h => { const e = h.filter(x => x.typ === 'error').length, w = h.length - e; return e && w ? `${chyb(e)} a ${varovani(w)}` : w ? varovani(w) : chyb(e); };
+const nazevPolozky = m => m.finale ? 'Finále · Den otevřených dveří' : m.kolo ? `${m.id} · ${m.nazev}` : `Mise ${dve(m.id)} · ${m.nazev}`;
+
+/* ---------- náhled ---------- */
+const webHost = $('#web-host'), webRoot = webHost.attachShadow({ mode: 'open' });
+const cilHost = $('#t-cil'), cilRoot = cilHost.attachShadow({ mode: 'open' });
+const ram = $('#ram'), scena = $('#scena'), vrstva = $('#vrstva');
+const MOBIL = window.matchMedia('(max-width: 899px)');
+const UZKE = window.matchMedia('(max-width: 1180px)');
+const KLID = window.matchMedia('(prefers-reduced-motion: reduce)');
+const sirkaWebu = () => MOBIL.matches ? 390 : 760;
+
+let posledniPosun = '';
+function vykresli(root, body) {
+  root.innerHTML = '';
+  const st = document.createElement('style');
+  st.textContent = STYL_WEBU;
+  const web = document.createElement('div');
+  web.className = 'web';
+  [...body.childNodes].forEach(n => web.appendChild(document.importNode(n, true)));
+  web.querySelectorAll('img').forEach(img => {
+    const src = img.getAttribute('src') || '';
+    if (OBRAZKY[src]) img.src = OBRAZKY[src]; else img.removeAttribute('src');
+  });
+  root.append(st, web);
+  return web;
+}
+let hlaskaCas = null;
+webRoot.addEventListener('click', e => {
+  const a = e.composedPath().find(x => x.tagName === 'A');
+  if (!a) return;
+  e.preventDefault();
+  const p = $('#hlaska-odkaz');
+  p.textContent = a.hasAttribute('href') ? `Otevřelo by se: ${a.getAttribute('href')}` : 'Tenhle odkaz nikam nevede.';
+  clearTimeout(hlaskaCas);
+  hlaskaCas = setTimeout(() => { p.textContent = ''; }, 2500);
+});
+
+function slotyNahledu() {
+  const m = mise();
+  if (m.kolo || stav.krok === 'oprav') return stav.sloty;
+  if (stav.krok === 'zkus') return m.zkus.sloty(stav.zkus.map(v => v || 0));
+  return vychozi(m);
+}
+
+/* vyhodnocení žákova kódu */
+function vyhodnot() {
+  const m = mise();
+  const html = dokument(m, stav.sloty);
+  const body = bezpecneBody(html);
+  const dom = stejneDom(body, bezpecneBody(dokument(m, vzor(m))));
+  const cilBody = bezpecneBody(dokument(m, vzor(m)));
+  const hledane = (m.cile || []).flatMap(sel => [...cilBody.ownerDocument.querySelectorAll(sel)]).map(podpis);
+  const moje = [...body.querySelectorAll('*')].map(podpis);
+  const sedi = hledane.map(p => { const i = moje.indexOf(p); if (i >= 0) { moje[i] = null; return true; } return false; });
+  return { html, body, dom, hledane, sedi, n: sedi.filter(Boolean).length };
+}
+
+function prekresli() {
+  const m = mise();
+  const sloty = slotyNahledu();
+  const web = vykresli(webRoot, bezpecneBody(dokument(m, sloty)));
+  const W = sirkaWebu();
+  webHost.style.width = scena.style.width = cilHost.style.width = W + 'px';
+  const cilWeb = vykresli(cilRoot, bezpecneBody(dokument(m, vzor(m))));
+  const stranka = stav.pohled === 'stranka';
+  scena.hidden = !stranka;
+  $('#ctecka').hidden = stav.pohled !== 'ctecka';
+  $('#validator').hidden = stav.pohled !== 'validator';
+  ram.classList.toggle('textovy', !stranka);
+  if (stav.pohled === 'ctecka') $('#ctecka').innerHTML = cteckaHtml(web);
+  if (stav.pohled === 'validator') $('#validator').innerHTML = validatorHtml();
+  if (stranka) {
+    const sirkaRamu = ram.clientWidth || 600;
+    const sk = Math.min(MOBIL.matches ? 1 : 1.3, sirkaRamu / W);
+    const vyska = Math.max(webHost.offsetHeight, cilHost.offsetHeight, 160);
+    scena.style.transform = `scale(${sk})`;
+    scena.style.left = Math.max(0, (sirkaRamu - W * sk) / 2) + 'px';
+    scena.style.height = vyska + 'px';
+    ram.style.height = Math.ceil(vyska * sk) + 'px';
+    kresliVrstvu(web, cilWeb);
+    const klic = `${stav.id}|${stav.pruh}|${W}|${Math.round(ram.clientHeight / 40)}`;
+    if (klic !== posledniPosun) {
+      posledniPosun = klic;
+      const prvky = (m.cile || []).flatMap(sel => [...cilWeb.querySelectorAll(sel.replace(/^body\b/, '.web'))]);
+      const mista = prvky.map(c => zmer(c, cilHost));
+      const nahore = mista.length && !m.kolo ? Math.min(...mista.map(r => r.y)) : 0, dole = mista.length && !m.kolo ? Math.max(...mista.map(r => r.y + r.h)) : 0;
+      const okno = ram.clientHeight / sk;
+      let kam = nahore - 60;
+      if (dole + 30 > kam + okno) kam = Math.min(nahore - 20, dole + 30 - okno);
+      ram.scrollTop = Math.max(0, kam * sk);
+    }
+  } else ram.style.height = '';
+  stavText();
+}
+
+function zmer(el, host) {
+  const sk = host === webHost ? (webHost.getBoundingClientRect().width / webHost.offsetWidth || 1) : 1;
+  const h = host.getBoundingClientRect(), x = el.getBoundingClientRect();
+  return { x: (x.left - h.left) / sk, y: (x.top - h.top) / sk, w: x.width / sk, h: x.height / sk };
+}
+function div(cls, x, text) {
+  const e = document.createElement('div');
+  e.className = cls;
+  Object.assign(e.style, { left: x.x + 'px', top: x.y + 'px', width: x.w + 'px', height: x.h + 'px' });
+  if (text) { const s = document.createElement('span'); s.textContent = text; e.appendChild(s); }
+  vrstva.appendChild(e);
+}
+function kresliVrstvu(web, cilWeb) {
+  const m = mise();
+  vrstva.innerHTML = '';
+  if ($('#znacky').checked) web.querySelectorAll('*').forEach(el => div('o-znacka', zmer(el, webHost), el.tagName.toLowerCase()));
+  if (m.kolo || $('#tezsi').checked || (m.finale ? !stav.fObrysy[stav.pruh] || stav.fKonec : stav.krok === 'tipni')) return;
+  const cile = (m.cile || []).flatMap(sel => [...cilWeb.querySelectorAll(sel.replace(/^body\b/, '.web'))]);
+  const moje = [...web.querySelectorAll('*')];
+  const podpisy = moje.map(podpis);
+  cile.forEach(c => {
+    const i = podpisy.indexOf(podpis(c));
+    if (i >= 0) { podpisy[i] = null; div('duch sedi', zmer(moje[i], webHost)); }
+    else div('duch', zmer(c, cilHost));
+  });
+}
+
+function stavText() {
+  const st = $('#stav'), m = mise();
+  st.classList.remove('vse');
+  if (m.kolo) {
+    if (stav.hotovo) { st.textContent = 'Bez chyb'; st.classList.add('vse'); }
+    else if (!stav.hlasky) st.textContent = 'Zatím nezvalidováno';
+    else st.textContent = stav.zastarale ? 'Kód se změnil, zvaliduj znovu' : `Validátor hlásí ${popisHlasek(stav.hlasky)}`;
+    return;
+  }
+  if (m.finale && stav.fKonec) { st.textContent = 'Web je hotový'; st.classList.add('vse'); return; }
+  if (stav.krok === 'tipni') { st.textContent = 'Rozbitý web'; return; }
+  const v = vyhodnot();
+  const n = stav.krok === 'oprav' ? v.n : 0;
+  if (stav.krok === 'zkus') { st.textContent = 'Zkoušíš'; return; }
+  st.textContent = !stav.hotovo && n === v.hledane.length && zapisChyba(v.html) ? 'Zkontroluj zápis' : `Sedí ${n} z ${v.hledane.length}`;
+  st.classList.toggle('vse', stav.hotovo);
+}
+
+/* co ze stránky pozná čtečka a vyhledávač */
+function cteckaHtml(web) {
+  const text = el => esc(el.textContent.replace(/\s+/g, ' ').trim()) || '<i>bez textu</i>';
+  const oddil = (nazev, polozky, kdyzNic) => `<section><h3>${nazev}</h3>${polozky.length ? `<ul>${polozky.join('')}</ul>` : `<p class="nic">${kdyzNic}</p>`}</section>`;
+  const q = s => [...web.querySelectorAll(s)];
+  const OBLASTI = { HEADER: 'horní pruh', NAV: 'menu', MAIN: 'hlavní obsah', SECTION: 'část stránky', ARTICLE: 'samostatný celek', FOOTER: 'patička' };
+  let h = '<p class="ctecka-uvod">Tohle ze stránky pozná čtečka a vyhledávač.</p>';
+  h += oddil('Oblasti', q('header, nav, main, section, article, footer').map(el => `<li>${OBLASTI[el.tagName]}</li>`), 'žádné');
+  h += oddil('Nadpisy', q('h1, h2, h3, h4, h5, h6').map(el => `<li style="margin-left:${(+el.tagName[1] - 1) * 14}px"><b>${el.tagName.toLowerCase()}</b> ${text(el)}</li>`), 'žádný');
+  const p = q('p').length;
+  h += oddil('Odstavce', p ? [`<li>počet: ${p}</li>`] : [], 'žádný');
+  h += oddil('Odkazy', q('a[href]').map(el => `<li>${text(el)}</li>`), 'žádné');
+  h += oddil('Obrázky', q('img').map(el => `<li>${el.getAttribute('alt') ? esc(el.getAttribute('alt')) : '<i>obrázek bez popisu</i>'}</li>`), 'žádné');
+  h += oddil('Seznamy a tabulky', q('ul, ol, table').map(el => `<li>${el.tagName === 'TABLE' ? `tabulka, řádků: ${el.querySelectorAll('tr').length}` : `${el.tagName === 'OL' ? 'číslovaný seznam' : 'seznam'}, položek: ${el.children.length}`}</li>`), 'žádné');
+  return h;
+}
+function validatorHtml() {
+  if (!stav.hlasky) return '<p class="ctecka-uvod">Zmáčkni Zvalidovat.</p>';
+  let h = '<p class="ctecka-uvod">Kontrola ve hře (zjednodušená)</p>';
+  if (!stav.hlasky.length) return h + '<p class="bez-chyb">Document checking completed. No errors or warnings to show.<span>Žádné chyby ani varování.</span></p>';
+  if (stav.zastarale) h += '<p class="stare">Kód se od té doby změnil.</p>';
+  return h + '<ol class="hlasky">' + stav.hlasky.map(x => `<li class="${x.typ === 'warning' ? 'varovani' : ''}"><button type="button" data-radek="${x.radek}"><span class="hl-radek">${x.typ === 'warning' ? 'Warning' : 'Error'} · řádek ${x.radek}</span><span class="hl-en" lang="en">${esc(x.en)}</span><span class="hl-cs">${fmt(x.cs)}</span></button></li>`).join('') + '</ol>';
+}
+
+function legenda() {
+  const m = mise();
+  let h = '';
+  if (!m.kolo && !$('#tezsi').checked) h += '<li><i class="lg lg-cil"></i>cíl: sem prvek patří</li><li><i class="lg lg-sedi"></i>sedí</li>';
+  if ($('#znacky').checked) h += '<li><i class="lg lg-znacka"></i>prvek a jeho značka</li>';
+  $('#legenda').innerHTML = h;
+}
+
+/* ---------- chat ---------- */
+function zpravaHtml(kdo, t, typ) {
+  const l = LIDE[kdo];
+  return `<div class="zprava"><span class="avatar" style="background:${l.barva};color:${l.text}" aria-hidden="true">${l.jmeno[0]}</span><div class="zprava-telo"><p class="zprava-kdo">${l.jmeno} · ${l.role}</p><p class="bublina${typ ? ' ' + typ : ''}">${fmt(t)}</p></div></div>`;
+}
+function napovedaHtml(t, uroven) {
+  if (uroven < 2) return zpravaHtml(VYSVETLUJE, t);
+  const l = LIDE[VYSVETLUJE];
+  return `<div class="zprava"><span class="avatar" style="background:${l.barva};color:${l.text}" aria-hidden="true">${l.jmeno[0]}</span><div class="zprava-telo"><p class="zprava-kdo">${l.jmeno} · ${l.role}</p><div class="bublina">Tady je řešení. Opiš ho a zkus pochopit proč.<pre>${esc(t)}</pre></div></div></div>`;
+}
+const sysHtml = t => `<p class="sys">${esc(t)}</p>`;
+function anketaHtml(m) {
+  const a = m.anketa, tip = stav.tip;
+  let h = `<div class="karta-chat${tip == null ? ' aktivni' : ''}" role="group" aria-label="Anketa">`;
+  h += `<p class="karta-popis">Anketa od ${LIDE.H.od} · ${tip == null ? 'hlasuj jako první' : 'hlasovali 4 z 5'}</p>`;
+  h += `<p class="otazka">${fmt(a.otazka)}</p>`;
+  a.volby.forEach((v, i) => {
+    const hlasujici = [];
+    if (tip === i) hlasujici.push('ty');
+    Object.keys(a.hlasy).forEach(k => { if (a.hlasy[k] === i) hlasujici.push(LIDE[k].jmeno); });
+    const cls = tip == null ? '' : (i === a.ok ? ' spravne' : '') + (i === tip ? ' muj' : '');
+    const stitky = tip == null ? '' : `<span class="stitky">${i === a.ok ? '<span class="stitek spr">správně</span>' : ''}${i === tip ? '<span class="stitek">tvůj tip</span>' : ''}</span>`;
+    const hlasy = tip == null ? '' : `<span class="volba-hlasy">${hlasu(hlasujici.length)}${hlasujici.length ? ' · ' + hlasujici.join(', ') : ''}</span>`;
+    h += `<button type="button" class="volba${cls}" data-volba="${i}"${tip != null ? ' disabled' : ''}><span class="volba-pismeno" aria-hidden="true">${PISMENA[i]}</span>${PICS[v.pic]}<span class="volba-text"><b>${fmt(v.t)}</b>${hlasy}${stitky}</span></button>`;
+  });
+  return h + '</div>';
+}
+function zkusHtml(m, aktivni) {
+  let h = `<div class="karta-chat${aktivni ? ' aktivni' : ''}" role="group" aria-label="Zkus si to naklikat">`;
+  m.zkus.radky.forEach((rad, ri) => {
+    const v = stav.zkus[ri];
+    h += `<div class="radek"><p class="radek-popis">${fmt(rad.popis)}</p><div class="cipy">` +
+      rad.volby.map((o, vi) => `<button type="button" class="cip" data-r="${ri}" data-v="${vi}" aria-pressed="${v === vi}"${aktivni ? '' : ' disabled'}>${esc(o.t)}</button>`).join('') +
+      `</div><p class="cip-pozn">${v != null ? fmt(rad.volby[v].pozn) : ''}</p></div>`;
+  });
+  const sloty = slotyNahledu();
+  h += `<pre class="zkus-kod" aria-label="Kód podle vybraných značek">${m.kod.filter(c => c.pis).map(c => barvy(sloty[c.pis])).join('\n')}</pre>`;
+  return h + '</div>';
+}
+function ukolHtml(m) {
+  const nej = postup.hvezdy[m.id] || 0;
+  return `<div class="ukol"><p class="ukol-nazev">${esc(nazevPolozky(m))}</p><p>${fmt(m.ukol)}</p>${nej ? `<p style="font-size:13px;font-weight:600">Tvůj nejlepší výsledek: ${nej} ze 3 hvězd</p>` : ''}</div>`;
+}
+const akceHtml = (id, t) => `<div class="akce"><button type="button" class="tl-hlavni tl-dal" id="${id}">${esc(t)}</button></div>`;
+const liveHtml = () => `<div id="filip-live">${zpravaHtml(VYSVETLUJE, stav.live.t, stav.live.typ)}</div>`;
+const dalsiPopis = () => stav.id === 'K3' ? 'Do finále' : 'Pokračovat';
+
+let chatNahoru = true, chatMinule = [], chatNove = null;
+function renderChat(drzet) {
+  const m = mise();
+  const p = [];
+  if (m.finale) {
+    FINALE.uvod.forEach(z => p.push(z.sys ? sysHtml(z.sys) : zpravaHtml(z.kdo, z.t)));
+    p.push(ukolHtml(m));
+    p.push(`<div class="karta-chat"><p class="karta-popis">Pruhy</p><ol class="pruhy">${FINALE.pruhy.map((x, i) => { const hotovy = stav.fHotove.includes(i), ted = i === stav.pruh && !stav.fKonec; return `<li class="${hotovy ? 'hotovo' : ted ? 'ted' : ''}"><span>${i + 1}. ${esc(x.nazev)}</span><span>${hotovy ? 'sedí' : ted ? 'teď' : 'zamčeno'}</span></li>`; }).join('')}</ol></div>`);
+    const karty = HOTOVE_V_HRE.filter(x => x !== 'F' && postup.hvezdy[x]).map(polozka);
+    p.push(`<details class="tahak-mini"><summary>Tahák</summary>${karty.length ? `<ul>${karty.map(x => `<li><code>${esc(x.karta.znacka)}</code> · ${fmt(x.karta.preklad)}</li>`).join('')}</ul>` : '<p style="margin:8px 0 0;font-size:13.5px">Karty do taháku dostaneš za splněné mise.</p>'}</details>`);
+    stav.fHotove.forEach(i => p.push(zpravaHtml(VYSVETLUJE, `${FINALE.pruhy[i].nazev} sedí.${i < FINALE.pruhy.length - 1 ? ` Další pruh: ${FINALE.pruhy[i + 1].nazev.toLowerCase()}.` : ''}`, 'ok')));
+    if (stav.fKonec) p.push(zpravaHtml(FINALE.konec.kdo, FINALE.konec.t), akceHtml('k-vysledek', 'Ukázat výsledek'));
+    else { napovedyText(m).slice(0, stav.napovedy).forEach((t, i) => p.push(napovedaHtml(t, i))); p.push(liveHtml()); }
+  } else {
+  p.push(sysHtml(`Den ${m.den}`));
+  (m.uvod || []).forEach(z => p.push(z.sys ? sysHtml(z.sys) : zpravaHtml(z.kdo, z.t)));
+  p.push(zpravaHtml(m.kdo, m.zprava));
+  p.push(ukolHtml(m));
+  if (m.kolo) {
+    p.push(zpravaHtml(VYSVETLUJE, m.pouceni));
+    napovedyText(m).slice(0, stav.napovedy).forEach((t, i) => p.push(napovedaHtml(t, i)));
+    if (stav.hotovo) p.push(zpravaHtml(m.reakce.kdo, m.reakce.t), akceHtml('k-dalsi', dalsiPopis()));
+    else p.push(liveHtml());
+  } else {
+    if (stav.krok === 'oprav') {
+      p.push(zpravaHtml(VYSVETLUJE, 'Teď to napiš do `index.html` na zvýrazněné místo.'));
+      napovedyText(m).slice(0, stav.napovedy).forEach((t, i) => p.push(napovedaHtml(t, i)));
+      if (stav.hotovo) p.push(zpravaHtml(m.reakce.kdo, m.reakce.t), akceHtml('k-dalsi', dalsiPopis()));
+      else p.push(liveHtml());
+    }
+  }
+  }
+  const box = $('#chat');
+  const nahore = box.scrollTop;
+  box.innerHTML = p.join('');
+  box.scrollTop = nahore;
+  const deti = [...box.children], html = deti.map(x => x.outerHTML);
+  const vBoxu = el => el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+  const max = box.scrollHeight - box.clientHeight;
+  const vlastniPosuv = getComputedStyle(box).overflowY !== 'visible';
+  const hrana = vlastniPosuv ? box.getBoundingClientRect().top : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky')) || 0);
+  if (chatNahoru) { chatNahoru = false; chatNove = deti[0] || null; box.scrollTop = 0; }
+  else if (drzet) box.scrollTop = Math.min(nahore, max);
+  else {
+    const jeKarta = h => !!h && h.startsWith('<div class="karta-chat');
+    chatNove = deti.find((el, i) => html[i] !== chatMinule[i] && !(jeKarta(html[i]) && jeKarta(chatMinule[i])) && el.getBoundingClientRect().top >= hrana - 1) || null;
+    box.scrollTop = chatNove ? Math.max(nahore, Math.min(max, vBoxu(chatNove) - 12)) : Math.min(nahore, max);
+  }
+  chatMinule = html;
+  $('#chat-info').textContent = m.finale ? '5 lidí · den otevřených dveří' : `5 lidí · den ${m.den}`;
+}
+/* pracovní panel: anketa v kroku Tipni si, čipy v kroku Zkus */
+function renderPrace() {
+  const m = mise();
+  if (m.finale || m.kolo || stav.krok === 'oprav') { $('#prace').innerHTML = ''; return; }
+  const p = [`<div class="jen-uzke">${ukolHtml(m)}</div>`];
+  if (stav.krok === 'tipni') {
+    p.push(anketaHtml(m));
+    if (stav.tip != null) p.push(`<div class="po-tipu">${zpravaHtml(VYSVETLUJE, m.anketa.vysvetleni)}</div>`, akceHtml('na-zkus', 'Jdu to vyzkoušet'));
+  } else {
+    p.push(zpravaHtml(VYSVETLUJE, 'Nejdřív si to naklikej. Nic nerozbiješ.'), zkusHtml(m, true), akceHtml('na-oprav', 'Mám to, jdu psát'));
+  }
+  $('#prace').innerHTML = p.join('');
+  $('#prace-panel').setAttribute('aria-label', stav.krok === 'tipni' ? 'Anketa' : 'Zkus si to naklikat');
+}
+function rekni(t, typ) {
+  stav.live = { t, typ: typ || '' };
+  const el = $('#filip-live');
+  if (el) el.innerHTML = zpravaHtml(VYSVETLUJE, t, typ);
+  filipVKodu();
+}
+function filipVKodu() {
+  const k = document.querySelector('.filip-v-kodu');
+  if (!k) return;
+  k.className = 'filip-v-kodu' + (stav.live.typ ? ' ' + stav.live.typ : '');
+  k.innerHTML = `<b>${LIDE[VYSVETLUJE].jmeno}:</b> ` + fmt(stav.live.t);
+}
+
+/* ---------- tablet a mobil ---------- */
+function nastavPanel(p) {
+  const g = $('.hra-mrizka');
+  g.classList.toggle('panel-chat', p === 'chat');
+  g.classList.toggle('panel-prace', p === 'prace');
+  document.querySelectorAll('.prepinac-panelu button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.panel === p)));
+}
+function posunChat() {
+  const posledni = $('#chat').lastElementChild;
+  posunNa(chatNove && chatNove.isConnected ? chatNove : posledni, posledni);
+}
+// na tabletu a mobilu ukáže pracovní panel od začátku, v kroku Oprav místo na psaní
+function ukazPraci() {
+  if (!UZKE.matches) return;
+  const ta = $('#editor textarea');
+  if (ta && !ta.disabled && ta.offsetParent) ta.closest('.blok-edit').scrollIntoView({ block: 'start' });
+  else if (MOBIL.matches) { const panel = [...document.querySelectorAll('.prace, .editor')].find(el => el.offsetParent); if (panel) panel.scrollIntoView({ block: 'start' }); }
+  else window.scrollTo(0, 0);
+}
+function posunNa(od, posledni) {
+  if (!UZKE.matches || !od || !posledni) return;
+  const chovani = KLID.matches ? 'auto' : 'smooth';
+  const misto = window.innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky')) || 0) - 80;
+  if (posledni.getBoundingClientRect().bottom - od.getBoundingClientRect().top <= misto) posledni.scrollIntoView({ block: 'end', behavior: chovani });
+  else od.scrollIntoView({ block: 'start', behavior: chovani });
+}
+function vyskaNahledu() {
+  document.documentElement.style.setProperty('--sticky', MOBIL.matches && !$('#hra').hidden ? $('.nahled').offsetHeight + 'px' : '0px');
+}
+
+/* ---------- editor ---------- */
+const barvy = radek => esc(radek).replace(/(&lt;\/?[a-z0-9!]+|&gt;)/gi, '<span class="sel">$1</span>').replace(/ ([a-z]+)=(&quot;.*?&quot;)/g, ' <span class="ha">$1=</span><span class="hv">$2</span>');
+const zamcene = (text, cislo) => text.split('\n').map((x, i) => `<div class="zl">${cislo ? `<span class="cislo" aria-hidden="true">${cislo + i}</span>` : ''}<span>${barvy(x) || ' '}</span></div>`).join('');
+
+function renderEditor() {
+  const m = mise();
+  const zamek = !m.kolo && stav.krok !== 'oprav';
+  const sloty = m.kolo || stav.krok !== 'zkus' ? (zamek ? vychozi(m) : stav.sloty) : slotyNahledu();
+  const posledniSlot = m.kod.filter(c => c.pis).pop();
+  const piseSe = !zamek && !stav.hotovo;
+  let h = `<p class="ed-popis">Celý index.html. Píšeš jen do zvýrazněného místa.</p><div class="soubor${m.kolo ? ' cislovany' : ''}">`;
+  const hlava = SOUBOR_PRED.join('\n');
+  if (m.kolo) h += zamcene(hlava, 1);
+  else h += `<details class="sbaleny"><summary><span class="sel">&lt;head&gt;</span> …</summary>${zamcene(SOUBOR_PRED.slice(0, -1).join('\n'))}</details>${zamcene('<body>')}`;
+  let cislo = SOUBOR_PRED.length + 1;
+  m.kod.forEach(c => {
+    if (c.skryt) return;
+    if (c.pis) {
+      const hodnota = sloty[c.pis];
+      const rows = Math.max(1, c.reseni.split('\n').length, hodnota.split('\n').length);
+      h += `<div class="blok-edit"><div class="blok-hlava"><label for="ta-${c.pis}">${esc(c.popis)}</label>${piseSe ? '<span class="sem">sem piš</span>' : ''}</div>`;
+      h += `<div class="pole-kodu">${m.kolo ? '<pre class="cisla" aria-hidden="true"></pre>' : ''}<textarea id="ta-${c.pis}" data-slot="${c.pis}" data-od="${cislo}" rows="${rows}" data-min="${rows}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"${zamek || stav.hotovo ? (zamek ? ' disabled' : ' readonly') : ''}></textarea></div>`;
+      h += `<div class="naseptavac" data-slot="${c.pis}" aria-label="Návrhy"></div></div>`;
+      if (c === posledniSlot) {
+        h += `<div class="znaky" role="group" aria-label="Vložit znak">${['<', '/', '>'].map(z => `<button type="button" data-znak="${esc(z)}">${esc(z)}</button>`).join('')}</div>`;
+        if (piseSe) h += '<p class="filip-v-kodu" aria-live="polite"></p>';
+      }
+      cislo += hodnota.split('\n').length;
+    } else if (c.sbalit) {
+      const pocet = c.zamek.split('\n').length;
+      h += `<details class="sbaleny"><summary>… ${esc(c.sbalit)}${m.kolo ? ` (řádky ${cislo}–${cislo + pocet - 1})` : ''}</summary>${zamcene(c.zamek, m.kolo ? cislo : 0)}</details>`;
+      if (m.kolo) cislo += pocet;
+    } else {
+      h += zamcene(c.zamek, m.kolo ? cislo : 0);
+      cislo += c.zamek.split('\n').length;
+    }
+  });
+  h += m.kolo ? `<div id="paticka-kodu">${zamcene(patickaRadky(m), cislo)}</div>` : zamcene(patickaRadky(m));
+  h += '</div>';
+  $('#editor').innerHTML = h;
+  filipVKodu();
+  if (hlidacSirky) hlidacSirky.disconnect();
+  $('.hra-mrizka').classList.toggle('s-kolem', !!m.kolo);
+  document.querySelectorAll('#editor textarea').forEach(ta => {
+    ta.value = sloty[ta.dataset.slot];
+    cisluj(ta);
+    if (hlidacSirky) hlidacSirky.observe(ta);
+    let posledni = null;
+    ta.addEventListener('input', () => {
+      stav.sloty[ta.dataset.slot] = ta.value;
+      cisluj(ta);
+      naseptej(ta);
+      poZmene();
+    });
+    ['keyup', 'click', 'focus'].forEach(ev => ta.addEventListener(ev, () => { posledni = ta; aktivniPole = ta; naseptej(ta); }));
+    ta.addEventListener('blur', () => setTimeout(() => {
+      const a = document.activeElement;
+      if (!(a && a.closest && a.closest('.naseptavac'))) { const box = document.querySelector(`.naseptavac[data-slot="${ta.dataset.slot}"]`); if (box) box.innerHTML = ''; }
+    }, 150));
+  });
+  aktivniPole = document.querySelector('#editor textarea');
+  renderKroky();
+}
+let aktivniPole = null;
+/* výška pole podle obsahu; u číslovaného pole dostane každé číslo výšku svého (zalomeného) řádku */
+function cisluj(ta) {
+  const cs = getComputedStyle(ta);
+  const sirka = ta.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  if (sirka <= 0) return;
+  const radkyPole = ta.value.split('\n');
+  const zrcadlo = document.createElement('div');
+  zrcadlo.style.cssText = `position:absolute;visibility:hidden;top:0;left:0;white-space:pre-wrap;overflow-wrap:break-word;width:${sirka}px;font-family:${cs.fontFamily};font-size:${cs.fontSize};line-height:${cs.lineHeight}`;
+  radkyPole.concat(Array(Math.max(0, +ta.dataset.min - radkyPole.length)).fill('')).forEach(x => { const d = document.createElement('div'); d.textContent = x || '\u00a0'; zrcadlo.appendChild(d); });
+  document.body.appendChild(zrcadlo);
+  ta.style.height = (zrcadlo.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 2) + 'px';
+  const cisla = ta.parentElement.querySelector('.cisla');
+  if (cisla) {
+    const od = +ta.dataset.od;
+    cisla.innerHTML = radkyPole.map((x, i) => `<div style="height:${zrcadlo.children[i].offsetHeight}px">${od + i}</div>`).join('');
+    const po = $('#paticka-kodu');
+    if (po) po.innerHTML = zamcene(patickaRadky(mise()), od + radkyPole.length);
+  }
+  zrcadlo.remove();
+}
+const hlidacSirky = 'ResizeObserver' in window ? new ResizeObserver(z => z.forEach(x => requestAnimationFrame(() => { if (x.target.isConnected) cisluj(x.target); }))) : null;
+function naseptej(ta) {
+  const box = document.querySelector(`.naseptavac[data-slot="${ta.dataset.slot}"]`);
+  if (!box) return;
+  const znacky = mise().napoveda || [];
+  const pred = ta.value.slice(0, ta.selectionStart);
+  const m = pred.match(/<(\/?)([a-z0-9]*)$/i);
+  let navrhy = [];
+  if (m && !ta.disabled && !ta.readOnly && !$('#tezsi').checked) navrhy = znacky.filter(z => z.startsWith(m[2].toLowerCase()));
+  box.innerHTML = navrhy.map(z => `<button type="button" data-doplnit="${z.slice(m[2].length)}&gt;">${m[1] ? '&lt;/' : '&lt;'}${z}&gt;</button>`).join('');
+}
+function vloz(ta, text) {
+  const od = ta.selectionStart, do_ = ta.selectionEnd;
+  ta.value = ta.value.slice(0, od) + text + ta.value.slice(do_);
+  ta.focus();
+  ta.setSelectionRange(od + text.length, od + text.length);
+  ta.dispatchEvent(new Event('input'));
+}
+function naRadek(cislo) {
+  const ta = $('#editor textarea');
+  if (!ta) return;
+  if (UZKE.matches) nastavPanel('prace');
+  const rad = ta.value.split('\n');
+  const i = Math.min(rad.length - 1, Math.max(0, cislo - +ta.dataset.od));
+  const od = rad.slice(0, i).join('\n').length + (i ? 1 : 0);
+  ta.focus({ preventScroll: true });
+  ta.setSelectionRange(od, od + rad[i].length);
+  ta.scrollIntoView({ block: 'center' });
+}
+
+/* ---------- lišta mise ---------- */
+const CO_TED = {
+  tipni: 'Hlasuj v anketě, co se stane. Špatný tip nevadí.',
+  zkus: 'Klikej na hodnoty a sleduj náhled.',
+  oprav: 'Dopiš značky do zvýrazněného místa, ať prvky sednou na čárkované obrysy.',
+  hotovo: 'Hotovo. Pokračuj tlačítkem v chatu.'
+};
+function renderKroky() {
+  const m = mise();
+  let faze, nazev, kroky, co;
+  if (m.finale) {
+    faze = stav.fKonec ? 'hotovo' : 'finale';
+    nazev = '<span class="ml-cislo">Finále</span> Den otevřených dveří';
+    const n = FINALE.pruhy.length;
+    kroky = stav.fKonec ? `<li><span class="krok hotovy"><span class="krok-c" aria-hidden="true">✓</span>Všech ${n} pruhů sedí</span></li>`
+      : `<li><span class="krok" aria-current="step"><span class="krok-c" aria-hidden="true">${stav.pruh + 1}</span>Pruh ${stav.pruh + 1} ze ${n} · ${esc(FINALE.pruhy[stav.pruh].nazev)}</span></li>`;
+    co = stav.fKonec ? 'Web je hotový. Výsledek najdeš v chatu.' : FINALE.pruhy[stav.pruh].zadani;
+  } else if (m.kolo) {
+    faze = stav.hotovo ? 'hotovo' : 'kolo';
+    nazev = `<span class="ml-cislo">${m.id}</span> ${esc(m.nazev)}`;
+    const t = stav.hotovo ? 'Bez chyb' : !stav.hlasky ? 'Zvaliduj' : stav.zastarale ? 'Zvaliduj znovu' : `Validátor hlásí ${popisHlasek(stav.hlasky)}`;
+    kroky = `<li><span class="krok${stav.hotovo ? ' hotovy' : ''}"${stav.hotovo ? '' : ' aria-current="step"'}><span class="krok-c" aria-hidden="true">${stav.hotovo ? '✓' : '!'}</span>${esc(t)}</span></li>`;
+    co = stav.hotovo ? CO_TED.hotovo : !stav.hlasky ? 'Zmáčkni Zvalidovat pod náhledem.' : stav.zastarale ? 'Zmáčkni Zvalidovat a zkontroluj opravu.' : stav.hlasky.length ? 'Oprav první hlášku a zvaliduj znovu.' : 'Chyby jsou pryč. Ještě udělej, co píše Filip.';
+  } else {
+    faze = stav.hotovo ? 'hotovo' : stav.krok;
+    nazev = `<span class="ml-cislo">Mise ${dve(m.id)}</span> ${esc(m.nazev)}`;
+    const poradi = ['tipni', 'zkus', 'oprav'];
+    kroky = [['tipni', 'Tipni si'], ['zkus', 'Zkus'], ['oprav', 'Oprav']].map(([id, t], i) => {
+      const hotovy = stav.hotovo || poradi.indexOf(stav.krok) > i;
+      const ted = !stav.hotovo && stav.krok === id;
+      return `<li><button type="button" class="krok${hotovy ? ' hotovy' : ''}" data-krok="${id}"${ted ? ' aria-current="step"' : ''}${id !== 'tipni' && stav.tip == null ? ' disabled' : ''}><span class="krok-c" aria-hidden="true">${hotovy ? '✓' : i + 1}</span>${t}</button></li>`;
+    }).join('<li class="krok-sipka" aria-hidden="true"></li>');
+    co = faze === 'oprav' && $('#tezsi').checked ? 'Dopiš značky do zvýrazněného místa.' : CO_TED[faze];
+  }
+  $('#mise-lista').innerHTML = `<p class="ml-nazev">${nazev}</p> <ol class="kroky" aria-label="Kroky mise">${kroky}</ol><p class="ml-co">${fmt(co)}</p>`;
+  $('.hra-mrizka').dataset.faze = faze;
+  $('.hra-mrizka').classList.toggle('s-kolem', !!m.kolo);
+  $('#tl-prace').textContent = faze === 'tipni' ? 'Anketa' : faze === 'zkus' ? 'Zkus' : 'Kód';
+}
+
+/* ---------- horní lišta, mapa, známky ---------- */
+const kapitolaHotova = i => { const p = KAPITOLY[i].polozky.filter(polozka); return p.length > 0 && p.every(id => postup.hvezdy[id]); };
+function renderLista() {
+  const m = mise();
+  $('#odpocet').textContent = m.finale ? 'Dnes jsou dveře otevřené' : `Do otevřených dveří ${dny(m.den)}`;
+  $('#znamky').innerHTML = KAPITOLY.map((k, i) => { const mam = kapitolaHotova(i); return `<span class="znamka${mam ? ' mam' : ''}" style="${mam ? `background:${k.barva}` : ''}" role="img" aria-label="Známka ${k.nazev}: ${mam ? 'získaná' : 'zatím ne'}"></span>`; }).join('') +
+    `<span class="znamka${postup.hvezdy.F ? ' mam zlata' : ''}" role="img" aria-label="Zlatá známka za finále: ${postup.hvezdy.F ? 'získaná' : 'zatím ne'}"></span>`;
+  let mapa = '';
+  KAPITOLY.forEach((k, ki) => {
+    k.polozky.forEach(id => {
+      const p = polozka(id), h = postup.hvezdy[id] || 0;
+      const popis = `${nazevPolozky(p)}${h ? `, ${h} ze 3 hvězd` : ''}`;
+      mapa += `<li><button type="button" data-id="${id}" style="${h ? `background:${k.barva};color:${k.pismo}` : ''}"${id === stav.id ? ' aria-current="step"' : ''}${p ? '' : ' disabled'} aria-label="${esc(popis)}" title="${esc(popis)}">${dve(id)}</button></li>`;
+    });
+    mapa += '<li class="oddel" aria-hidden="true"></li>';
+  });
+  const hf = postup.hvezdy.F || 0;
+  $('#mapa').innerHTML = mapa + `<li><button type="button" data-id="F" style="${hf ? 'background:#E0B000;color:#161616' : ''}"${stav.id === 'F' ? ' aria-current="step"' : ''} aria-label="Finále: Den otevřených dveří${hf ? `, ${hf} ze 3 hvězd` : ''}" title="Finále: Den otevřených dveří">F</button></li>`;
+  $('#tahak-pocet').textContent = HOTOVE_V_HRE.filter(id => id !== 'F' && postup.hvezdy[id]).length;
+  document.querySelector('#pohledy [data-pohled="validator"]').hidden = !m.kolo;
+  const nb = $('#napoveda');
+  nb.hidden = stav.hotovo || (!m.kolo && !m.finale && stav.krok !== 'oprav');
+  nb.disabled = stav.napovedy >= 3;
+  nb.innerHTML = stav.napovedy >= 3 ? 'Víc nápověd není' : (stav.napovedy === 2 ? 'Ukaž řešení' : 'Nápověda') + '<span class="dlouhy"> (−1 hvězda)</span>';
+  $('#zvalidovat').hidden = !m.kolo || stav.hotovo;
+  $('#zkontrolovat').hidden = !m.finale || stav.fKonec;
+  const akt = $('#mapa [aria-current="step"]'), ol = $('#mapa');
+  if (akt && ol.scrollWidth > ol.clientWidth) ol.scrollLeft += akt.getBoundingClientRect().left - ol.getBoundingClientRect().left - (ol.clientWidth - akt.offsetWidth) / 2;
+  legenda();
+}
+function nastavPohled(p) {
+  stav.pohled = p;
+  document.querySelectorAll('#pohledy button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.pohled === p)));
+  ram.scrollTop = 0;
+}
+
+/* ---------- kontrola ---------- */
+let casovac = null;
+function poZmene() {
+  clearTimeout(casovac);
+  if (jeKolo()) {
+    stav.zastarale = !!stav.hlasky;
+    prekresli(); renderKroky();
+    return;
+  }
+  prekresli();
+  if (stav.krok !== 'oprav' || stav.hotovo) return;
+  const m = mise(), v = vyhodnot();
+  const t = m.kod.filter(c => c.pis).map(c => stav.sloty[c.pis]).join('\n');
+  const chyba = zapisChyba(v.html);
+  if (v.dom && !chyba) { m.finale ? pruhHotov() : uspech(); return; }
+  casovac = setTimeout(() => {
+    if (m.kod.every(c => !c.pis || stav.sloty[c.pis] === c.start)) { rekni(LIVE_START.mise); return; }
+    const past = m.past && m.past(t, v.body);
+    if (past || chyba) { rekni(past || chyba, 'chyba'); return; }
+    const bezZnacek = s => holy(s.replace(/<[^>]*>/g, ''));
+    if (m.kod.some(c => c.pis && bezZnacek(stav.sloty[c.pis]) !== bezZnacek(c.reseni))) { rekni('Text nech, jak je. Značky patří kolem něj.', 'chyba'); return; }
+    if (v.n === v.hledane.length) { rekni('Skoro. Něco je ještě navíc nebo jinde, než má být.'); return; }
+    rekni(`Sedí ${v.n} z ${v.hledane.length}. Pokračuj, nebo si řekni o nápovědu.`);
+  }, 700);
+}
+function zvaliduj() {
+  const v = vyhodnot();
+  stav.hlasky = validuj(v.html);
+  stav.zastarale = false;
+  nastavPohled('validator');
+  const chybi = stav.hlasky.length ? null : coChybi(mise(), v.body);
+  if (!stav.hlasky.length && !chybi) { uspech(); return; }
+  prekresli();
+  renderKroky();
+  if (chybi) rekni(`Validátor už nic nehlásí. ${chybi}`, 'chyba');
+  else rekni('Začni první hláškou. Klikni na ni a skočíš na řádek.');
+}
+function uspech() {
+  const m = mise();
+  clearTimeout(casovac);
+  stav.hotovo = true;
+  const hv = hvezdyTed();
+  const kap = kapitolaPolozky(m.id);
+  const predtim = kapitolaHotova(kap);
+  postup.hvezdy[m.id] = Math.max(postup.hvezdy[m.id] || 0, hv);
+  uloz();
+  const novaZnamka = !predtim && kapitolaHotova(kap);
+  renderLista(); renderChat(); renderEditor(); prekresli();
+  nastavPanel('chat'); posunChat();
+  const id = stav.id;
+  setTimeout(() => { if (stav.id === id && stav.hotovo) otevriOkno(oknoUspech(m, hv, novaZnamka ? kap : -1), z => z.querySelector('#o-dalsi').addEventListener('click', dalsi)); }, 450);
+}
+/* ---------- finále ---------- */
+const reseniText = m => { const s = m.kod.filter(c => c.pis); return s.length === 1 ? s[0].reseni : s.map(c => `${c.popis}:\n${c.reseni}`).join('\n\n'); };
+const napovedyText = m => m.napovedy.map(t => t == null ? reseniText(m) : t);
+/* kód stránky ve finále: hotové pruhy zamčené, jeden pruh k psaní, zbytek jako holý text */
+function kodFinale(k) {
+  const P = FINALE.pruhy;
+  if (k >= P.length) return [{ zamek: radky(P.map(p => p.reseni)) }];
+  const kod = [];
+  if (k > 0) kod.push({ sbalit: 'hotové pruhy', zamek: radky(P.slice(0, k).map(p => p.reseni)) });
+  kod.push({ pis: 'a', popis: `pruh ${k + 1}: ${P[k].nazev}`, start: radky(P[k].start), reseni: radky(P[k].reseni) });
+  if (k >= 1 && k <= 3) kod.push({ zamek: '</main>', skryt: true });
+  if (k < P.length - 1) kod.push({ sbalit: 'další pruhy (zatím bez značek)', zamek: radky(P.slice(k + 1).map(p => p.start)) });
+  return kod;
+}
+function nastavPruh(k) {
+  stav.pruh = k;
+  if (k < FINALE.pruhy.length) {
+    FINALE.cile = FINALE.pruhy[k].cile;
+    FINALE.napovedy = FINALE.pruhy[k].napovedy;
+  }
+  FINALE.kod = kodFinale(k);
+  stav.sloty = vychozi(FINALE);
+  stav.napovedy = 0;
+  stav.live = { t: FINALE.pruhy[Math.min(k, FINALE.pruhy.length - 1)].zadani, typ: '' };
+}
+const hvezdyFinale = () => stav.fNapovedyCelkem === 0 ? 3 : stav.fNapovedyCelkem <= 3 ? 2 : 1;
+function pruhHotov() {
+  clearTimeout(casovac);
+  const k = stav.pruh;
+  stav.fHotove.push(k);
+  stav.fNapovedyCelkem += stav.napovedy;
+  if (k < FINALE.pruhy.length - 1) {
+    nastavPruh(k + 1);
+    stav.live = { t: `${FINALE.pruhy[k].nazev} sedí. Další pruh: ${FINALE.pruhy[k + 1].nazev.toLowerCase()}.`, typ: 'ok' };
+    renderChat(); renderEditor(); renderLista(); prekresli();
+    const ta = $('#editor textarea'); if (ta) ta.focus();
+  } else {
+    stav.fKonec = true;
+    stav.hotovo = true;
+    nastavPruh(FINALE.pruhy.length);
+    stav.sloty = {};
+    postup.hvezdy.F = Math.max(postup.hvezdy.F || 0, hvezdyFinale());
+    uloz();
+    renderLista(); renderChat(); renderEditor(); prekresli();
+    nastavPanel('chat'); posunChat();
+    setTimeout(() => { if (stav.id === 'F' && stav.fKonec) oknoFinale(); }, 450);
+  }
+}
+function oknoFinale() {
+  const kod = dokument(FINALE, {});
+  const chyby = validuj(kod);
+  const hv = postup.hvezdy.F || hvezdyFinale();
+  otevriOkno(`<h2 id="okno-nadpis">Brány jsou otevřené</h2>
+<p>Web útulku drží. Dostáváš poslední, zlatou známku.</p>
+<span class="zlata" role="img" aria-label="Zlatá známka">PELECH</span>
+<div class="hv-velke" role="img" aria-label="${hv} ze 3 hvězd">${hvezdyHtml(hv)}</div>
+<div class="pole"><label for="jmeno"><b>Tvoje jméno</b></label><input id="jmeno" type="text" autocomplete="name" value="${esc(postup.jmeno || '')}"></div>
+<p><b>Kontrola ve hře:</b> ${chyby.length ? `validátor hlásí ${popisHlasek(chyby)}` : 'bez chyb a bez varování'}.</p>
+<p><b>Tvůj index.html</b> · zkopíruj ho a vlož do skutečného validátoru.</p>
+<pre class="vysledne-kod" id="vysledny-kod" tabindex="0">${esc(kod)}</pre>
+<p>Skutečný validátor potřebuje internet a hra jeho výsledek neověřuje. Udělej snímek obrazovky s výsledkem a odevzdej ho.</p>
+<div class="okno-tlacitka"><a class="tl-vedlejsi" href="https://validator.w3.org/#validate_by_input" target="_blank" rel="noopener">Otevřít validator.w3.org</a><button type="button" class="tl-vedlejsi" id="kopirovat">Zkopírovat index.html</button><button type="button" class="tl-hlavni" data-zavri>Zavřít</button></div>`, z => {
+    z.querySelector('#jmeno').addEventListener('input', e => { postup.jmeno = e.target.value; uloz(); });
+    z.querySelector('#kopirovat').addEventListener('click', e => {
+      const tl = e.currentTarget;
+      const hotovo = () => { tl.textContent = 'Zkopírováno'; };
+      const zaloha = () => { const r = document.createRange(); r.selectNodeContents(z.querySelector('#vysledny-kod')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); tl.textContent = 'Označeno, zkopíruj Ctrl+C'; };
+      try { navigator.clipboard.writeText(kod).then(hotovo, zaloha); } catch (err) { zaloha(); }
+    });
+  });
+}
+
+function dalsi() {
+  zavriOkno(false);
+  const i = HOTOVE_V_HRE.indexOf(stav.id);
+  if (i < HOTOVE_V_HRE.length - 1) nastavMisi(HOTOVE_V_HRE[i + 1]);
+}
+
+/* ---------- okna ---------- */
+let predchoziFokus = null;
+function otevriOkno(html, poOtevreni) {
+  predchoziFokus = document.activeElement;
+  const misto = $('#okno-misto');
+  misto.innerHTML = `<div class="zaves"><div class="okno" role="dialog" aria-modal="true" aria-labelledby="okno-nadpis">${html}</div></div>`;
+  const zaves = misto.firstElementChild;
+  zaves.addEventListener('click', e => { if (e.target === zaves || e.target.closest('[data-zavri]')) zavriOkno(); });
+  zaves.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { zavriOkno(); return; }
+    if (e.key === 'Tab') {
+      const f = [...zaves.querySelectorAll('button, input, summary')];
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  if (poOtevreni) poOtevreni(zaves);
+  const cil = zaves.querySelector('.tl-hlavni') || zaves.querySelector('button');
+  if (cil) cil.focus();
+}
+function zavriOkno(vratFokus = true) {
+  const misto = $('#okno-misto');
+  if (!misto.firstElementChild) return;
+  misto.innerHTML = '';
+  if (vratFokus && predchoziFokus && predchoziFokus.isConnected) predchoziFokus.focus();
+}
+function kartaHtml(m) {
+  const k = m.karta;
+  return `<div class="karta"><div class="karta-hlava"><code>${esc(k.znacka)}</code><span class="odznak">${esc(k.role)}</span></div><p class="preklad">${fmt(k.preklad)}</p><pre>${esc(k.kod)}</pre><p><b>Kde to potkáš:</b> ${fmt(k.kde)}</p><p class="doma"><b>Na svém webu:</b> ${fmt(k.doma)}</p></div>`;
+}
+function oknoUspech(m, hv, kap) {
+  return `<h2 id="okno-nadpis">${m.kolo ? `${m.id} bez chyb` : `Mise ${dve(m.id)} hotová`}</h2>
+<div class="hv-velke" role="img" aria-label="${hv} ze 3 hvězd">${hvezdyHtml(hv)}</div>
+<p>Do taháku ti přibyla karta:</p>
+${kartaHtml(m)}
+${kap >= 0 ? `<p class="kapitola-hotova"><b>Kapitola ${esc(KAPITOLY[kap].nazev)} je hotová.</b> Dostáváš ${KAPITOLY[kap].znamka} známku.</p>` : ''}
+<div class="okno-tlacitka"><button type="button" class="tl-vedlejsi" data-zavri>Zůstat tady</button><button type="button" class="tl-hlavni tl-dal" id="o-dalsi">${dalsiPopis()}</button></div>`;
+}
+function otevriTahak() {
+  const hotove = HOTOVE_V_HRE.filter(id => id !== 'F' && postup.hvezdy[id]).map(polozka);
+  otevriOkno(`<h2 id="okno-nadpis">Taháček</h2>
+<p>${hotove.length ? `Karty za splněné mise. Hvězdy: ${celkemHvezd()} ze ${HOTOVE_V_HRE.length * 3}.` : 'Zatím tu nic není. Kartu dostaneš za každou splněnou misi.'}</p>
+<div class="tahak-seznam">${hotove.map(kartaHtml).join('')}</div>
+<div class="okno-tlacitka">${hotove.length ? '<button type="button" class="tl-vedlejsi" id="tisk">Vytisknout tahák</button>' : ''}<button type="button" class="tl-hlavni" data-zavri>Zavřít</button></div>`, z => {
+    const t = z.querySelector('#tisk');
+    if (t) t.addEventListener('click', () => window.print());
+  });
+}
+function oknoZnovu() {
+  const co = jeKolo() ? 'tohle kolo' : stav.id === 'F' ? 'finále' : 'tuhle misi';
+  otevriOkno(`<h2 id="okno-nadpis">Začít znovu</h2>
+<p>Začni znovu jen ${co}, nebo celou hru od úvodu.</p>
+<p>Celá hra od úvodu smaže hvězdy i karty v taháku.</p>
+<div class="okno-tlacitka"><button type="button" class="tl-vedlejsi" data-zavri>Zpět</button><button type="button" class="tl-vedlejsi" id="o-cela-hra">Celou hru</button><button type="button" class="tl-hlavni" id="o-mise-znovu">Jen ${co}</button></div>`, z => {
+    z.querySelector('#o-mise-znovu').addEventListener('click', () => { zavriOkno(false); nastavMisi(stav.id); });
+    z.querySelector('#o-cela-hra').addEventListener('click', () => {
+      postup = prazdnyPostup(); uloz(); zavriOkno(false);
+      clearTimeout(casovac);
+      $('#hra').hidden = true; $('#start').hidden = false; renderStart(); vyskaNahledu(); window.scrollTo(0, 0);
+      $('#start-hrat').focus({ preventScroll: true });
+    });
+  });
+}
+function oknoJakSeHraje() {
+  otevriOkno(`<h2 id="okno-nadpis">Jak se hraje</h2>
+<p>Každý den ti tým v chatu pošle úkol. Mise má tři kroky:</p>
+<ol><li><b>Tipni si:</b> hlasuj, co se stane. Špatný tip nevadí.</li><li><b>Zkus:</b> klikej na hodnoty a sleduj náhled.</li><li><b>Oprav:</b> dopiš značky do index.html, ať prvky sednou na čárkované obrysy.</li></ol>
+<p>Když nevíš, pomůže ${LIDE[VYSVETLUJE].jmeno}. Nápověda stojí hvězdu.</p>
+<p>Na konci kapitoly web zkontroluješ validátorem a dostaneš psí známku.</p>
+<div class="okno-tlacitka"><button type="button" class="tl-hlavni" data-zavri>Rozumím</button></div>`);
+}
+
+/* ---------- přepnutí mise ---------- */
+function nastavMisi(id) {
+  clearTimeout(casovac);
+  stav.id = id;
+  const m = mise();
+  Object.assign(stav, { pruh: 0, fHotove: [], fObrysy: {}, fNapovedyCelkem: 0, fKonec: false });
+  if (m.finale) nastavPruh(0);
+  Object.assign(stav, { krok: m.kolo || m.finale ? 'oprav' : 'tipni', tip: null, napovedy: 0, hotovo: false, hlasky: null, zastarale: false, sloty: vychozi(m), zkus: m.kolo || m.finale ? [] : m.zkus.radky.map(() => null), live: m.finale ? stav.live : { t: m.kolo ? LIVE_START.kolo : LIVE_START.mise, typ: '' } });
+  posledniPosun = '';
+  chatNahoru = true;
+  nastavPohled('stranka');
+  nastavPanel(m.finale || m.kolo ? 'chat' : 'prace');
+  $('#hlaska-odkaz').textContent = '';
+  renderLista(); renderChat(); renderPrace(); renderEditor(); prekresli();
+  window.scrollTo(0, 0);
+}
+function zmenKrok(k) {
+  stav.krok = k;
+  nastavPanel('prace');
+  renderChat(); renderPrace(); renderEditor(); renderLista();
+  poZmene();
+  ukazPraci();
+  if (k === 'oprav') { const ta = $('#editor textarea'); if (ta && !ta.readOnly) { ta.focus({ preventScroll: UZKE.matches }); ta.setSelectionRange(0, 0); } }
+}
+
+/* ---------- úvodní obrazovka ---------- */
+function renderStart() {
+  const uvod = MISE[1].uvod;
+  $('#start-chat').innerHTML = uvod.map(z => z.sys ? sysHtml(z.sys) : zpravaHtml(z.kdo, z.t)).join('') + '<div class="akce"><button type="button" class="tl-hlavni tl-dal" id="start-hrat">Otevřít web útulku</button><button type="button" class="tl-vedlejsi" id="start-jak">Jak se hraje</button></div>';
+  $('#start-znamky').innerHTML = KAPITOLY.map((k, i) => `<div class="cesta-paska"${i === 0 ? ` style="border:2px solid #161616;background:${k.barva};color:#161616;box-shadow:4px 4px 0 #161616"` : ''}><div><b>${esc(k.nazev)}</b><span>${i + 1}. hodina</span></div><i style="background:${i === 0 ? '#F3EEE4' : k.barva}"></i></div>`).join('') + '<div class="cesta-paska" style="background:#161616;color:#F3EEE4;border:2px solid #161616"><div><b>Finále</b><span>4. hodina · zlatá známka</span></div></div>';
+  $('#start-hrat').addEventListener('click', () => { postup.start = true; uloz(); $('#start').hidden = true; $('#hra').hidden = false; spustHru(); });
+  $('#start-jak').addEventListener('click', oknoJakSeHraje);
+}
+function spustHru() {
+  nastavMisi(HOTOVE_V_HRE.find(id => !postup.hvezdy[id]) || HOTOVE_V_HRE[HOTOVE_V_HRE.length - 1]);
+}
+
+/* ---------- události ---------- */
+$('#mapa').addEventListener('click', e => { const t = e.target.closest('button[data-id]'); if (!t || t.disabled) return; nastavMisi(/^\d+$/.test(t.dataset.id) ? +t.dataset.id : t.dataset.id); });
+$('#tahak-btn').addEventListener('click', otevriTahak);
+$('#znovu-btn').addEventListener('click', oknoZnovu);
+$('#tezsi').addEventListener('change', () => { legenda(); renderKroky(); prekresli(); });
+$('#znacky').addEventListener('change', () => { legenda(); prekresli(); });
+$('#pohledy').addEventListener('click', e => { const t = e.target.closest('button[data-pohled]'); if (!t) return; nastavPohled(t.dataset.pohled); prekresli(); });
+$('#validator').addEventListener('click', e => { const t = e.target.closest('button[data-radek]'); if (t) naRadek(+t.dataset.radek); });
+$('#zvalidovat').addEventListener('click', zvaliduj);
+$('#zkontrolovat').addEventListener('click', () => {
+  const v = vyhodnot(), chyba = zapisChyba(v.html);
+  if (v.dom && !chyba) { pruhHotov(); return; }
+  if (!$('#tezsi').checked) stav.fObrysy[stav.pruh] = true;
+  prekresli();
+  rekni(chyba || ($('#tezsi').checked ? 'Ještě to nesedí. V těžší verzi obrysy neukazuju.' : 'Ještě to nesedí. Čárkované obrysy ukazují, kam mají prvky dojet.'), chyba ? 'chyba' : '');
+});
+$('#mise-lista').addEventListener('click', e => {
+  const t = e.target.closest('button[data-krok]');
+  if (t && !t.disabled && !jeKolo()) zmenKrok(t.dataset.krok);
+});
+$('#napoveda').addEventListener('click', () => {
+  stav.napovedy = Math.min(3, stav.napovedy + 1);
+  renderChat(); renderLista();
+  if (UZKE.matches) { nastavPanel('chat'); posunChat(); return; }
+  const nb = $('#napoveda'); if (!nb.disabled) nb.focus();
+});
+const naKlik = e => {
+  const volba = e.target.closest('.volba');
+  if (volba && !volba.disabled) {
+    stav.tip = +volba.dataset.volba;
+    renderPrace(); renderKroky();
+    const t = $('#na-zkus'); if (t) t.focus({ preventScroll: true });
+    posunNa($('#prace .po-tipu'), $('#prace').lastElementChild);
+    return;
+  }
+  const cip = e.target.closest('.cip');
+  if (cip && !cip.disabled) {
+    const ri = +cip.dataset.r, vi = +cip.dataset.v;
+    stav.zkus[ri] = vi;
+    renderPrace();
+    const zpet = document.querySelector(`.cip[data-r="${ri}"][data-v="${vi}"]`); if (zpet) zpet.focus({ preventScroll: true });
+    renderEditor(); prekresli();
+    return;
+  }
+  if (e.target.closest('#na-zkus')) { zmenKrok('zkus'); return; }
+  if (e.target.closest('#na-oprav')) { zmenKrok('oprav'); return; }
+  if (e.target.closest('#k-dalsi')) dalsi();
+  if (e.target.closest('#k-vysledek')) oknoFinale();
+};
+$('#chat').addEventListener('click', naKlik);
+$('#prace').addEventListener('click', naKlik);
+/* ovládání nesmí vzít editoru fokus */
+$('#editor').addEventListener('mousedown', e => { if (e.target.closest('.naseptavac, .znaky')) e.preventDefault(); });
+$('#editor').addEventListener('click', e => {
+  const d = e.target.closest('button[data-doplnit]');
+  if (d) { vloz($('#ta-' + d.parentElement.dataset.slot), d.dataset.doplnit); return; }
+  const z = e.target.closest('button[data-znak]');
+  if (z && aktivniPole && !aktivniPole.disabled && !aktivniPole.readOnly) vloz(aktivniPole, z.dataset.znak);
+});
+$('.ovladani').addEventListener('mousedown', e => { if (e.target.closest('button, label')) e.preventDefault(); });
+document.querySelector('.prepinac-panelu').addEventListener('click', e => {
+  const t = e.target.closest('button[data-panel]'); if (!t) return;
+  nastavPanel(t.dataset.panel);
+  if (t.dataset.panel === 'chat') posunChat(); else ukazPraci();
+});
+let rafId = 0;
+const naplanuj = () => { cancelAnimationFrame(rafId); rafId = requestAnimationFrame(() => { if (!$('#hra').hidden) { prekresli(); vyskaNahledu(); } }); };
+if ('ResizeObserver' in window) new ResizeObserver(naplanuj).observe($('.nahled'));
+else window.addEventListener('resize', naplanuj);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(naplanuj);
+
+/* pro testy: jen čtení dat a kontrol */
+window.__utulek = { MISE, KOLA, FINALE, PORADI, HOTOVE_V_HRE, dokument, vzor, vychozi, kodFinale, validuj, zapisChyba, coChybi, bezpecneBody, stejneDom };
+
+/* ---------- start ---------- */
+renderStart();
+if (postup.start) { $('#hra').hidden = false; spustHru(); }
+else $('#start').hidden = false;
+})();
+</script>
+</body>
+</html>

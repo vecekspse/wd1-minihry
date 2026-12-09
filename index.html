@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minihry – tutoriály pro webdesign</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --papir: #FBF8F1;
+  --cerna: #161616;
+}
+body {
+  background: var(--papir);
+  color: var(--cerna);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+h1 {
+  font-size: 40px;
+  line-height: 1.15;
+}
+.uvod {
+  margin-top: 8px;
+  margin-bottom: 32px;
+}
+.karty {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.karta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 2px solid var(--cerna);
+  box-shadow: 6px 6px 0 var(--cerna);
+  padding: 24px;
+  color: inherit;
+  text-decoration: none;
+}
+.karta:hover,
+.karta:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--cerna);
+}
+.karta:focus-visible {
+  outline: 3px solid var(--cerna);
+  outline-offset: 4px;
+}
+.tema {
+  font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 28px;
+  font-weight: 700;
+}
+.hra {
+  font-weight: 700;
+}
+.popis {
+  flex: 1;
+}
+.jdi {
+  font-weight: 700;
+}
+@media (max-width: 899px) {
+  .karty {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    font-size: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .karta:hover,
+  .karta:focus-visible {
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Minihry</h1>
+  <p class="uvod">Čtyři tutoriály k webdesignu. Hraj je v tomto pořadí.</p>
+  <div class="karty">
+    <a class="karta" href="html/">
+      <span class="tema">HTML</span>
+      <span class="hra">Útulek Pelech</span>
+      <span class="popis">Pomocí značek postavíš web útulku.</span>
+      <span class="jdi">Hrát →</span>
+    </a>
+    <a class="karta" href="css/">
+      <span class="tema">CSS</span>
+      <span class="hra">Bublina</span>
+      <span class="popis">Písmo, barvy, krabice a pozadí pro web stánku s bubble tea.</span>
+      <span class="jdi">Hrát →</span>
+    </a>
+    <a class="karta" href="flex/">
+      <span class="tema">Flexbox</span>
+      <span class="hra">FlexFix ŠUM</span>
+      <span class="popis">Rozmístíš prvky v řadě i ve sloupci na webu festivalu.</span>
+      <span class="jdi">Hrát →</span>
+    </a>
+    <a class="karta" href="selektory/">
+      <span class="tema">Selektory</span>
+      <span class="hra">Trefa</span>
+      <span class="popis">Napíšeš selektory, aby styl na webu turnaje trefil jen to, co má.</span>
+      <span class="jdi">Hrát →</span>
+    </a>
+  </div>
+</main>
+</body>
+</html>
