@@ -273,11 +273,11 @@ code{font-size:.92em}
 .blok-edit .naseptavac{margin-left:0}
 .blok-edit > .zl:first-of-type{margin-top:2px}
 .zavorka{font-family:var(--mono);font-size:15px}
-/* zaměřovač: trefa, navíc a cíl */
+/* zaměřovač: trefa, vedle a cíl */
 .trefa,.navic{position:absolute;border-radius:4px}
 .trefa{box-shadow:0 0 0 3px var(--akcent),0 0 0 5px var(--tma)}
 .navic{box-shadow:0 0 0 3px var(--chyba),0 0 0 5px #FFFFFF}
-.navic::after{content:"navíc";position:absolute;top:-12px;right:-6px;background:var(--chyba);color:#FFFFFF;font:700 12px/1.4 var(--sans);padding:0 6px;border-radius:999px}
+.navic::after{content:"vedle";position:absolute;top:-12px;right:-6px;background:var(--chyba);color:#FFFFFF;font:700 12px/1.4 var(--sans);padding:0 6px;border-radius:999px}
 .lg-trefa{box-shadow:inset 0 0 0 3px var(--akcent),inset 0 0 0 5px var(--tma)}
 .lg-navic{box-shadow:inset 0 0 0 3px var(--chyba)}
 .role.trefa-tree{border-color:var(--akcent);color:#16161A;background:var(--akcent)}
@@ -1294,7 +1294,7 @@ function prekresli() {
   }
   const st = $('#stav');
   const pred = !jeFinale() && stav.krok === 'tipni';
-  st.textContent = pred ? 'Před úkolem' : `Sedí ${v.n} z ${v.y}` + (z && z.navic.length ? ` · navíc ${z.navic.length}` : '');
+  st.textContent = pred ? 'Před úkolem' : `Sedí ${v.n} z ${v.y}` + (z && z.navic.length ? ` · vedle ${z.navic.length}` : '');
   st.classList.toggle('vse', !pred && v.vse);
   kresliLupu(sk);
   $('#mysi-prepinac').hidden = !(hoverJde() && (jeFinale() || stav.krok !== 'tipni'));
@@ -1315,7 +1315,7 @@ function sirkaPosuvniku() {
 }
 function legenda(obrysy, z) {
   let h = obrysy ? '<li><i class="lg lg-cil"></i>cíl</li><li><i class="lg lg-sedi"></i>sedí</li>' : '';
-  if (z) h += '<li><i class="lg lg-trefa"></i>trefa tvého selektoru</li><li><i class="lg lg-navic"></i>navíc</li>';
+  if (z) h += '<li><i class="lg lg-trefa"></i>trefa tvého selektoru</li><li><i class="lg lg-navic"></i>vedle</li>';
   $('#legenda').innerHTML = h;
 }
 
@@ -1634,12 +1634,12 @@ function vyrezHtml() {
   const ukaz = new Set(vyrez.map(id => web.querySelector(`[data-t="${id}"]`)).filter(Boolean));
   const cesta = new Set();
   ukaz.forEach(el => { for (let e = el.parentElement; e && e !== web && e.tagName !== 'MAIN'; e = e.parentElement) cesta.add(e); });
-  const stitek = el => trefene.has(el) ? stitekStrom(cile.has(el) ? 'trefa' : 'navíc', !cile.has(el)) : '';
+  const stitek = el => trefene.has(el) ? stitekStrom(cile.has(el) ? 'trefa' : 'vedle', !cile.has(el)) : '';
   /* u sbaleného kusu se trefy uvnitř jen spočítají */
   const uvnitr = els => {
     const n = els.flatMap(e => [e, ...e.querySelectorAll('*')]).filter(e => trefene.has(e));
     const tr = n.filter(e => cile.has(e)).length, nv = n.length - tr;
-    return (tr ? stitekStrom(`trefa ${tr}×`) : '') + (nv ? stitekStrom(`navíc ${nv}×`, true) : '');
+    return (tr ? stitekStrom(`trefa ${tr}×`) : '') + (nv ? stitekStrom(`vedle ${nv}×`, true) : '');
   };
   const radek = (h, obsah, el) => `<div class="hl${el && obrysy && cile.has(el) ? ' v-cil' : ''}" style="--d:${h}">${obsah}</div>`;
   const vRadku = el => [...el.childNodes].map(n => n.nodeType === 3 ? `<span class="htext">${esc(n.textContent)}</span>` : hTag(n) + vRadku(n) + hKonec(n) + stitek(n)).join('');
@@ -1831,7 +1831,7 @@ function poZmene() {
     if (k.chyba) { rekni(k.chyba, 'chyba'); return; }
     if (k.past) { rekni(k.past, 'chyba'); return; }
     const z = v.z;
-    if (z && z.navic.length) { rekni(`Selektor trefil i prvky navíc (${z.navic.length}). Jsou červeně.`, 'chyba'); return; }
+    if (z && z.navic.length) { rekni(`Vedle: selektor trefil i prvky, které trefit nemá (${z.navic.length}). Jsou červeně.`, 'chyba'); return; }
     if (z && !z.trefa.length) { rekni('Selektor zatím nic netrefil.'); return; }
     if (z && z.vseTrefene && mise().lupa) { rekni('Selektor trefil, ale pravidlo prohrává. Klikni v náhledu na prvek a podívej se lupou proč.'); return; }
     rekni(`Sedí ${v.n} z ${v.y}. Pokračuj, nebo si řekni o nápovědu.`);

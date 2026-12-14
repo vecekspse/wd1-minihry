@@ -42,7 +42,7 @@ CHYBY = [
     (4, 'zive', 'Třída se píše s tečkou'),
     (4, '.zivy', 'sedět přesně'),
     (4, '.Zive', 'sedět přesně'),
-    (4, 'article', 'navíc'),
+    (4, 'article', 'Vedle:'),
     (12, '.zapas .zive', 'Mezera znamená'),
     (12, '.zive', 'pravidlo prohrává'),
     (2, 'a', 'všechny odkazy'),
@@ -271,11 +271,11 @@ with sync_playwright() as pw:
     skoc(p, 4); do_oprav(p)
     napis(p, ['.zapas'])
     p.wait_for_timeout(300)
-    over(p.locator('#vrstva .navic').count() == 2 and p.locator('#vrstva .trefa').count() == 1, 'mise 4: `.zapas` trefí živý zápas a dva navíc')
-    over('navíc 2' in p.inner_text('#stav'), f'stav ukáže počet navíc ({p.inner_text("#stav")})')
+    over(p.locator('#vrstva .navic').count() == 2 and p.locator('#vrstva .trefa').count() == 1, 'mise 4: `.zapas` trefí živý zápas a dva vedle')
+    over('vedle 2' in p.inner_text('#stav'), f'stav ukáže počet vedle ({p.inner_text("#stav")})')
     vy = p.locator('.blok-edit .vyrez')
     over(vy.locator('.trefa-tree').count() == 1 and vy.locator('.navic-tree').count() == 2 and vy.locator('.v-cil').count() == 1,
-         'výřez HTML: `.zapas` má jednu trefu, dvě navíc a jeden cíl')
+         'výřez HTML: `.zapas` má jednu trefu, dvě vedle a jeden cíl')
     p.check('#tezsi')
     over(vy.locator('.v-cil').count() == 0, 'výřez HTML v těžší verzi cíl neukáže')
     p.uncheck('#tezsi')
@@ -324,6 +324,8 @@ with sync_playwright() as pw:
     napis(p, ['footer a'], ['color: #FFFFFF;'])
     p.wait_for_timeout(400)
     over(faze(p) == 'hotovo', 'mise 14 uzná i `color: #FFFFFF;`')
+    p.wait_for_selector('.zaves', timeout=5000)
+    zavri_okno(p)
 
     skoc(p, 12)
     panel(p, 'prace')

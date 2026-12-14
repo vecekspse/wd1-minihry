@@ -39,7 +39,7 @@ Po hře žák:
 | Třída se píše bez tečky (`tlacitko`) | „Bez tečky hledá prohlížeč značku `<tlacitko>`. Třída se píše s tečkou.“ |
 | Ve stylu se píše značka se špičkami (`<h2>`) | „Ve stylu se píše jen jméno značky, bez špiček.“ |
 | Na velikosti písmen a háčcích v názvu třídy nezáleží | „Jméno třídy musí sedět přesně, i velká písmena a háčky.“ |
-| `a` vybere jen ten odkaz, na který myslím | zaměřovač ukáže červeně, co je vybrané navíc: „Tohle vybere všechny odkazy. Tlačítko má třídu, vyber ho podle ní.“ |
+| `a` vybere jen ten odkaz, na který myslím | zaměřovač ukáže červeně se štítkem „vedle“, co je vybrané navíc: „Tohle vybere všechny odkazy. Tlačítko má třídu, vyber ho podle ní.“ |
 | Selektor `nav` obarví i odkazy v menu | „`nav` vybere celé menu. Odkazy v něm vybereš `nav a`.“ |
 | `class="zapas zive"` je jedna třída | „To jsou dvě třídy. Mezera v `class` je odděluje.“ |
 | Na mezeře v selektoru nezáleží | „Mezera znamená ‚uvnitř‘. `.zapas.zive` bez mezery je jeden prvek s oběma třídami.“ |
@@ -240,7 +240,7 @@ Po finále hra ukáže okno se jménem, hvězdami, celým `styl.css` ke zkopíro
 - **`:hover`:** hra pro kontrolu i pro přepínač **Myš nad tlačítkem** nahradí `:hover` vlastní třídou a dá ji tlačítku i všem jeho rodičům, jako to dělá prohlížeč. Selektor `:hover` bez tlačítka proto neprojde.
 - **Neplatný selektor** (třeba `.zapas.` nebo `nav,`) hru nerozbije. Zaměřovač nic neukáže a pod editorem je věta „Selektor zatím nedává smysl.“
 - **`!important`** neprojde: hra ho pozná v textu a odpoví pastí. Výsledek by jinak seděl a žák by si odnesl špatný návyk.
-- **Sedí X z Y**, kde Y jsou všechny sledované prvky, a když něco přebývá, k tomu „navíc 2“.
+- **Sedí X z Y**, kde Y jsou všechny sledované prvky, a když selektor trefí i prvky, které nemá, k tomu „vedle 2“.
 - **Nápovědy ve třech stupních:** postrčení, typ selektoru, hotové řešení.
 - **Editor napovídá:** v kapitole Zaměř nabídne po napsání tečky třídy, které v HTML jsou. Pak už ne.
 - **Hvězdy:** mise bez nápovědy 3, s jednou 2, s více 1. Ve finále se nápovědy sčítají za všechny pruhy: bez nápovědy 3, do tří nápověd 2, jinak 1. Celkem jde získat 45 hvězd.
@@ -264,8 +264,8 @@ Lišta mise: Mise 12 Kdo je níž · ① Tipni si — ② Zkus — ③ Oprav · 
 - **Zaměřovač** (vizualizace tématu, jako osy ve FlexFixu):
   - prvky, které selektor trefil, mají plný obrys v akcentní barvě,
   - prvky, které má trefit a ještě netrefil, mají čárkovaný obrys cíle,
-  - prvky vybrané navíc mají červený obrys a štítek „navíc“.
-- **Výřez HTML** (připomínka učitele: bez HTML před očima není jasné, co selektor vybírá): ve Zkus pod čipy, v Oprav hned nad selektorem. Ukazuje jen část `index.html`, které se mise týká (v datech mise `vyrez`: seznam prvků; jejich rodiče se doplní, ostatní sourozenci jsou `…`; `vyrezOd` výřez zkrátí, aby začínal až u daného prvku, třeba u seznamu `.poradi`). Řádky mají stejné značky jako zaměřovač: štítek „trefa“, červený štítek „navíc“ a čárkovaný cíl (v těžší verzi bez cíle). U sbaleného kusu se trefy uvnitř jen spočítají, třeba „navíc 2×“. HTML je v námořnickém rámečku, aby se nepletlo s černým CSS.
+  - prvky, které selektor trefit nemá, mají červený obrys a štítek „vedle“ (připomínka učitele: „navíc“ nesedělo, když selektor trefí jiný prvek, třeba `h3` místo `h2`).
+- **Výřez HTML** (připomínka učitele: bez HTML před očima není jasné, co selektor vybírá): ve Zkus pod čipy, v Oprav hned nad selektorem. Ukazuje jen část `index.html`, které se mise týká (v datech mise `vyrez`: seznam prvků; jejich rodiče se doplní, ostatní sourozenci jsou `…`; `vyrezOd` výřez zkrátí, aby začínal až u daného prvku, třeba u seznamu `.poradi`). Řádky mají stejné značky jako zaměřovač: štítek „trefa“, červený štítek „vedle“ a čárkovaný cíl (v těžší verzi bez cíle). U sbaleného kusu se trefy uvnitř jen spočítají, třeba „vedle 2×“. HTML je v námořnickém rámečku, aby se nepletlo s černým CSS.
 - **Strom HTML** v záložce HTML podbarví prvky, které selektor trefil. Žák tak vidí, jak selektor míří do HTML.
 - **Lupa** (od mise 12): klik na prvek v náhledu ukáže pravidla, která mu nastavují sledovanou vlastnost, jako panel Styles v F12. Vítěz je nahoře, poražená pravidla jsou přeškrtnutá a mají důvod: „slabší: 1 třída proti 2 třídám“, „výš v souboru“. V misích 12 a 13 lupa ukazuje pozadí, v misi 14 barvu písma: u odkazu přidá řádek „prohlížeč · modrá pro odkazy“, a když vlastnost nedává žádné pravidlo, napíše, že ji prvek dědí od rodiče. Na mobilu se lupa ukáže pod náhledem, protože náhled je tam malý.
 - **Přepínač Počítač / Mobil** hra nemá, web se na mobilu chová stejně.
@@ -314,7 +314,7 @@ Na konci dvě skupiny dostanou protichůdné pokyny („`.bryle`: stoupni si“,
 - **`!important` hra pozná v textu a neuzná** (kontrola výsledku by ho pustila).
 - **Editor po tečce napovídá třídy z HTML**, ne hodnoty po dvojtečce.
 - **Kontrola porovnává i spočítané vlastnosti**, stejně jako v Bublině, a sleduje i prvky, které se změnit nesmějí.
-- **Sedí X z Y doplňuje „navíc N“**, protože vybrat víc je tu stejná chyba jako vybrat míň.
+- **Sedí X z Y doplňuje „vedle N“**, protože trefit jiný prvek nebo víc prvků je tu stejná chyba jako netrefit.
 - **Výřez HTML je vidět už v kroku Zkus.** Constitution říká, že kód žák uvidí až v Oprav, ale u selektorů je HTML zadání, ne kód k psaní. Odpovídá to výjimce „malý výřez kódu v kartě Zkus“.
 - **Kapitoly Na míru a Kdo vyhraje mají jen 3 mise**, aby čtvrté hodině zbyl čas na finále.
 
