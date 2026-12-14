@@ -114,6 +114,7 @@ Tohle se učí v hodinách. Platí to i pro zamčený kód, který žák jen čt
     - Útulek Pelech („Piškot“): oranžová `#FFA62B`, petrolejová `#14505C`, žlutá `#FFC857`, krémová `#FFFBF3`.
     - Bublina („Taro“): taro `#BCA4F7`, lilek `#35214F`, broskvová `#FFC3A6`, mléčná `#FBF6EF`.
     - Trefa („Tělocvična“): azurová `#4CC9F0`, námořnická `#14213D`, citronová `#F5E05A`, ledová `#F4F7FB`.
+    - Lyžák („Sjezdovka“): ledová modrofialová `#8C9EFF`, smrková `#163832`, sluneční `#FFD23F`, sněhová `#F6F8FC`.
 - **Kód** má dvě záložky: CSS a HTML. HTML je sbalitelný strom s visatým odsazením, čitelný i v úzkém sloupci. U bloků jsou štítky rolí (třeba rodič, dítě).
 - **Pomůcky v náhledu**: čárkované obrysy cíle (kam má prvek dojet), stav „Sedí X z Y“ a vizualizace podle tématu (FlexFix: osy flexu, šrafovaný padding).
 - **Chat:**
@@ -175,13 +176,13 @@ minihry/
 ├── index.html           ← rozcestník (kap. 14)
 ├── sestav_dist.sh       ← sestaví _dist/ pro nasazení
 ├── _dist/               ← jen web na FTP: rozcestník a index.html her (generuje se, ručně se needituje)
-└── tema/                ← složka se jmenuje podle tématu: html, css, flex, selektory
+└── tema/                ← složka se jmenuje podle tématu: html, css, flex, selektory, responzivita
     ├── index.html       ← celá hra
     ├── koncept.md       ← zdroj pravdy (kap. 11)
     └── testy/           ← Playwright skripty a snímky
 ```
 
-Hry jsou tutoriály k jednotlivým tématům, proto se složka jmenuje podle tématu, ne podle příběhu hry. Zatím jsou to `html` (Útulek Pelech), `css` (Bublina), `flex` (FlexFix ŠUM) a `selektory` (Trefa).
+Hry jsou tutoriály k jednotlivým tématům, proto se složka jmenuje podle tématu, ne podle příběhu hry. Zatím jsou to `html` (Útulek Pelech), `css` (Bublina), `flex` (FlexFix ŠUM), `selektory` (Trefa) a `responzivita` (Lyžák).
 
 **Nasazení:** na FTP se nahrává jen obsah složky `_dist/`. Sestaví ji `bash sestav_dist.sh`: zkopíruje rozcestník a složky her bez `testy/`, konceptů a dalších `.md`. Spusť ho po každé změně hry nebo rozcestníku, ve stejném kroku. Složku `_dist/` nikdy needituj ručně, skript ji pokaždé smaže a postaví znovu.
 

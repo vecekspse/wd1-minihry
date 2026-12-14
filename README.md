@@ -8,6 +8,7 @@ Výukové minihry k webdesignu pro SPŠE a VOŠ Pardubice. Každá hra je jeden 
 | 2 | CSS | Bublina | `css/` |
 | 3 | Flexbox | FlexFix ŠUM | `flex/` |
 | 4 | Selektory | Trefa | `selektory/` |
+| 5 | Responzivita | Lyžák | `responzivita/` |
 
 `index.html` v kořeni je rozcestník s odkazy na všechny hry.
 
